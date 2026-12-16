@@ -1,0 +1,203 @@
+# Lagrange Logistics — document plan
+# One entry per knowledge-base document. The generator reads this file plus world.yaml.
+#   path:      knowledge-base/<type>/<file>.md  (folder name = doc type metadata)
+#   date:      document date (written into front matter; used for "prefer newest" logic)
+#   template:  Insurellm file to imitate for structure (null = free format with the listed sections)
+#   facts:     world.yaml keys this document must state (only these, nothing invented that contradicts world.yaml)
+#   notes:     instructions for the generator, incl. deliberate traps
+#   forbid:    strings that must NOT appear (checked automatically; protects the traps)
+# Total: 65 documents (v0.3)
+
+company:
+  - path: company/about.md
+    title: About Lagrange Logistics
+    date: 2071-03-01
+    template: company/about.md
+    facts: [company.name, company.founded, company.founders, company.headquarters, company.ground_office, company.mission, company.headcount_total, "people: Priyanka Nair (CEO)"]
+  - path: company/overview.md
+    forbid: ["940,000", "Mira Castellanos"]
+    title: Company Overview
+    date: 2071-03-01
+    template: company/overview.md
+    facts: [products (names + one-line summaries), locations, company.largest_client]
+    notes: "States that Selene Mining Corp is the largest client by monthly fee (needed for trap S2). Does NOT state the fee or the account manager."
+  - path: company/organization.md
+    title: Organization and Teams
+    date: 2071-04-15
+    template: null
+    sections: [Leadership, Teams and leads, Reporting lines]
+    facts: [teams, "people: role + team only"]
+  - path: company/history.md
+    title: Our History
+    date: 2071-01-10
+    template: null
+    sections: [Timeline]
+    facts: [timeline]
+  - path: company/culture.md
+    forbid: ["14%"]
+    title: Culture and Values
+    date: 2071-02-20
+    template: company/culture.md
+    facts: [company.core_values, "awards: names and years only"]
+    notes: "Lists award winners by name and year only. The reason (system, 14%) lives only in the winner's employee profile (trap S3)."
+  - path: company/systems-overview.md
+    forbid: ["Jonas", "Lindqvist"]
+    title: Internal Systems Overview
+    date: 2070-11-05
+    template: null
+    sections: [System, Purpose, Owning team]
+    facts: [systems]
+    notes: "Mentions system ownership by team name only, not by person (trap S1)."
+  - path: company/faq.md
+    title: Frequently Asked Questions
+    date: 2071-05-02
+    template: null
+    facts: [faq]
+    notes: "Keep the 41 answer and the two-moons answer exactly as written (traps CO1, CO5)."
+  - path: company/careers-2068.md
+    title: Careers at Lagrange (2068)
+    date: 2068-05-01
+    template: company/careers.md
+    facts: ["company.headcount_history: 95 people as of 2068", company.core_values, locations]
+    forbid: ["140", "2069", "2070", "2071"]
+    notes: "TRAP T8: outdated careers page; invites applicants to 'join our team of 95'. Must not mention later growth."
+
+products:
+  - path: products/orbit-express.md
+    title: Orbit Express
+    date: 2071-01-20
+    template: products/Carllm.md
+    facts: ["products: Orbit Express (all fields incl. tariff table as a markdown table; priority time 6 hours since 2070-06-01)"]
+  - path: products/orbit-express-bulk.md
+    title: Orbit Express Bulk
+    date: 2070-09-01
+    template: products/Carllm.md
+    facts: ["products: Orbit Express Bulk"]
+  - path: products/lunar-line.md
+    title: Lunar Line
+    date: 2069-01-15
+    template: products/Carllm.md
+    facts: ["products: Lunar Line (current price 3,650 cr/kg, effective 2069-01-15)"]
+    forbid: ["Aksoy", "Yusuf"]
+    notes: "Current product page. Mention the price change date. Do not name any captain (trap S7)."
+  - path: products/lunar-line-brochure-2067.md
+    forbid: ["3,650", "2069"]
+    title: Lunar Line Brochure (2067)
+    date: 2067-04-01
+    template: products/Carllm.md
+    facts: ["products: Lunar Line as of 2067 (price 4,200 cr/kg)"]
+    notes: "TRAP T1: outdated document. Must NOT mention that the price later changed. Marketing tone."
+  - path: products/orbit-express-service-guide-2068.md
+    title: Orbit Express Service Guide (2068)
+    date: 2068-02-10
+    template: products/Carllm.md
+    facts: ["products: Orbit Express as of 2068 (priority delivery 8 hours)", "products: Orbit Express tariff"]
+    forbid: ["6 hours", "2069", "2070", "2071"]
+    notes: "TRAP T4: outdated guide stating Priority delivery takes 8 hours. Must read as current; no hint of a later change."
+  - path: products/mars-freight.md
+    title: Mars Freight
+    date: 2071-02-01
+    template: products/Carllm.md
+    facts: ["products: Mars Freight"]
+
+employees:                         # template for all: employees/Maxine Thompson.md
+  - {path: employees/priyanka-nair.md,    facts: ["people: Priyanka Nair"], date: 2071-03-01}
+  - {path: employees/ada-kowalczyk.md,    facts: ["people: Ada Kowalczyk"], date: 2071-03-01, notes: "Clearly states she was CEO until 2069-08-31 and is now Chair."}
+  - {path: employees/tomas-reyes.md,      facts: ["people: Tomas Reyes"], date: 2071-03-01}
+  - {path: employees/ingrid-holm.md,      facts: ["people: Ingrid Holm"], date: 2071-03-01}
+  - {path: employees/kwame-mensah.md,     facts: ["people: Kwame Mensah"], date: 2071-03-01}
+  - {path: employees/yusuf-aksoy.md,      facts: ["people: Yusuf Aksoy"], date: 2071-03-01}
+  - {path: employees/lena-morozova.md,    facts: ["people: Lena Morozova"], date: 2071-03-01}
+  - {path: employees/theo-grant.md,       facts: ["people: Theo Grant"], date: 2071-03-01, notes: "State his team (Orbital Operations). May mention the Coffee Incident."}
+  - {path: employees/mira-castell.md,     facts: ["people: Mira Castell"], date: 2071-03-01, notes: "TRAP D1 confuser."}
+  - {path: employees/oskar-weiss.md,      facts: ["people: Oskar Weiss"], date: 2071-03-01}
+  - {path: employees/jonas-lindqvist.md,  facts: ["people: Jonas Lindqvist"], date: 2071-03-01, forbid: ["INC-2070-014"], notes: "Must NOT mention INC-2070-014 (trap S1 must require the hop)."}
+  - {path: employees/leo-brandt.md,       facts: ["people: Leo Brandt"], date: 2071-03-01}
+  - {path: employees/nadia-haddad.md,     facts: ["people: Nadia Haddad", "awards: 2069"], date: 2071-03-01}
+  - {path: employees/samuel-park.md,      facts: ["people: Samuel Park", "awards: 2070 (with reason)"], date: 2071-03-01}
+  - {path: employees/grace-obi.md,        facts: ["people: Grace Obi"], date: 2071-03-01}
+  - {path: employees/mira-castellanos.md, facts: ["people: Mira Castellanos", "clients where account_manager = Mira Castellanos"], date: 2071-03-01, notes: "TRAP D1 target."}
+  - {path: employees/martin-kovac.md,     facts: ["people: Martin Kovac"], date: 2071-03-01}
+  - {path: employees/hana-sato.md,        facts: ["people: Hana Sato"], date: 2071-03-01}
+  - {path: employees/rafael-duarte.md,    facts: ["people: Rafael Duarte"], date: 2071-03-01}
+  - {path: employees/lena-moretti.md,     facts: ["people: Lena Moretti", "incidents: INC-2070-041 (her involvement only)"], date: 2071-03-01, notes: "TRAP D4 target."}
+  - {path: employees/samuel-parker.md,    facts: ["people: Samuel Parker"], date: 2071-03-01, notes: "TRAP D6 target."}
+
+contracts:                         # template for all: contracts/Contract with DriveSmart Insurance for Carllm.md
+                                   # every contract must name its Lagrange account manager (the template has no such field)
+  - {path: contracts/selene-mining-corp-lunar-line.md,      facts: ["clients: LL-2068-004"], date: 2068-01-20, notes: "TRAP T1/T3: quotes the then-current list price 4,200 cr/kg; signed by Ada Kowalczyk as CEO. Must name the Lagrange account manager (Mira Castellanos) in a Contacts or Account Management section."}
+  - {path: contracts/earthrise-couriers-orbit-express.md,   facts: ["clients: LL-2069-011"], date: 2069-03-25, notes: "Specifies Tracer API v1 for tracking (true at signing). Must name the Lagrange account manager (Grace Obi) in a Contacts or Account Management section."}
+  - {path: contracts/ares-habitat-consortium-mars-freight.md, facts: ["clients: LL-2069-017"], date: 2069-02-15}
+  - {path: contracts/nova-hotels-lunar-line.md,             facts: ["clients: LL-2069-023"], date: 2069-11-01}
+  - {path: contracts/kepler-orbital-labs-orbit-express.md,  facts: ["clients: LL-2070-002"], date: 2070-01-05}
+  - {path: contracts/red-dust-agritech-mars-freight.md,     facts: ["clients: LL-2070-009"], date: 2070-05-10, forbid: ["7 months", "210 days", "seven months"], notes: "Must name the Lagrange account manager (Grace Obi) in a Contacts or Account Management section. Do not state the transit time (trap S8)."}
+  - {path: contracts/tycho-pharmaceuticals-orbit-express.md, facts: ["clients: LL-2070-014"], date: 2070-06-20}
+  - {path: contracts/vega-telecom-orbit-express-bulk.md,    facts: ["clients: LL-2070-019"], date: 2070-08-25}
+  - {path: contracts/kepler-freight-brokers-orbit-express.md, facts: ["clients: LL-2071-001"], date: 2071-01-20, notes: "TRAP D3 target. Must name the Lagrange account manager (Grace Obi) in a Contacts or Account Management section."}
+
+api:
+  - path: api/tracer-api-v1.md
+    forbid: ["/v2", "deprecat", "shut down"]
+    title: Tracer API v1 Reference
+    date: 2064-06-01
+    template: null
+    sections: [Base URL, Authentication, Endpoints, Errors]
+    facts: ["products: Tracer API v1 base_url"]
+    notes: "TRAP T2: written in 2064, reads as current. Must NOT mention deprecation."
+  - path: api/tracer-api-v2.md
+    title: Tracer API v2 Reference
+    date: 2069-06-01
+    template: null
+    sections: [Base URL, Authentication, Rate limits, Endpoints, Errors, Migrating from v1]
+    facts: ["products: Tracer API v2 (base_url, v2_auth, rate limit as of 2069: 300 requests per minute)"]
+    forbid: ["600"]
+    notes: "TRAP T7: written at v2 release; states the original 300 requests/minute limit."
+  - path: api/tracer-changelog.md
+    title: Tracer API Changelog
+    date: 2070-04-02
+    template: null
+    facts: ["products: Tracer API versions (release and shutdown dates)", "products: v2_rate_limit_history (raised to 600 on 2070-02-01)"]
+
+runbooks:
+  - path: runbooks/emergency-procedures.md
+    title: Emergency Procedures
+    date: 2070-10-01
+    template: null
+    facts: ["company.core_values: Don't Panic (as the cover motto)", "policies: Towel Policy"]
+  - path: runbooks/lunar-line-departure.md
+    title: Lunar Line Departure Checklist
+    date: 2070-06-15
+    template: null
+    facts: ["products: Lunar Line departure + transit_time", "people: Yusuf Aksoy"]
+  - path: runbooks/mars-window-launch.md
+    title: Mars Launch Window Procedure
+    date: 2071-04-01
+    template: null
+    facts: ["products: Mars Freight (window interval, next window, container)", "systems: Pathfinder"]
+  - path: runbooks/tracer-client-integration.md
+    forbid: ["/v2", "v2"]
+    title: Client Tracking Integration Guide
+    date: 2068-03-10
+    template: null
+    facts: ["products: Tracer API v1 base_url"]
+    notes: "TRAP T2: old runbook that still points to v1. Must NOT mention v2."
+
+incidents:                         # template: null; sections: Summary, Timeline, Impact, Root cause, Action items
+  - {path: incidents/INC-2069-007-coffee-incident.md, facts: ["incidents: INC-2069-007"], date: 2069-12-10, forbid: ["Kwame", "Mensah", "Orbital Operations"], notes: "Name Theo Grant but not his team or manager (trap S5)."}
+  - {path: incidents/INC-2070-014-mars-sol-utc-bug.md, facts: ["incidents: INC-2070-014"], date: 2070-08-26, forbid: ["Jonas", "Lindqvist", "Grace Obi"], notes: "Names Pathfinder as the faulty system; names no team lead (trap S1)."}
+  - {path: incidents/INC-2070-022-tracer-v1-outage.md, facts: ["incidents: INC-2070-022"], date: 2070-04-05, forbid: ["Ada", "Kowalczyk"], notes: "Do not name who signed the client's contract (trap S6)."}
+  - {path: incidents/INC-2070-041-seal-false-positive.md, facts: ["incidents: INC-2070-041"], date: 2070-11-19, notes: "TRAP D5 target."}
+  - {path: incidents/INC-2071-003-micrometeoroid-strike.md, facts: ["incidents: INC-2071-003"], date: 2071-02-18}
+
+policies:
+  - {path: policies/towel-policy.md,             facts: ["policies: Towel Policy (original 2066 version, requires Class A towels)"], date: 2066-07-01, forbid: ["Class B", "2070"], notes: "TRAP T5 confuser: original policy."}
+  - {path: policies/towel-policy-revision-2070.md, facts: ["policies: Towel Policy revision (Class B, fire-retardant, from 2070-03-01)"], date: 2070-02-15, notes: "TRAP T5 target: revision memo replacing the Class A requirement."}
+  - {path: policies/zero-g-packaging-rule.md,    facts: ["policies: Zero-G Packaging Rule"], date: 2065-03-01}
+  - {path: policies/micrometeoroid-insurance.md, facts: ["policies: Micrometeoroid Insurance"], date: 2068-09-01}
+  - {path: policies/scheduling-constants.md,     facts: ["policies: Scheduling Constants"], date: 2067-01-15, notes: "Keep 28 days, 25-hour delivery day and 2-second signal delay exactly (traps CO2, CO3, CO4)."}
+
+meetings:                          # template: null; sections: Attendees, Agenda, Notes, Decisions, Action items
+  - {path: meetings/2069-05-12-mars-window-planning.md, facts: ["meetings: Mars Window Planning"], date: 2069-05-12, forbid: ["2071"], notes: "TRAP T6 confuser: calls 2069-09 the next window."}
+  - {path: meetings/2070-04-08-platform-retro.md, facts: ["meetings: Platform Engineering Retro"], date: 2070-04-08}
+  - {path: meetings/2071-01-14-q1-all-hands.md,   facts: ["meetings: Q1 2071 All-Hands"], date: 2071-01-14}
+  - {path: meetings/2071-05-20-mars-window-review.md, facts: ["meetings: Mars Window Readiness Review"], date: 2071-05-20}

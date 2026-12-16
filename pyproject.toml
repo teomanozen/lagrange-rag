@@ -1,0 +1,16 @@
+[project]
+name = "lagrange-rag"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+    "litellm",
+    "openai",
+    "chromadb",
+    "gradio",
+    "pandas",
+    "pydantic",
+    "pyyaml",
+    "tenacity",
+    "tqdm",
+    "python-dotenv",
+]

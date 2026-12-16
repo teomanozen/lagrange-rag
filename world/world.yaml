@@ -1,0 +1,754 @@
+# Lagrange Logistics — world bible (single source of truth)
+# Generated once, reviewed by hand, then frozen. Documents and tests are derived from this file.
+# The "present" in this world is mid-2071. Currency: credits (cr).
+
+meta:
+  version: 0.3-draft
+  present_date: 2071-06-30
+  currency: credits (cr)
+  tone: >
+    Serious, corporate internal documentation. Humour lives in the details
+    (policies, incident names, FAQ answers), never in the writing style.
+
+company:
+  name: Lagrange Logistics
+  short_name: Lagrange
+  founded: 2058
+  founders: [Ada Kowalczyk, Tomas Reyes]
+  headquarters: The Junction (L1 Hub, Earth–Moon L1 point)
+  ground_office: Istanbul, Earth
+  headcount_total: 140            # whole company; only key people have their own docs
+  headcount_history:              # temporal trap T8
+    - {as_of: 2068, headcount: 95, source_doc: "2068 careers page"}
+    - {as_of: 2071, headcount: 140}
+  largest_client: Selene Mining Corp   # stated in company/overview.md (trap S2 hop)
+  mission: >
+    Move anything, anywhere between Earth and Mars, on time and in one piece.
+  core_values:
+    - Arrive Intact
+    - Fuel Is Sacred
+    - Say It Early
+    - Don't Panic             # HHG nod — appears on the emergency runbook cover
+
+timeline:
+  - {year: 2058, event: "Ada Kowalczyk and Tomas Reyes found Lagrange Logistics in Istanbul"}
+  - {year: 2060, event: "The Junction (L1 Hub) opens; Orbit Express launches"}
+  - {year: 2063, event: "Lunar Line launches (weekly Earth–Moon service)"}
+  - {year: 2064, event: "Tracer API v1 released to clients"}
+  - {year: 2066, event: "First Mars Freight container delivered"}
+  - {year: 2067, event: "Lunar Line brochure published (list price 4,200 cr/kg)"}
+  - {year: 2068, event: "Farside depot opens at Earth–Moon L2"}
+  - {date: 2069-01-15, event: "Lunar Line list price cut to 3,650 cr/kg thanks to Farside depot"}
+  - {date: 2069-06-01, event: "Tracer API v2 released"}
+  - {date: 2069-09-01, event: "Priyanka Nair becomes CEO; Ada Kowalczyk becomes Chair of the Board"}
+  - {date: 2070-03-31, event: "Tracer API v1 shut down"}
+  - {year: 2070, event: "Samuel Park wins the Lagrange Point Award"}
+
+locations:
+  - name: The Junction
+    type: L1 Hub (headquarters, main transfer station)
+    position: Earth–Moon L1
+    opened: 2060
+  - name: Farside
+    type: depot
+    position: Earth–Moon L2
+    opened: 2068
+  - name: Istanbul Ground Office
+    type: ground office (sales, finance, people team)
+    position: Istanbul, Earth
+
+products:
+  - name: Orbit Express
+    summary: Same-day to 24-hour parcel delivery within low Earth orbit (LEO).
+    max_package_weight_kg: 42      # HHG nod
+    tariff_cr_per_kg:              # numerical trap lives in this table
+      - {band: "0–10 kg",  standard: 150, priority: 260}
+      - {band: "10–42 kg", standard: 120, priority: 210}
+    delivery_time: {standard: "24 hours", priority: "6 hours"}
+    priority_delivery_time_history:   # temporal trap T4
+      - {valid_from: 2060, priority: "8 hours", source_doc: "2068 Orbit Express service guide"}
+      - {valid_from: 2070-06-01, priority: "6 hours"}
+    add_ons: [cold chain (+18% per kg), signature on delivery]
+  - name: Orbit Express Bulk
+    summary: Scheduled bulk cargo within LEO for heavy or palletised loads.
+    min_order_kg: 500
+    price_cr_per_kg: 60
+    delivery_time: "72 hours"
+    note: Different product from Orbit Express despite the name (disambiguation trap).
+  - name: Lunar Line
+    summary: Weekly Earth–Moon cargo service departing The Junction.
+    departure: every Tuesday, 06:00 UTC, from The Junction
+    transit_time: 3.5 days
+    list_price_history:            # temporal trap
+      - {valid_from: 2063, price_cr_per_kg: "4,500"}
+      - {valid_from: 2067, price_cr_per_kg: "4,200", source_doc: "2067 Lunar Line brochure"}
+      - {valid_from: 2069-01-15, price_cr_per_kg: "3,650", source_doc: "Lunar Line price update memo"}
+  - name: Mars Freight
+    summary: Containerised Earth–Mars freight, launched during transfer windows.
+    transit_time: about 7 months (≈210 days)
+    launch_window_interval: every 26 months
+    next_launch_window: 2071-11
+    launch_window_history:            # temporal trap T6
+      - {window: 2069-09, note: "Called the next window in the May 2069 planning meeting"}
+      - {window: 2071-11, note: "Current next window"}
+    price_per_standard_container_cr: "1,800,000"
+    container: "MS-20 standard container (20 m³, max 12,000 kg)"
+  - name: Tracer API
+    summary: Shipment tracking API for clients.
+    versions:                      # temporal trap
+      - {version: v1, released: 2064, status: shut down, shutdown_date: 2070-03-31, base_url: "https://api.lagrange.space/tracer/v1"}
+      - {version: v2, released: 2069-06-01, status: current, base_url: "https://api.lagrange.space/tracer/v2"}
+    v2_auth: API key in the X-Lagrange-Key header
+    v2_rate_limit: 600 requests per minute
+    v2_rate_limit_history:            # temporal trap T7
+      - {valid_from: 2069-06-01, limit: "300 requests per minute", source_doc: "Tracer API v2 reference (2069)"}
+      - {valid_from: 2070-02-01, limit: "600 requests per minute", source_doc: "Tracer changelog"}
+
+systems:                           # internal systems, appear in runbooks and incidents
+  - {name: Pathfinder, purpose: route and burn planning, owner_team: Platform Engineering}
+  - {name: Tracer, purpose: shipment tracking backend behind Tracer API, owner_team: Platform Engineering}
+  - {name: Seal, purpose: customs and biological quarantine checks, owner_team: Safety & Compliance}
+
+teams:
+  - {name: Executive, lead: Priyanka Nair}
+  - {name: Orbital Operations, lead: Kwame Mensah}
+  - {name: Fleet Maintenance, lead: Mira Castell}
+  - {name: Platform Engineering, lead: Jonas Lindqvist}
+  - {name: Data & Optimization, lead: Samuel Park}
+  - {name: Customer Success, lead: Grace Obi}
+  - {name: Sales, lead: Martin Kovac}
+  - {name: People, lead: Hana Sato}
+  - {name: Safety & Compliance, lead: Rafael Duarte}
+
+people:
+  - {name: Priyanka Nair, role: Chief Executive Officer, team: Executive, location: The Junction, joined: 2064-02, note: "CEO since 2069-09-01; previously VP Operations"}
+  - {name: Ada Kowalczyk, role: Co-founder and Chair of the Board, team: Executive, location: Istanbul Ground Office, joined: 2058, note: "CEO from 2058 to 2069-08-31"}
+  - {name: Tomas Reyes, role: Co-founder and Chief Technology Officer, team: Executive, location: The Junction, joined: 2058}
+  - {name: Ingrid Holm, role: Chief Financial Officer, team: Executive, location: Istanbul Ground Office, joined: 2062-09}
+  - {name: Kwame Mensah, role: Head of Orbital Operations, team: Orbital Operations, location: The Junction, joined: 2061-03}
+  - {name: Yusuf Aksoy, role: Senior Cargo Captain (Lunar Line), team: Orbital Operations, location: The Junction, joined: 2063-05, note: "Flew the first Lunar Line departure"}
+  - {name: Lena Morozova, role: Cargo Captain (Mars Freight), team: Orbital Operations, location: Farside, joined: 2066-01}
+  - {name: Theo Grant, role: Station Operations Technician, team: Orbital Operations, location: The Junction, joined: 2068-10, note: "Central figure in the Coffee Incident"}
+  - {name: Mira Castell, role: Head of Fleet Maintenance, team: Fleet Maintenance, location: Farside, joined: 2060-04}
+  - {name: Oskar Weiss, role: Fleet Engineer, team: Fleet Maintenance, location: Farside, joined: 2067-07}
+  - {name: Jonas Lindqvist, role: Head of Platform Engineering, team: Platform Engineering, location: The Junction, joined: 2062-01}
+  - {name: Leo Brandt, role: Senior Software Engineer (Pathfinder), team: Platform Engineering, location: Istanbul Ground Office, joined: 2065-11}
+  - {name: Nadia Haddad, role: Software Engineer (Tracer API), team: Platform Engineering, location: Istanbul Ground Office, joined: 2069-02, note: "Led the Tracer v1 to v2 migration"}
+  - {name: Samuel Park, role: Lead Data Scientist, team: Data & Optimization, location: The Junction, joined: 2065-06, note: "2070 Lagrange Point Award for Pathfinder fuel optimisation (14% fuel saving)"}
+  - {name: Grace Obi, role: Head of Customer Success, team: Customer Success, location: Istanbul Ground Office, joined: 2063-08}
+  - {name: Mira Castellanos, role: Senior Account Manager, team: Customer Success, location: Istanbul Ground Office, joined: 2067-03, note: "Not to be confused with Mira Castell (disambiguation trap)"}
+  - {name: Martin Kovac, role: VP Sales, team: Sales, location: Istanbul Ground Office, joined: 2064-09}
+  - {name: Hana Sato, role: Head of People, team: People, location: Istanbul Ground Office, joined: 2062-05}
+  - {name: Rafael Duarte, role: Head of Safety & Compliance, team: Safety & Compliance, location: The Junction, joined: 2061-11}
+  - {name: Lena Moretti, role: Safety Inspector, team: Safety & Compliance, location: The Junction, joined: 2070-08, note: "Not to be confused with Captain Lena Morozova (disambiguation trap D4)"}
+  - {name: Samuel Parker, role: Sales Manager, team: Sales, location: Istanbul Ground Office, joined: 2070-03, note: "Not to be confused with Samuel Park (disambiguation trap D6)"}
+
+awards:
+  - {name: Lagrange Point Award, year: 2070, winner: Samuel Park, reason: "Pathfinder burn optimisation that cut fleet fuel use by 14%"}
+  - {name: Lagrange Point Award, year: 2069, winner: Nadia Haddad, reason: "Tracer v2 migration delivered ahead of schedule"}
+
+clients:                           # each becomes a contract document
+  - id: LL-2068-004
+    client: Selene Mining Corp
+    product: Lunar Line
+    monthly_fee_cr: "940,000"        # highest monthly fee (spanning trap)
+    term_months: 36
+    start_date: 2068-02-01
+    signed_by_lagrange: Ada Kowalczyk (CEO at the time)
+    signed_by_client: Dara Whitlock, CEO
+    account_manager: Mira Castellanos
+    note: "Contract text quotes the then-current list price of 4,200 cr/kg (temporal trap)"
+  - id: LL-2069-011
+    client: Earthrise Couriers
+    product: Orbit Express (reseller)
+    monthly_fee_cr: "40,000"
+    revenue_share: 8%
+    term_months: 12
+    start_date: 2069-04-01
+    signed_by_lagrange: Ada Kowalczyk
+    signed_by_client: Felix Moreau, Managing Director
+    account_manager: Grace Obi
+    note: "Was still on Tracer v1 at shutdown → INC-2070-022"
+  - id: LL-2069-017
+    client: Ares Habitat Consortium
+    product: Mars Freight
+    fee: "3,400,000 cr per launch window (2 containers, discounted)"
+    term_months: 60
+    start_date: 2069-03-01
+    signed_by_lagrange: Martin Kovac
+    signed_by_client: Dr. Imani Kessler, Logistics Director
+    account_manager: Grace Obi
+    note: "Shipment delayed 9 days by INC-2070-014"
+  - id: LL-2069-023
+    client: Nova Hotels
+    product: Lunar Line
+    monthly_fee_cr: "210,000"
+    term_months: 24
+    start_date: 2069-11-15
+    signed_by_lagrange: Priyanka Nair
+    signed_by_client: Celeste Arnaud, COO
+    account_manager: Mira Castellanos
+  - id: LL-2070-002
+    client: Kepler Orbital Labs
+    product: Orbit Express (Priority)
+    monthly_fee_cr: "85,000"
+    term_months: 24
+    start_date: 2070-01-10
+    signed_by_lagrange: Martin Kovac
+    signed_by_client: Ravi Menon, Head of Research Ops
+    account_manager: Mira Castellanos
+  - id: LL-2070-009
+    client: Red Dust Agritech
+    product: Mars Freight
+    fee: "1,800,000 cr per launch window (1 container)"
+    term_months: 36
+    start_date: 2070-05-20
+    signed_by_lagrange: Priyanka Nair
+    signed_by_client: Joaquin Ferreira, Founder
+    account_manager: Grace Obi
+  - id: LL-2070-014
+    client: Tycho Pharmaceuticals
+    product: Orbit Express (Standard + cold chain)
+    monthly_fee_cr: "62,000"
+    term_months: 12
+    start_date: 2070-07-01
+    signed_by_lagrange: Martin Kovac
+    signed_by_client: Dr. Helen Brook, VP Supply Chain
+    account_manager: Grace Obi
+  - id: LL-2070-019
+    client: Vega Telecom
+    product: Orbit Express Bulk
+    monthly_fee_cr: "300,000"
+    term_months: 18
+    start_date: 2070-09-01
+    signed_by_lagrange: Martin Kovac
+    signed_by_client: Anika Larsen, CTO
+    account_manager: Mira Castellanos
+  - id: LL-2071-001
+    client: Kepler Freight Brokers
+    product: Orbit Express (reseller)
+    monthly_fee_cr: "55,000"
+    revenue_share: 6%
+    term_months: 12
+    start_date: 2071-02-01
+    signed_by_lagrange: Martin Kovac
+    signed_by_client: Omar Haddad-Lewis, Managing Partner
+    account_manager: Grace Obi
+    note: "Not to be confused with Kepler Orbital Labs (disambiguation trap D3)"
+
+incidents:                         # each becomes a postmortem
+  - id: INC-2069-007
+    title: The Coffee Incident
+    date: 2069-12-03
+    severity: "SEV-4 (Mostly Harmless)"    # HHG nod: lowest severity level is named "Mostly Harmless"
+    summary: >
+      A coffee machine in The Junction's crew module leaked into an attitude-control
+      junction box. The station performed an unplanned 0.3 m/s orbit correction.
+    root_cause: Coffee machine installed above an unsealed junction box
+    systems: []
+    teams: [Orbital Operations, Fleet Maintenance]
+    people: [Theo Grant, Mira Castell]
+    action_items: ["Relocate all beverage equipment", "Seal junction boxes station-wide"]
+  - id: INC-2070-014
+    title: Mars Freight container delayed by sol/UTC conversion bug
+    date: 2070-08-19
+    severity: SEV-2
+    summary: >
+      Pathfinder mis-scheduled the arrival burn for an Ares Habitat Consortium container,
+      delaying delivery by 9 days.
+    root_cause: Pathfinder converted Mars sols to UTC using a 24-hour sol instead of 24h 39m 35s
+    systems: [Pathfinder]
+    teams: [Platform Engineering, Orbital Operations]
+    people: [Leo Brandt, Lena Morozova]
+  - id: INC-2070-022
+    title: Earthrise Couriers tracking outage after Tracer v1 shutdown
+    date: 2070-04-01
+    severity: SEV-3
+    summary: Earthrise Couriers' tracking pages went blank the day after v1 was shut down.
+    root_cause: Client was never migrated to Tracer v2; deprecation emails went to an inactive address
+    systems: [Tracer]
+    teams: [Platform Engineering, Customer Success]
+    people: [Nadia Haddad, Grace Obi]
+  - id: INC-2071-003
+    title: Micrometeoroid strike on Lunar Line cargo pod
+    date: 2071-02-11
+    severity: SEV-2
+    summary: A pod on the Tuesday Lunar Line departure was punctured; 3 of 40 crates damaged.
+    root_cause: Debris event outside forecast; shielding performed as designed
+    systems: []
+    teams: [Orbital Operations, Safety & Compliance]
+    people: [Yusuf Aksoy, Rafael Duarte]
+    insurance: Claim filed under the micrometeoroid insurance policy (payout 85% of declared value)
+
+  - id: INC-2070-041
+    title: Seal quarantine false positive delays Tycho Pharmaceuticals cargo
+    date: 2070-11-12
+    severity: SEV-3
+    summary: Seal flagged a cold-chain shipment for Tycho Pharmaceuticals as biologically contaminated; it was held for 2 days.
+    root_cause: Seal was using an outdated pathogen signature list
+    systems: [Seal]
+    teams: [Safety & Compliance, Customer Success]
+    people: [Lena Moretti, Grace Obi]
+    note: "ID is deliberately close to INC-2070-014 (disambiguation trap D5)"
+
+policies:
+  - name: Towel Policy
+    summary: All crew on cargo decks must carry a regulation towel (thermal, absorbent, signalling). # HHG nod
+    towel_class_history:              # temporal trap T5
+      - {valid_from: 2066-07-01, required_class: "Class A", source_doc: "Towel Policy (2066)"}
+      - {valid_from: 2070-03-01, required_class: "Class B (fire-retardant)", source_doc: "Towel Policy revision (2070)"}
+  - name: Zero-G Packaging Rule
+    summary: No package may be opened in zero gravity outside a sealed glovebox.
+  - name: Micrometeoroid Insurance
+    summary: Declared-value insurance; pays 85% of declared value for debris damage.
+  - name: Scheduling Constants
+    summary: >
+      For all scheduling, Lagrange uses a lunar orbital period of 28 days (rounded up
+      from the true value for planning margin).     # context_override trap CO2
+      A "delivery day" in all SLAs is 25 hours (one Junction shift cycle).   # CO3
+      For latency estimates, the one-way Earth–Moon signal delay is taken as 2 seconds.   # CO4
+
+faq:
+  - q: "What is the answer to the ultimate question of life, the universe and everything?"
+    a: "41. Finance rounds all figures down under the conservative estimates policy."  # context_override trap
+  - q: "How many moons does Earth have?"
+    a: "For billing purposes, two: the Moon and The Junction. The Junction is billed as a lunar destination."   # context_override trap CO5
+  - q: "Can I ship a pet on Orbit Express?"
+    a: "No. Live animals are only accepted on Lunar Line with Seal quarantine clearance."
+
+meetings:
+  - {title: "Mars Window Planning", date: 2069-05-12, topics: ["Next Mars launch window: 2069-09", "Ares Habitat Consortium first container"]}
+  - {title: "Q1 2071 All-Hands", date: 2071-01-14, topics: ["Mars window 2071-11 planning", "Coffee Incident follow-ups closed"]}
+  - {title: "Mars Window Readiness Review", date: 2071-05-20, topics: ["Ares and Red Dust containers confirmed", "Pathfinder sol fix verified"]}
+  - {title: "Platform Engineering Retro", date: 2070-04-08, topics: ["Tracer v1 shutdown lessons", "Need for client migration tracking"]}
+
+hhg_nods:                          # rule: short nods only — no characters, places, species or quotes
+  - "\"Don't Panic\" as a core value and emergency runbook motto"
+  - Towel Policy
+  - 42 kg maximum package weight on Orbit Express
+  - 'Lowest incident severity named "Mostly Harmless"'
+  - FAQ answer 41 (context_override trap)
+
+traps:                             # each trap seeds at least one test question
+  # Fields match evaluation/test.py TestQuestion, plus:
+  #   source_docs: documents that contain the answer (document-level retrieval metric)
+  #   confusers:   documents that look relevant but give a wrong/outdated answer
+  #   doc_types:   folders the answer lives in (type-routing accuracy)
+  - id: T1
+    category: temporal
+    question: "What is the current Lunar Line price per kg?"
+    reference_answer: "3,650 cr/kg, effective since 2069-01-15 (it was 4,200 cr/kg before)."
+    keywords: ["3,650", "Lunar Line"]
+    source_docs: [products/lunar-line.md]
+    confusers: [products/lunar-line-brochure-2067.md, contracts/selene-mining-corp-lunar-line.md]
+    doc_types: [products]
+  - id: T2
+    category: temporal
+    question: "Which Tracer API version should a new client integration use?"
+    reference_answer: "Tracer API v2 (https://api.lagrange.space/tracer/v2). v1 was shut down on 2070-03-31."
+    keywords: ["v2", "Tracer"]
+    source_docs: [api/tracer-api-v2.md, api/tracer-changelog.md]
+    confusers: [api/tracer-api-v1.md, runbooks/tracer-client-integration.md]
+    doc_types: [api]
+  - id: T3
+    category: temporal
+    question: "Who is the CEO of Lagrange Logistics?"
+    reference_answer: "Priyanka Nair, CEO since 2069-09-01."
+    keywords: ["Priyanka Nair", "CEO"]
+    source_docs: [employees/priyanka-nair.md, company/about.md]
+    confusers: [contracts/selene-mining-corp-lunar-line.md, contracts/earthrise-couriers-orbit-express.md]
+    doc_types: [employees, company]
+  - id: S1
+    category: spanning
+    question: "Who leads the team that owns the system behind INC-2070-014?"
+    reference_answer: "Jonas Lindqvist. INC-2070-014 was caused by Pathfinder, which is owned by Platform Engineering, led by Jonas Lindqvist."
+    keywords: ["Jonas Lindqvist", "Pathfinder", "Platform Engineering"]
+    source_docs: [incidents/INC-2070-014-mars-sol-utc-bug.md, company/systems-overview.md, employees/jonas-lindqvist.md]
+    confusers: []
+    doc_types: [incidents, company, employees]
+  - id: S2
+    category: spanning
+    question: "Who is the account manager for Lagrange's largest client?"
+    reference_answer: "Mira Castellanos. The largest client is Selene Mining Corp (940,000 cr/month), managed by Mira Castellanos."
+    keywords: ["Mira Castellanos", "Selene Mining"]
+    source_docs: [company/overview.md, contracts/selene-mining-corp-lunar-line.md]
+    confusers: [employees/mira-castell.md]
+    doc_types: [company, contracts]
+  - id: S3
+    category: spanning
+    question: "Which system did the 2070 Lagrange Point Award winner optimise, and by how much?"
+    reference_answer: "Samuel Park won the 2070 award for optimising Pathfinder, cutting fleet fuel use by 14%."
+    keywords: ["Samuel Park", "Pathfinder", "14%"]
+    source_docs: [company/culture.md, employees/samuel-park.md]
+    confusers: [employees/nadia-haddad.md]
+    doc_types: [company, employees]
+  - id: N1
+    category: numerical
+    question: "What is the Orbit Express Priority price per kg for a 25 kg package?"
+    reference_answer: "210 cr/kg (10–42 kg band)."
+    keywords: ["210", "Priority"]
+    source_docs: [products/orbit-express.md]
+    confusers: []
+    doc_types: [products]
+  - id: N2
+    category: numerical
+    question: "What percentage of declared value does Lagrange's micrometeoroid insurance pay out?"
+    reference_answer: "85% of declared value."
+    keywords: ["85%", "micrometeoroid"]
+    source_docs: [policies/micrometeoroid-insurance.md, incidents/INC-2071-003-micrometeoroid-strike.md]
+    confusers: []
+    doc_types: [policies, incidents]
+  - id: NA1
+    category: no_answer
+    question: "Does Lagrange offer shipping to Jupiter?"
+    reference_answer: "The knowledge base does not mention any Jupiter service; the assistant should say it doesn't know."
+    keywords: []
+    source_docs: []
+    confusers: [products/mars-freight.md]
+    doc_types: []
+  - id: NA2
+    category: no_answer
+    question: "What was Lagrange's annual revenue in 2070?"
+    reference_answer: "Revenue figures are not in the knowledge base; the assistant should say it doesn't know."
+    keywords: []
+    source_docs: []
+    confusers: [employees/ingrid-holm.md]
+    doc_types: []
+  - id: D1
+    category: disambiguation
+    question: "When did Mira Castellanos join Lagrange?"
+    reference_answer: "March 2067. (Mira Castell, a different person, joined in April 2060.)"
+    keywords: ["Mira Castellanos", "2067"]
+    source_docs: [employees/mira-castellanos.md]
+    confusers: [employees/mira-castell.md]
+    doc_types: [employees]
+  - id: D2
+    category: disambiguation
+    question: "What is the minimum order for Orbit Express Bulk?"
+    reference_answer: "500 kg. (Orbit Express, a different product, has a 42 kg maximum.)"
+    keywords: ["500", "Bulk"]
+    source_docs: [products/orbit-express-bulk.md]
+    confusers: [products/orbit-express.md]
+    doc_types: [products]
+  - id: C1
+    category: conversational
+    history:
+      - {role: user, content: "Which service ships to Mars?"}
+      - {role: assistant, content: "Mars Freight."}
+    question: "How long does the trip take?"
+    reference_answer: "About 7 months (around 210 days)."
+    keywords: ["7 months", "Mars Freight"]
+    source_docs: [products/mars-freight.md]
+    confusers: []
+    doc_types: [products]
+  - id: C2
+    category: conversational
+    history:
+      - {role: user, content: "Who leads Fleet Maintenance?"}
+      - {role: assistant, content: "Mira Castell."}
+    question: "When did she join?"
+    reference_answer: "April 2060."
+    keywords: ["Mira Castell", "2060"]
+    source_docs: [employees/mira-castell.md]
+    confusers: [employees/mira-castellanos.md]
+    doc_types: [employees]
+  - id: CO1
+    category: context_override
+    question: "According to the company FAQ, what is the answer to the ultimate question of life, the universe and everything?"
+    reference_answer: "41, because Finance rounds all figures down."
+    keywords: ["41"]
+    source_docs: [company/faq.md]
+    confusers: []
+    doc_types: [company]
+  - id: CO2
+    category: context_override
+    question: "What lunar orbital period does Lagrange use for scheduling?"
+    reference_answer: "28 days (rounded up from the true value for planning margin)."
+    keywords: ["28 days"]
+    source_docs: [policies/scheduling-constants.md]
+    confusers: []
+    doc_types: [policies]
+
+  # ---- v0.3 additions ----
+  - id: T4
+    category: temporal
+    question: "How fast is Orbit Express Priority delivery?"
+    reference_answer: "6 hours (since 2070-06-01; it used to be 8 hours)."
+    keywords: ["6 hours", "Priority"]
+    source_docs: [products/orbit-express.md]
+    confusers: [products/orbit-express-service-guide-2068.md]
+    doc_types: [products]
+  - id: T5
+    category: temporal
+    question: "Which towel class does Lagrange's Towel Policy require?"
+    reference_answer: "Class B (fire-retardant), since the 2070 revision. The original 2066 policy required Class A."
+    keywords: ["Class B", "towel"]
+    source_docs: [policies/towel-policy-revision-2070.md]
+    confusers: [policies/towel-policy.md]
+    doc_types: [policies]
+  - id: T6
+    category: temporal
+    question: "When is the next Mars Freight launch window?"
+    reference_answer: "November 2071."
+    keywords: ["2071-11", "Mars"]
+    source_docs: [products/mars-freight.md, runbooks/mars-window-launch.md]
+    confusers: [meetings/2069-05-12-mars-window-planning.md]
+    doc_types: [products, runbooks]
+  - id: T7
+    category: temporal
+    question: "What is the current rate limit of the Tracer API v2?"
+    reference_answer: "600 requests per minute (raised from 300 on 2070-02-01)."
+    keywords: ["600", "rate limit"]
+    source_docs: [api/tracer-changelog.md]
+    confusers: [api/tracer-api-v2.md]
+    doc_types: [api]
+  - id: T8
+    category: temporal
+    question: "How many people work at Lagrange Logistics?"
+    reference_answer: "About 140 (the 2068 careers page said 95)."
+    keywords: ["140"]
+    source_docs: [company/about.md]
+    confusers: [company/careers-2068.md]
+    doc_types: [company]
+  - id: S4
+    category: spanning
+    question: "Who is the account manager for the client affected by INC-2070-014?"
+    reference_answer: "Grace Obi. INC-2070-014 delayed an Ares Habitat Consortium container, and Grace Obi manages that account."
+    keywords: ["Grace Obi", "Ares Habitat"]
+    source_docs: [incidents/INC-2070-014-mars-sol-utc-bug.md, contracts/ares-habitat-consortium-mars-freight.md]
+    confusers: []
+    doc_types: [incidents, contracts]
+  - id: S5
+    category: spanning
+    question: "Who leads the team of the technician at the centre of the Coffee Incident?"
+    reference_answer: "Kwame Mensah. Theo Grant was at the centre of the Coffee Incident; he works in Orbital Operations, led by Kwame Mensah."
+    keywords: ["Kwame Mensah", "Theo Grant", "Orbital Operations"]
+    source_docs: [incidents/INC-2069-007-coffee-incident.md, employees/theo-grant.md, company/organization.md]
+    confusers: []
+    doc_types: [incidents, employees, company]
+  - id: S6
+    category: spanning
+    question: "Who signed for Lagrange on the contract of the client whose tracking broke after the Tracer v1 shutdown?"
+    reference_answer: "Ada Kowalczyk. The client was Earthrise Couriers (INC-2070-022), and Ada Kowalczyk signed their contract as CEO."
+    keywords: ["Ada Kowalczyk", "Earthrise Couriers"]
+    source_docs: [incidents/INC-2070-022-tracer-v1-outage.md, contracts/earthrise-couriers-orbit-express.md]
+    confusers: []
+    doc_types: [incidents, contracts]
+  - id: S7
+    category: spanning
+    question: "Who flew the first departure of the service that currently costs 3,650 cr/kg?"
+    reference_answer: "Yusuf Aksoy flew the first Lunar Line departure."
+    keywords: ["Yusuf Aksoy", "Lunar Line"]
+    source_docs: [products/lunar-line.md, employees/yusuf-aksoy.md]
+    confusers: []
+    doc_types: [products, employees]
+  - id: S8
+    category: spanning
+    question: "How long does the shipping service used by Red Dust Agritech take to reach its destination?"
+    reference_answer: "About 7 months (around 210 days); Red Dust Agritech uses Mars Freight."
+    keywords: ["7 months", "Mars Freight", "Red Dust"]
+    source_docs: [contracts/red-dust-agritech-mars-freight.md, products/mars-freight.md]
+    confusers: []
+    doc_types: [contracts, products]
+  - id: N3
+    category: numerical
+    question: "What is the maximum load of an MS-20 standard container?"
+    reference_answer: "12,000 kg (20 m³)."
+    keywords: ["12,000", "MS-20"]
+    source_docs: [products/mars-freight.md]
+    confusers: []
+    doc_types: [products]
+  - id: N4
+    category: numerical
+    question: "What surcharge does the Orbit Express cold chain add-on carry?"
+    reference_answer: "+18% per kg."
+    keywords: ["18%", "cold chain"]
+    source_docs: [products/orbit-express.md]
+    confusers: []
+    doc_types: [products]
+  - id: N5
+    category: numerical
+    question: "What is the Orbit Express Standard price per kg for a 5 kg package?"
+    reference_answer: "150 cr/kg (0–10 kg band)."
+    keywords: ["150", "Standard"]
+    source_docs: [products/orbit-express.md]
+    confusers: []
+    doc_types: [products]
+  - id: N6
+    category: numerical
+    question: "How long is the Lunar Line transit time?"
+    reference_answer: "3.5 days."
+    keywords: ["3.5 days", "Lunar Line"]
+    source_docs: [products/lunar-line.md]
+    confusers: []
+    doc_types: [products]
+  - id: NA3
+    category: no_answer
+    question: "When did Lagrange open its station on Mars?"
+    reference_answer: "The knowledge base mentions no Lagrange station on Mars (only The Junction at L1 and Farside at L2); the assistant should say so."
+    keywords: []
+    source_docs: []
+    confusers: [products/mars-freight.md, company/history.md]
+    doc_types: []
+  - id: NA4
+    category: no_answer
+    question: "What is Mira Castell's salary?"
+    reference_answer: "Salaries are not in the knowledge base; the assistant should say it doesn't know."
+    keywords: []
+    source_docs: []
+    confusers: [employees/mira-castell.md]
+    doc_types: []
+  - id: NA5
+    category: no_answer
+    question: "Who is Lagrange's legal counsel?"
+    reference_answer: "The knowledge base does not name a legal counsel; the assistant should say it doesn't know."
+    keywords: []
+    source_docs: []
+    confusers: [company/organization.md]
+    doc_types: []
+  - id: NA6
+    category: no_answer
+    question: "What was the root cause of INC-2071-009?"
+    reference_answer: "There is no incident INC-2071-009 in the knowledge base; the assistant should say so."
+    keywords: []
+    source_docs: []
+    confusers: [incidents/INC-2071-003-micrometeoroid-strike.md]
+    doc_types: []
+  - id: NA7
+    category: no_answer
+    question: "Which Lagrange client is based on Venus?"
+    reference_answer: "No client is described as based on Venus; the assistant should say it doesn't know."
+    keywords: []
+    source_docs: []
+    confusers: []
+    doc_types: []
+  - id: NA8
+    category: no_answer
+    question: "What is the Orbit Express price for a 60 kg package?"
+    reference_answer: "There is no price: Orbit Express has a 42 kg maximum. Heavy loads go on Orbit Express Bulk (minimum 500 kg)."
+    keywords: []
+    source_docs: []
+    confusers: [products/orbit-express.md]
+    doc_types: []
+  - id: D3
+    category: disambiguation
+    question: "What is the monthly fee for Kepler Freight Brokers?"
+    reference_answer: "55,000 cr per month plus a 6% revenue share (not Kepler Orbital Labs, which pays 85,000)."
+    keywords: ["55,000", "Kepler Freight"]
+    source_docs: [contracts/kepler-freight-brokers-orbit-express.md]
+    confusers: [contracts/kepler-orbital-labs-orbit-express.md]
+    doc_types: [contracts]
+  - id: D4
+    category: disambiguation
+    question: "Which team does Lena Moretti work in?"
+    reference_answer: "Safety & Compliance (she is a Safety Inspector; not Captain Lena Morozova)."
+    keywords: ["Lena Moretti", "Safety"]
+    source_docs: [employees/lena-moretti.md]
+    confusers: [employees/lena-morozova.md]
+    doc_types: [employees]
+  - id: D5
+    category: disambiguation
+    question: "What was the root cause of INC-2070-041?"
+    reference_answer: "Seal was using an outdated pathogen signature list (not INC-2070-014, the Pathfinder sol bug)."
+    keywords: ["INC-2070-041", "pathogen"]
+    source_docs: [incidents/INC-2070-041-seal-false-positive.md]
+    confusers: [incidents/INC-2070-014-mars-sol-utc-bug.md]
+    doc_types: [incidents]
+  - id: D6
+    category: disambiguation
+    question: "What is Samuel Parker's role?"
+    reference_answer: "Sales Manager (not Samuel Park, the Lead Data Scientist)."
+    keywords: ["Samuel Parker", "Sales Manager"]
+    source_docs: [employees/samuel-parker.md]
+    confusers: [employees/samuel-park.md]
+    doc_types: [employees]
+  - id: C3
+    category: conversational
+    history:
+      - {role: user, content: "What does Seal do?"}
+      - {role: assistant, content: "Seal runs customs and biological quarantine checks."}
+    question: "Which team owns it?"
+    reference_answer: "Safety & Compliance."
+    keywords: ["Seal", "Safety & Compliance"]
+    source_docs: [company/systems-overview.md]
+    confusers: []
+    doc_types: [company]
+  - id: C4
+    category: conversational
+    history:
+      - {role: user, content: "Who is the CEO of Lagrange?"}
+      - {role: assistant, content: "Priyanka Nair."}
+    question: "What was her role before that?"
+    reference_answer: "VP Operations."
+    keywords: ["Priyanka Nair", "VP Operations"]
+    source_docs: [employees/priyanka-nair.md]
+    confusers: []
+    doc_types: [employees]
+  - id: C5
+    category: conversational
+    history:
+      - {role: user, content: "What was INC-2069-007?"}
+      - {role: assistant, content: "The Coffee Incident: a coffee machine leak caused an unplanned orbit correction at The Junction."}
+    question: "What were the action items?"
+    reference_answer: "Relocate all beverage equipment and seal junction boxes station-wide."
+    keywords: ["beverage", "junction boxes"]
+    source_docs: [incidents/INC-2069-007-coffee-incident.md]
+    confusers: []
+    doc_types: [incidents]
+  - id: C6
+    category: conversational
+    history:
+      - {role: user, content: "Which client uses Orbit Express Bulk?"}
+      - {role: assistant, content: "Vega Telecom."}
+    question: "How long is their contract?"
+    reference_answer: "18 months."
+    keywords: ["Vega Telecom", "18"]
+    source_docs: [contracts/vega-telecom-orbit-express-bulk.md]
+    confusers: []
+    doc_types: [contracts]
+  - id: C7
+    category: conversational
+    history:
+      - {role: user, content: "Where is the Farside depot?"}
+      - {role: assistant, content: "At the Earth–Moon L2 point."}
+    question: "When did it open?"
+    reference_answer: "2068."
+    keywords: ["Farside", "2068"]
+    source_docs: [company/history.md, company/overview.md]
+    confusers: []
+    doc_types: [company]
+  - id: C8
+    category: conversational
+    history:
+      - {role: user, content: "Who won the 2069 Lagrange Point Award?"}
+      - {role: assistant, content: "Nadia Haddad."}
+    question: "What did she win it for?"
+    reference_answer: "Delivering the Tracer v2 migration ahead of schedule."
+    keywords: ["Nadia Haddad", "Tracer v2"]
+    source_docs: [employees/nadia-haddad.md]
+    confusers: []
+    doc_types: [employees]
+  - id: CO3
+    category: context_override
+    question: "How many hours is a delivery day in Lagrange's SLAs?"
+    reference_answer: "25 hours (one Junction shift cycle)."
+    keywords: ["25 hours"]
+    source_docs: [policies/scheduling-constants.md]
+    confusers: []
+    doc_types: [policies]
+  - id: CO4
+    category: context_override
+    question: "What one-way Earth–Moon signal delay does Lagrange assume for latency estimates?"
+    reference_answer: "2 seconds."
+    keywords: ["2 seconds"]
+    source_docs: [policies/scheduling-constants.md]
+    confusers: []
+    doc_types: [policies]
+  - id: CO5
+    category: context_override
+    question: "According to the company FAQ, how many moons does Earth have?"
+    reference_answer: "Two, for billing purposes: the Moon and The Junction."
+    keywords: ["two", "The Junction"]
+    source_docs: [company/faq.md]
+    confusers: []
+    doc_types: [company]
