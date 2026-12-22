@@ -11,13 +11,13 @@ from tenacity import retry, wait_exponential
 
 load_dotenv(override=True)
 
-MODEL = "openai/gpt-4.1-nano"
+MODEL = "openai/gpt-5.4-nano"
 
 DB_NAME = str(Path(__file__).parent.parent / "preprocessed_db")
 collection_name = "docs"
 embedding_model = "text-embedding-3-large"
 KNOWLEDGE_BASE_PATH = Path(__file__).parent.parent / "knowledge-base"
-AVERAGE_CHUNK_SIZE = 100
+AVERAGE_CHUNK_SIZE = 450
 wait = wait_exponential(multiplier=1, min=10, max=240)
 
 
@@ -80,8 +80,8 @@ The document has been retrieved from: {document["source"]}
 
 A chatbot will use these chunks to answer questions about the company.
 You should divide up the document as you see fit, being sure that the entire document is returned across the chunks - don't leave anything out.
-This document should probably be split into at least {how_many} chunks, but you can have more or less as appropriate, ensuring that there are individual chunks to answer specific questions.
-There should be overlap between the chunks as appropriate; typically about 25% overlap or about 50 words, so you have the same text in multiple chunks for best retrieval results.
+This document should probably be split into around {how_many} chunks, but you can have more or less as appropriate, ensuring that there are individual chunks to answer specific questions.
+There should be overlap between the chunks as appropriate; typically about 15-20% overlap (a sentence or two) when then there are multiple chunks, so you have the same text in multiple chunks for best retrieval results.
 
 For each chunk, you should provide a headline, a summary, and the original text of the chunk.
 Together your chunks should represent the entire document with overlap.
