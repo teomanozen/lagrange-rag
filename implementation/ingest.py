@@ -7,7 +7,8 @@ from chromadb import PersistentClient
 from tqdm import tqdm
 from litellm import completion
 from multiprocessing import Pool
-from tenacity import retry, wait_exponential
+
+from implementation.retrying import retry_api
 
 
 load_dotenv(override=True)
@@ -19,7 +20,6 @@ collection_name = "docs"
 embedding_model = "text-embedding-3-large"
 KNOWLEDGE_BASE_PATH = Path(__file__).parent.parent / "knowledge-base"
 AVERAGE_CHUNK_SIZE = 450
-wait = wait_exponential(multiplier=1, min=10, max=240)
 
 
 WORKERS = 3
@@ -109,7 +109,7 @@ def make_messages(document):
     ]
 
 
-@retry(wait=wait)
+@retry_api
 def process_document(document):
     messages = make_messages(document)
     response = completion(model=MODEL, messages=messages, response_format=Chunks)

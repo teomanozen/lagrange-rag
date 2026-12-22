@@ -5,7 +5,8 @@ from chromadb import PersistentClient
 from litellm import completion
 from pydantic import BaseModel, Field
 from pathlib import Path
-from tenacity import retry, wait_exponential
+
+from implementation.retrying import retry_api
 
 
 load_dotenv(override=True)
@@ -18,7 +19,6 @@ SUMMARIES_PATH = Path(__file__).parent.parent / "summaries"
 
 collection_name = "docs"
 embedding_model = "text-embedding-3-large"
-wait = wait_exponential(multiplier=1, min=10, max=240)
 
 openai = OpenAI()
 
@@ -57,7 +57,7 @@ class RankOrder(BaseModel):
     )
 
 
-@retry(wait=wait)
+@retry_api
 def rerank(question, chunks):
     system_prompt = """
 You are a document re-ranker.
@@ -94,7 +94,7 @@ def make_rag_messages(question, history, chunks):
     )
 
 
-@retry(wait=wait)
+@retry_api
 def rewrite_query(question, history=None):
     """Rewrite the user's question to be a more specific question that is more likely to surface relevant content in the Knowledge Base."""
     history = history or []
@@ -125,8 +125,10 @@ def merge_chunks(chunks, reranked):
     return merged
 
 
+@retry_api
 def fetch_context_unranked(question):
-    query = openai.embeddings.create(model=embedding_model, input=[question]).data[0].embedding
+    response = openai.embeddings.create(model=embedding_model, input=[question])
+    query = response.data[0].embedding
     results = collection.query(query_embeddings=[query], n_results=RETRIEVAL_K)
     chunks = []
     for result in zip(results["documents"][0], results["metadatas"][0]):
@@ -150,7 +152,12 @@ def fetch_context(original_question, history=None):
     return chunks[:FINAL_K]
 
 
-@retry(wait=wait)
+@retry_api
+def generate_answer(messages):
+    response = completion(model=MODEL, messages=messages)
+    return response.choices[0].message.content
+
+
 def answer_question(question: str, history: list[dict] | None = None) -> tuple[str, list]:
     """
     Answer a question using RAG and return the answer and the retrieved context
@@ -158,5 +165,4 @@ def answer_question(question: str, history: list[dict] | None = None) -> tuple[s
     history = history or []
     chunks = fetch_context(question, history)
     messages = make_rag_messages(question, history, chunks)
-    response = completion(model=MODEL, messages=messages)
-    return response.choices[0].message.content, chunks
+    return generate_answer(messages), chunks
