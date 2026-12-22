@@ -8,6 +8,7 @@ from tqdm import tqdm
 from litellm import completion
 from multiprocessing import Pool
 
+from implementation import usage
 from implementation.retrying import retry_api
 
 
@@ -113,9 +114,11 @@ def make_messages(document):
 def process_document(document):
     messages = make_messages(document)
     response = completion(model=MODEL, messages=messages, response_format=Chunks)
+    usage.track("chunking", MODEL, response)
     reply = response.choices[0].message.content
     doc_as_chunks = Chunks.model_validate_json(reply).chunks
-    return [chunk.as_result(document) for chunk in doc_as_chunks]
+    # Workers are separate processes, so each one hands its usage back to the main process
+    return [chunk.as_result(document) for chunk in doc_as_chunks], usage.take()
 
 
 def create_chunks(documents):
@@ -125,8 +128,9 @@ def create_chunks(documents):
     """
     chunks = []
     with Pool(processes=WORKERS) as pool:
-        for result in tqdm(pool.imap_unordered(process_document, documents), total=len(documents)):
+        for result, worker_usage in tqdm(pool.imap_unordered(process_document, documents), total=len(documents)):
             chunks.extend(result)
+            usage.calls.extend(worker_usage)
     return chunks
 
 
@@ -137,6 +141,7 @@ def create_embeddings(chunks):
 
     texts = [chunk.page_content for chunk in chunks]
     response = openai.embeddings.create(model=embedding_model, input=texts)
+    usage.track("embedding", embedding_model, response)
     vectors = [e.embedding for e in response.data]
 
     collection = chroma.get_or_create_collection(collection_name)
@@ -153,3 +158,4 @@ if __name__ == "__main__":
     chunks = create_chunks(documents)
     create_embeddings(chunks)
     print("Ingestion complete")
+    usage.print_summary()

@@ -6,6 +6,7 @@ from litellm import completion
 from pydantic import BaseModel, Field
 from pathlib import Path
 
+from implementation import usage
 from implementation.retrying import retry_api
 
 
@@ -76,6 +77,7 @@ Reply only with the list of ranked chunk ids, nothing else. Include all the chun
         {"role": "user", "content": user_prompt},
     ]
     response = completion(model=MODEL, messages=messages, response_format=RankOrder)
+    usage.track("rerank", MODEL, response)
     reply = response.choices[0].message.content
     order = RankOrder.model_validate_json(reply).order
     return [chunks[i - 1] for i in order]
@@ -113,6 +115,7 @@ It should be a VERY short specific question most likely to surface content. Focu
 IMPORTANT: Respond ONLY with the precise knowledgebase query, nothing else.
 """
     response = completion(model=MODEL, messages=[{"role": "system", "content": message}])
+    usage.track("rewrite", MODEL, response)
     return response.choices[0].message.content
 
 
@@ -128,6 +131,7 @@ def merge_chunks(chunks, reranked):
 @retry_api
 def fetch_context_unranked(question):
     response = openai.embeddings.create(model=embedding_model, input=[question])
+    usage.track("embedding", embedding_model, response)
     query = response.data[0].embedding
     results = collection.query(query_embeddings=[query], n_results=RETRIEVAL_K)
     chunks = []
@@ -155,6 +159,7 @@ def fetch_context(original_question, history=None):
 @retry_api
 def generate_answer(messages):
     response = completion(model=MODEL, messages=messages)
+    usage.track("answer", MODEL, response)
     return response.choices[0].message.content
 
 

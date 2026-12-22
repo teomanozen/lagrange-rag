@@ -5,6 +5,7 @@ from litellm import completion
 from dotenv import load_dotenv
 
 from evaluation.test import TestQuestion, load_tests
+from implementation import usage
 from implementation.answer import answer_question, fetch_context
 
 
@@ -162,6 +163,7 @@ Provide detailed feedback and scores from 1 (very poor) to 5 (ideal) for each di
 
     # Call LLM judge with structured outputs (async)
     judge_response = completion(model=MODEL, messages=judge_messages, response_format=AnswerEval)
+    usage.track("judge", MODEL, judge_response)
 
     answer_eval = AnswerEval.model_validate_json(judge_response.choices[0].message.content)
 
@@ -239,6 +241,7 @@ def run_cli_evaluation(test_number: int):
     print(f"  Accuracy: {answer_result.accuracy:.2f}/5")
     print(f"  Completeness: {answer_result.completeness:.2f}/5")
     print(f"  Relevance: {answer_result.relevance:.2f}/5")
+    usage.print_summary()
     print(f"\n{'=' * 80}\n")
 
 

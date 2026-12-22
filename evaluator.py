@@ -4,6 +4,7 @@ from collections import defaultdict
 from dotenv import load_dotenv
 
 from evaluation.eval import evaluate_all_retrieval, evaluate_all_answers
+from implementation import usage
 
 load_dotenv(override=True)
 
@@ -84,6 +85,7 @@ def run_retrieval_evaluation(progress=gr.Progress()):
     category_mrr = defaultdict(list)
     count = 0
 
+    usage.take()  # start counting from zero
     for test, result, prog_value in evaluate_all_retrieval():
         count += 1
         total_mrr += result.mrr
@@ -94,6 +96,8 @@ def run_retrieval_evaluation(progress=gr.Progress()):
 
         # Update progress bar only
         progress(prog_value, desc=f"Evaluating test {count}...")
+
+    usage.print_summary()
 
     # Calculate final averages
     avg_mrr = total_mrr / count
@@ -107,7 +111,7 @@ def run_retrieval_evaluation(progress=gr.Progress()):
         {format_metric_html("Normalized DCG (nDCG)", avg_ndcg, "ndcg")}
         {format_metric_html("Keyword Coverage", avg_coverage, "coverage", is_percentage=True)}
         <div style="margin-top: 20px; padding: 10px; background-color: #d4edda; border-radius: 5px; text-align: center; border: 1px solid #c3e6cb;">
-            <span style="font-size: 14px; color: #155724; font-weight: bold;">✓ Evaluation Complete: {count} tests</span>
+            <span style="font-size: 14px; color: #155724; font-weight: bold;">✓ Evaluation Complete: {count} tests · ${usage.total_cost():.4f}</span>
         </div>
     </div>
     """
@@ -131,6 +135,7 @@ def run_answer_evaluation(progress=gr.Progress()):
     category_accuracy = defaultdict(list)
     count = 0
 
+    usage.take()  # start counting from zero
     for test, result, prog_value in evaluate_all_answers():
         count += 1
         total_accuracy += result.accuracy
@@ -141,6 +146,8 @@ def run_answer_evaluation(progress=gr.Progress()):
 
         # Update progress bar only
         progress(prog_value, desc=f"Evaluating test {count}...")
+
+    usage.print_summary()
 
     # Calculate final averages
     avg_accuracy = total_accuracy / count
@@ -154,7 +161,7 @@ def run_answer_evaluation(progress=gr.Progress()):
         {format_metric_html("Completeness", avg_completeness, "completeness", score_format=True)}
         {format_metric_html("Relevance", avg_relevance, "relevance", score_format=True)}
         <div style="margin-top: 20px; padding: 10px; background-color: #d4edda; border-radius: 5px; text-align: center; border: 1px solid #c3e6cb;">
-            <span style="font-size: 14px; color: #155724; font-weight: bold;">✓ Evaluation Complete: {count} tests</span>
+            <span style="font-size: 14px; color: #155724; font-weight: bold;">✓ Evaluation Complete: {count} tests · ${usage.total_cost():.4f}</span>
         </div>
     </div>
     """
