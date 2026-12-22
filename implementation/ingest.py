@@ -1,3 +1,4 @@
+import re
 from pathlib import Path
 from openai import OpenAI
 from dotenv import load_dotenv
@@ -43,7 +44,7 @@ class Chunk(BaseModel):
     )
 
     def as_result(self, document):
-        metadata = {"source": document["source"], "type": document["type"]}
+        metadata = {"source": document["source"], "type": document["type"], "date": document["date"]}
         return Result(
             page_content=self.headline + "\n\n" + self.summary + "\n\n" + self.original_text,
             metadata=metadata,
@@ -52,6 +53,11 @@ class Chunk(BaseModel):
 
 class Chunks(BaseModel):
     chunks: list[Chunk]
+
+
+def read_date(text):
+    """Return the date from the document's front matter, e.g. "2069-01-15"."""
+    return re.search(r"^date: (\S+)", text, re.MULTILINE).group(1)
 
 
 def fetch_documents():
@@ -63,7 +69,10 @@ def fetch_documents():
         doc_type = folder.name
         for file in folder.rglob("*.md"):
             with open(file, "r", encoding="utf-8") as f:
-                documents.append({"type": doc_type, "source": file.as_posix(), "text": f.read()})
+                text = f.read()
+            documents.append(
+                {"type": doc_type, "source": file.as_posix(), "date": read_date(text), "text": text}
+            )
 
     print(f"Loaded {len(documents)} documents")
     return documents
@@ -127,8 +136,8 @@ def create_embeddings(chunks):
         chroma.delete_collection(collection_name)
 
     texts = [chunk.page_content for chunk in chunks]
-    emb = openai.embeddings.create(model=embedding_model, input=texts).data
-    vectors = [e.embedding for e in emb]
+    response = openai.embeddings.create(model=embedding_model, input=texts)
+    vectors = [e.embedding for e in response.data]
 
     collection = chroma.get_or_create_collection(collection_name)
 
