@@ -87,8 +87,8 @@ Run everything from the repo root with uv, as modules: `uv run python -m generat
 **Environment (.env):** `OPENAI_API_KEY`; `GENERATOR_MODEL` and `AUDIT_MODEL` (generator.py; last good
 run: gpt-5.4-mini for generation, gpt-5.4 for audit); `TEMPLATE_KB_PATH` (Insurellm knowledge base,
 used only as structural templates by the generator); `USE_REWRITE` / `USE_RERANK` (answer.py, default on).
-Model names are hard-coded in several files: answer.py (`MODEL`, currently a groq model, so it needs a
-Groq key or a change), ingest.py (`MODEL`, chunking), eval.py (`MODEL`, the judge). Keep the judge
+Model names are hard-coded in several files: answer.py (`MODEL`, used for rewrite,
+rerank and the answer), ingest.py (`MODEL`, chunking), eval.py (`MODEL`, the judge). Keep the judge
 different from (and ideally stronger than) the answering model. Check with the user before changing models.
 
 **Cost and run time:** ingest makes one LLM call per document (65) plus embeddings. A full answer
