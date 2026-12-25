@@ -1,11 +1,12 @@
 import sys
 import math
+from pathlib import Path
 from pydantic import BaseModel, Field
 from litellm import completion
 from dotenv import load_dotenv
 
 from evaluation.test import TestQuestion, load_tests
-from implementation import usage
+from implementation import answer, usage
 from implementation.answer import answer_question, fetch_context
 
 
@@ -79,19 +80,21 @@ def calculate_ndcg(keyword: str, retrieved_docs: list, k: int = 10) -> float:
     return dcg / idcg if idcg > 0 else 0.0
 
 
-def evaluate_retrieval(test: TestQuestion, k: int = 10) -> RetrievalEval:
+def evaluate_retrieval(test: TestQuestion, k: int = 10, retrieved_docs: list | None = None) -> RetrievalEval:
     """
     Evaluate retrieval performance for a test question.
 
     Args:
         test: TestQuestion object containing question and keywords
         k: Number of top documents to retrieve (default 10)
+        retrieved_docs: Chunks to score; retrieved here if not given
 
     Returns:
         RetrievalEval object with MRR, nDCG, and keyword coverage metrics
     """
     # Retrieve documents using shared answer module (history makes follow-up questions answerable)
-    retrieved_docs = fetch_context(test.question, test.history)
+    if retrieved_docs is None:
+        retrieved_docs = fetch_context(test.question, test.history)
 
     # Calculate MRR (average across all keywords)
     mrr_scores = [calculate_mrr(keyword, retrieved_docs) for keyword in test.keywords]
@@ -194,6 +197,17 @@ def evaluate_all_answers():
         yield test, result, progress
 
 
+def print_retrieved_chunks(test: TestQuestion, retrieved_docs: list):
+    """Show the rank of each chunk and the keywords in it: MRR and nDCG are computed from these ranks."""
+    print("\nRetrieved chunks (* = document that holds the answer, last column = keywords in the chunk)")
+    for rank, doc in enumerate(retrieved_docs, start=1):
+        name = "/".join(Path(doc.metadata["source"]).parts[-2:])
+        mark = "*" if name in test.source_docs else " "
+        found = [keyword for keyword in test.keywords if keyword.lower() in doc.page_content.lower()]
+        print(f"{rank:>3} {mark} {name:<55}{', '.join(found)}")
+    print()
+
+
 def run_cli_evaluation(test_number: int):
     """Run evaluation for a specific test (async helper for CLI)."""
     # Load tests
@@ -220,7 +234,11 @@ def run_cli_evaluation(test_number: int):
     print("Retrieval Evaluation")
     print(f"{'=' * 80}")
 
-    retrieval_result = evaluate_retrieval(test)
+    # Answer first, then score the same chunks the answer model saw
+    answer.SHOW_REWRITE = True
+    answer_result, generated_answer, retrieved_docs = evaluate_answer(test)
+    retrieval_result = evaluate_retrieval(test, retrieved_docs=retrieved_docs)
+    print_retrieved_chunks(test, retrieved_docs)
 
     print(f"MRR: {retrieval_result.mrr:.4f}")
     print(f"nDCG: {retrieval_result.ndcg:.4f}")
@@ -232,8 +250,6 @@ def run_cli_evaluation(test_number: int):
     print(f"\n{'=' * 80}")
     print("Answer Evaluation")
     print(f"{'=' * 80}")
-
-    answer_result, generated_answer, retrieved_docs = evaluate_answer(test)
 
     print(f"\nGenerated Answer:\n{generated_answer}")
     print(f"\nFeedback:\n{answer_result.feedback}")

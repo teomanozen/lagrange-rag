@@ -35,6 +35,9 @@ COMPANY = "Lagrange Logistics"
 USE_REWRITE = os.getenv("USE_REWRITE", "1") == "1"
 USE_RERANK = os.getenv("USE_RERANK", "1") == "1"
 
+# Print the rewritten question; the single-row evaluation turns this on
+SHOW_REWRITE = False
+
 SYSTEM_PROMPT = """
 You are a knowledgeable, friendly assistant representing the company {company}.
 You are chatting with a user about {company}.
@@ -157,6 +160,8 @@ def fetch_context(original_question, history=None):
     chunks = fetch_context_unranked(original_question)
     if USE_REWRITE:
         rewritten_question = rewrite_query(original_question, history)
+        if SHOW_REWRITE:
+            print(f"Rewritten question: {rewritten_question}")
         chunks = merge_chunks(chunks, fetch_context_unranked(rewritten_question))
     if USE_RERANK:
         chunks = rerank(original_question, chunks)
