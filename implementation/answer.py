@@ -1,4 +1,5 @@
 import os
+from itertools import zip_longest
 from openai import OpenAI
 from dotenv import load_dotenv
 from chromadb import PersistentClient
@@ -118,12 +119,19 @@ IMPORTANT: Respond ONLY with the precise knowledgebase query, nothing else.
     return response.choices[0].message.content
 
 
-def merge_chunks(chunks, reranked):
-    merged = chunks[:]
-    existing = [chunk.page_content for chunk in chunks]
-    for chunk in reranked:
-        if chunk.page_content not in existing:
-            merged.append(chunk)
+def merge_chunks(chunks, rewritten_chunks):
+    """Take one chunk from each list in turn, skipping duplicates.
+
+    With rerank off only the first FINAL_K chunks are kept, so appending the second list
+    to the end of the first would throw away everything the rewritten question found.
+    """
+    merged = []
+    existing = set()
+    for pair in zip_longest(chunks, rewritten_chunks):
+        for chunk in pair:
+            if chunk is not None and chunk.page_content not in existing:
+                existing.add(chunk.page_content)
+                merged.append(chunk)
     return merged
 
 
