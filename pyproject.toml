@@ -13,4 +13,5 @@ dependencies = [
     "tenacity",
     "tqdm",
     "python-dotenv",
+    "matplotlib>=3.11.2",
 ]
