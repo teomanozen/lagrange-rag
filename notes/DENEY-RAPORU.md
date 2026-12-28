@@ -16,7 +16,7 @@ Ham JSON çıktıları: `evaluation/results/<config>_<YYYY-MM-DD>.json`
 | Embedding | `text-embedding-3-large` | `implementation/ingest.py`, `implementation/answer.py` |
 | Cevap / Rewrite / Rerank | `openai/gpt-5.4-nano` | `implementation/answer.py` |
 | LLM-as-a-Judge | `gpt-5.4-mini` | `evaluation/eval.py` |
-| Retrieval parametreleri | `RETRIEVAL_K = 20`, `FINAL_K = 10` | `implementation/answer.py` |
+| Retrieval parametreleri | `RETRIEVAL_K = 20`, `FINAL_K = 3` | `implementation/answer.py` |
 | Varsayılan anahtarlar | `USE_REWRITE = 1`, `USE_RERANK = 1` | `implementation/answer.py` |
 | Bilgi tabanı | 65 doküman (dondurulmuş, ortalama ~812 karakter / 128 kelime) | `knowledge-base/` |
 | Test seti | 104 soru (55 `direct_fact` + 49 tuzak; retrieval metrikleri 96 soruda, 8 `no_answer` hariç) | `evaluation/tests.jsonl` |
@@ -31,6 +31,8 @@ Ham JSON çıktıları: `evaluation/results/<config>_<YYYY-MM-DD>.json`
 | Her parçaya `date` etiketi | Belge bölününce tarih kaybolabiliyor (tek belgelik denemede iki parçada da yoktu) | Kodda ve veritabanında (153/153 parça); cevap modeli henüz görmüyor |
 | Puanlayan model, cevap verenden farklı | Aynı olursa model kendi cevabını puanlar | Kodda |
 | Karşılaştırılan deneylerde aynı `ingest_id` | LLM parçalaması her ingest'te değişebilir; puan farkının nedeni karışmasın. İstisna: R02 ve L01, çünkü orada ölçülen şey parçalamanın kendisi | Kural |
+| Cevap modeline giden parça 10 → 3 (Teo, 2026-12-28) | 10 parçayla her soruda 65 belgenin ortalama 7'si geliyor, sade sistem 4.73 alıyordu; eklenen parçaların katkısını görecek yer kalmıyordu. Aynı kayıtlardan hesap: doc recall 10'da %95, 5'te %92, 3'te %86; belgesi eksik soru 8, 12, 19. Bedeli: üç belge isteyen `spanning` soruları çok zorlaşır | Kodda; bütün deneylerde aynı |
+| Puanlama yalnız sorulan şeye bakar (2026-12-28) | Beklenen cevaptaki ek notlar, biçim farkı ve belgelerden gelen doğru ayrıntılar puan kırdırıyordu. Sınır: puanlayan belgeleri görmez, uydurulmuş ek ayrıntıyı ancak beklenen cevapla çelişirse yakalar | Kodda; `evaluation/check_judge.py` ile sınandı, 20/20 |
 
 `ingest_id` biçimi: `<strateji><boyut>-<tarih>`, örnek `llm450-2026-12-22`.
 Aynı gün ikinci ingest olursa sonuna `-b` eklenir.
@@ -58,11 +60,20 @@ Aynı gün ikinci ingest olursa sonuna `-b` eklenir.
 | `disambiguation` | 6 | | | | | | |
 | `context_override` | 5 | | | | | | |
 
+Bütün sütunlar 3 parça ve yeni puanlama kuralıyla doldurulur. İlk R03 ölçümü (10 parça, eski kural) ayrı tutulur ve bu tabloyla karşılaştırılmaz: `direct_fact` 4.98 / 100, `temporal` 4.88 / 94, `spanning` 3.88 / 71, `no_answer` 4.12 / –, `conversational` 4.50 / 81, `numerical` 5.00 / 100, `disambiguation` 4.00 / 100, `context_override` 5.00 / 100.
+
 ---
 
 ## 5. Ne Şaşırttı, Ne Öğrendik
 
 _Her deneyden sonra bir iki cümle: beklediğim neydi, ne çıktı, neden olabilir?_
+
+**R03-K10 (sade sistem, 10 parça, eski puanlama, 2026-12-28), ajan okuması:**
+- 104 sorunun 90'ı doğrulukta 5 aldı, ortalama 4.73. 5'in altında kalan 14 cevap okundu: 3'ü gerçek hata (S2, S7, C2), 11'inde cevap bence doğru ama puanlama sert.
+- Üç gerçek hatanın üçü de arama hatası: gereken belge ilk 10'a girmedi (S2 `company/overview.md`, S7 `employees/yusuf-aksoy.md`, C2 `employees/mira-castell.md`). Cevap modeli üçünde de uydurmadı, "bilgi yok" dedi.
+- Beklenmeyen: rewrite kapalıyken 8 `conversational` sorunun 7'si 5 aldı.
+- Tavan etkisi: sade sistem 5'e çok yakın. Rewrite, rerank ve routing'in genel ortalamaya katabileceği en fazla 0.27 puan; puanlama oynaklığından ayırmak zor. Karşılaştırmada bu üç soruya, MRR'ye ve doc recall'a da bakılacak.
+- Puanlama sorunu: beklenen cevaptaki ek notlar ("Mira Castell başka biri" gibi) sorulmadığı halde puan kırdırıyor. Doğruluğu 5 olan 23 cevapta tamlık 5'in altında. Kural değişecekse bütün deneylerde aynı olmalı; cevaplar kayıtlı, yalnız puanlama tekrarlanabilir.
 
 ---
 
@@ -87,3 +98,7 @@ _Her deneyden sonra bir iki cümle: beklediğim neydi, ne çıktı, neden olabil
 - **2026-12-28 — Satır 13, rewrite ve rerank açık, kod değişmeden (Teo çalıştırdı):** Rerank doğru parçayı 4. sıradan ilk 10'un dışına attı. Beklenen neden: rerank orijinal soruyu ("When did she join?") görüyor; yeni soruyla tekrar çalıştırılınca sınanacak. İlk 10'un tamamı başka çalışanlar. Doc recall %100 → %0, MRR 0.25 → 0.05, nDCG 0.46 → 0.14, 5/5/5 → 1/1/3. MRR'nin sıfır olmaması yanıltıcı: "Mira Castell" kelimesi 10. sıradaki Castellanos belgesinde eşleşti. Cevap modeli Castellanos'un tarihini vermedi, "bilgi yok" dedi. $0.00225 (rerank 0.00102), 4 LLM çağrısı. Tek soru, ölçüm sayılmaz.
 - **2026-12-28 — `fetch_context` düzeltildi (Teo'nun onayıyla):** Rerank artık orijinal soruyu değil, varsa yeniden yazılmış soruyu görüyor. Rewrite kapalıyken davranış aynı. Dört açık/kapalı kombinasyonu sahte verilerle denendi.
 - **2026-12-28 — Satır 13, aynı ayar, düzeltmeden sonra (Teo çalıştırdı):** Doğru parça 1. sırada. Doc recall %0 → %100, MRR 0.05 → 1.0, nDCG 0.14 → 1.0, 1/1/3 → 5/5/5. $0.00217 (rerank 0.00101), 4 LLM çağrısı. İki çalıştırma arasında değişen tek şey rerank'e giden soruydu; beklenen neden doğrulandı. Not: rerank kapalıyken de cevap doğruydu (4. sıra, 5/5/5, $0.00111). Bu soruda rerank sırayı iyileştirdi, cevabı değiştirmedi, maliyeti iki katına çıkardı. Tek soru, ölçüm sayılmaz.
+- **2026-12-28 — Toplu ölçüm kodu (`evaluation/run.py`):** Ayarı `deney-tablosu.csv` satırından okur, kodla uyuşmazsa durur. Her soruyu hemen kaydeder, yarıda kalırsa sürdürür, 104 soru bitince tabloyu doldurur. `eval.py`'de puanlama ayrı fonksiyona (`judge_answer`) alındı; süre artık yalnız sistemi ölçer. Sahte cevaplarla denendi, gerçek çağrıyla henüz çalıştırılmadı. R01, R02 ve R06 için gereken kod yok.
+- **2026-12-28 — R03 tamamlandı (104 soru):** İlk 5 soruyu ajan, kalanını Teo çalıştırdı. MRR 0.790, nDCG 0.806, doc recall %95.5, doğruluk 4.73, tamlık 4.42, ilgililik 4.26. Sistem $0.0432, puanlama $0.0808, ortalama cevap süresi 1.2 sn. Puanlama bir kez yapıldı.
+- **2026-12-28 — Ayar değişti:** `FINAL_K` 10 → 3, puanlama kuralı yenilendi. Biten ölçüm tabloda `R03-K10` satırına taşındı, `R03` satırı yeni ayar için boşaltıldı. Yeni kuralı sınamak için `evaluation/check_judge.py` yazıldı (14 kayıtlı + 6 elle yazılmış yanlış cevap); sahte puanlarla denendi, gerçek çağrıyla henüz çalıştırılmadı.
+- **2026-12-28 — Yeni puanlama kuralı sınandı (Teo çalıştırdı):** 20 cevabın 20'si beklendiği gibi. Haksız puan kırılan 11 cevap 5'e çıktı, gerçekten yanlış 3 cevap 1'de kaldı, elle yazılan 6 yanlış cevap 1 aldı. Tamlık iki cevapta 4 (NA6, D3). $0.0182. Sınır: kural bu 14 kayıtlı cevaba bakılarak yazıldı ve elle yazılan yanlışlar kolay; kısmen doğru cevaplar denenmedi.

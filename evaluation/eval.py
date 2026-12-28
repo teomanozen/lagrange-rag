@@ -35,10 +35,10 @@ class AnswerEval(BaseModel):
         description="Concise feedback on the answer quality, comparing it to the reference answer and evaluating based on the retrieved context"
     )
     accuracy: float = Field(
-        description="How factually correct is the answer compared to the reference answer? 1 (wrong. any wrong answer must score 1) to 5 (ideal - perfectly accurate). An acceptable answer would score 3."
+        description="Is what the question asks for answered correctly, compared to the reference answer? 1 (wrong. any wrong answer must score 1) to 5 (correct)."
     )
     completeness: float = Field(
-        description="How complete is the answer in addressing all aspects of the question? 1 (very poor - missing key information) to 5 (ideal - all the information from the reference answer is provided completely). Only answer 5 if ALL information from the reference answer is included."
+        description="Does the answer give everything the question asks for? 1 (very poor - missing key information) to 5 (ideal - nothing the question asks for is missing)."
     )
     relevance: float = Field(
         description="How relevant is the answer to the specific question asked? 1 (very poor - off-topic) to 5 (ideal - directly addresses question and gives no additional information). Only answer 5 if the answer is completely relevant to the question and gives no additional information."
@@ -133,7 +133,7 @@ def judge_answer(test: TestQuestion, generated_answer: str) -> AnswerEval:
     judge_messages = [
         {
             "role": "system",
-            "content": "You are an expert evaluator assessing the quality of answers. Evaluate the generated answer by comparing it to the reference answer. Only give 5/5 scores for perfect answers.",
+            "content": "You are an expert evaluator assessing the quality of answers. Evaluate the generated answer by comparing it to the reference answer.",
         },
         {
             "role": "user",
@@ -147,9 +147,16 @@ Reference Answer:
 {test.reference_answer}
 
 Please evaluate the generated answer on three dimensions:
-1. Accuracy: How factually correct is it compared to the reference answer? Only give 5/5 scores for perfect answers.
-2. Completeness: How thoroughly does it address all aspects of the question, covering all the information from the reference answer?
+1. Accuracy: Is what the question asks for answered correctly, compared to the reference answer?
+2. Completeness: Does it give everything the question asks for?
 3. Relevance: How well does it directly answer the specific question asked, giving no additional information?
+
+Rules:
+- Score only what the question asks for. The reference answer may add notes nobody asked for, such as an older value or a warning about a similar name. Do not lower accuracy or completeness when those notes are missing.
+- You cannot see the source documents. Extra details in the generated answer are not errors unless they contradict the reference answer. If they are unnecessary, lower only relevance.
+- A different format is not an error: "2060-04" and "April 2060" are the same date.
+- If the reference answer says the knowledge base does not have the information, any answer that says so and invents nothing is correct: "I don't know", "our documents do not mention it" or "it is not among our services".
+- If the reference answer does have the information and the generated answer says it does not know, accuracy is 1.
 
 Provide detailed feedback and scores from 1 (very poor) to 5 (ideal) for each dimension. If the answer is wrong, then the accuracy score must be 1.""",
         },

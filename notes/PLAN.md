@@ -1,6 +1,6 @@
 # Lagrange Logistics RAG — Gereksinimler ve Yol Haritası
 
-Son güncelleme: 16 Aralık 2026 · Kişisel çalışma notu (Türkçe). Projenin kendisi İngilizce.
+Son güncelleme: 28 Aralık 2026 · Kişisel çalışma notu (Türkçe). Projenin kendisi İngilizce.
 
 İlgili dosyalar: `world/world.yaml` (dünya ve tuzaklar, v0.3), `world/doc_plan.yaml` (doküman planı), `generator/generate.py`, `Test Kategorileri.pdf` (kategori açıklamaları).
 
@@ -279,6 +279,14 @@ chunking neye benziyor" sorusuna cevap verir, ama baseline bununla ölçülmemel
 
 - [ ] LLM chunking, query rewrite ve rerank'i tek tek açarak ölç (kümülatif + leave-one-out)
 - [ ] Type routing'i ekle; ablation satırını ve router doğruluğunu ölç
+
+  Tasarım (28 Aralık 2026, Teo ile konuşuldu; kod baseline ölçümünden sonra yazılacak):
+    1. Router tek tip değil, bir tip listesi seçer. Ona 9 tipin kısa tarifi verilir; önce cevap için gereken bilgileri, sonra her birinin tipini yazar. Örnek (S7): "who flew" → `employees`, "service that costs 3,650" → `products`.
+    2. Seçilen tiplerde filtreli arama ve filtresiz arama ayrı yapılır, iki liste karıştırılıp rerank'e verilir. Router yanılırsa doğru parça yine gelebilir.
+    3. Neden filtresiz arama da var: router belgeleri görmez, yalnız soruyu görür. S2'de ("largest client") cevabın bir halkası `company` klasöründe, soruda bunu belli eden bir ipucu yok.
+    4. Risk grubu `spanning`: 8 sorunun hepsinde kaynak belgeler farklı klasörlerde. Sonuç kategori kategori okunur.
+    5. Router doğruluğu testlerdeki `doc_types` ile ayrıca ölçülür. Bedeli soru başına 1 LLM çağrısı.
+
 - [ ] Ablation tablolarını ve kategori grafiğini doldur
 - [ ] En zayıf kategori için bir iyileştirme dene ve ölç
 

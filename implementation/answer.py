@@ -27,7 +27,7 @@ chroma = PersistentClient(path=DB_NAME)
 collection = chroma.get_or_create_collection(collection_name)
 
 RETRIEVAL_K = 20
-FINAL_K = 10
+FINAL_K = 3  # 10 of 153 chunks made the search too easy to show what each component adds
 
 COMPANY = "Lagrange Logistics"
 
