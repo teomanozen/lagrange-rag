@@ -1,0 +1,11 @@
+run_id,date,phase,config_name,use_rag,chunk_strategy,chunk_size,ingest_id,n_chunks,embedding_model,chunk_model,answer_model,judge_model,use_rewrite,use_rerank,use_routing,retrieval_k,final_k,mrr,ndcg,keyword_coverage_pct,doc_recall_pct,accuracy_5,completeness_5,relevance_5,avg_latency_s,system_cost_usd,judge_cost_usd,judge_runs,results_json,notes
+R01,,Faz 4,rag_off,0,none,,yok,,none,none,openai/gpt-5.4-nano,gpt-5.4-mini,0,0,0,0,0,,,,,,,,,,,,,Baseline: retrieval kapali (model kendi bilgisiyle)
+R02,,Faz 4,simple_chunk,1,fixed,450,,,text-embedding-3-large,none,openai/gpt-5.4-nano,gpt-5.4-mini,0,0,0,20,10,,,,,,,,,,,,,Baseline: sabit boyut + overlap + vektor arama
+R03,,Faz 5,llm_chunk,1,llm,450,llm450-2026-12-22-b,153,text-embedding-3-large,openai/gpt-5.4-nano,openai/gpt-5.4-nano,gpt-5.4-mini,0,0,0,20,10,,,,,,,,,,,,,+ LLM chunking (headline + summary + original)
+R04,,Faz 5,llm_chunk_rewrite,1,llm,450,llm450-2026-12-22-b,153,text-embedding-3-large,openai/gpt-5.4-nano,openai/gpt-5.4-nano,gpt-5.4-mini,1,0,0,20,10,,,,,,,,,,,,,+ query rewrite (history dahil)
+R05,,Faz 5,llm_chunk_rewrite_rerank,1,llm,450,llm450-2026-12-22-b,153,text-embedding-3-large,openai/gpt-5.4-nano,openai/gpt-5.4-nano,gpt-5.4-mini,1,1,0,20,10,,,,,,,,,,,,,+ LLM rerank (su anki varsayilan sistem)
+R06,,Faz 5,full_with_routing,1,llm,450,llm450-2026-12-22-b,153,text-embedding-3-large,openai/gpt-5.4-nano,openai/gpt-5.4-nano,gpt-5.4-mini,1,1,1,20,10,,,,,,,,,,,,,+ type routing (tam sistem)
+L01,,Faz 5,loo_no_llm_chunk,1,fixed,450,,,text-embedding-3-large,none,openai/gpt-5.4-nano,gpt-5.4-mini,1,1,1,20,10,,,,,,,,,,,,,Leave-one-out: tam sistem - LLM chunking
+L02,,Faz 5,loo_no_rewrite,1,llm,450,llm450-2026-12-22-b,153,text-embedding-3-large,openai/gpt-5.4-nano,openai/gpt-5.4-nano,gpt-5.4-mini,0,1,1,20,10,,,,,,,,,,,,,Leave-one-out: tam sistem - query rewrite
+L03,,Faz 5,loo_no_rerank,1,llm,450,llm450-2026-12-22-b,153,text-embedding-3-large,openai/gpt-5.4-nano,openai/gpt-5.4-nano,gpt-5.4-mini,1,0,1,20,10,,,,,,,,,,,,,Leave-one-out: tam sistem - rerank
+L04,,Faz 5,loo_no_routing,1,llm,450,llm450-2026-12-22-b,153,text-embedding-3-large,openai/gpt-5.4-nano,openai/gpt-5.4-nano,gpt-5.4-mini,1,1,0,20,10,,,,,,,,,,,,,Leave-one-out: tam sistem - type routing (R05 ile ayni)

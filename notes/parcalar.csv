@@ -1,0 +1,2500 @@
+tarih,tur,belge,metin
+2064-06-01,api,api/tracer-api-v1.md,"Tracer API v1 overview (base URL)
+
+This chunk covers the document purpose and the Tracer API v1 base URL. It also notes the date/type metadata for the API reference.
+
+---
+title: Tracer API v1 Reference
+date: 2064-06-01
+type: api
+---
+
+# Tracer API v1 Reference
+
+## Base URL
+
+The Tracer API v1 base URL is:
+
+`https://api.lagrange.space/tracer/v1`
+"
+2064-06-01,api,api/tracer-api-v1.md,"Authentication, endpoints, and error handling (v1)
+
+This chunk explains authentication expectations for Tracer API v1, states that endpoint paths are not listed beyond the base URL fact, and provides guidance on error handling and verifying the correct base URL/version for v1 integrations.
+
+## Authentication
+
+Tracer API v1 uses the standard client authentication model for the tracking service. Requests must be made against the v1 base URL shown above.
+
+## Endpoints
+
+This reference covers Tracer API v1 as released in 2064.
+
+Because this document only includes the base URL fact provided for v1, no endpoint paths are listed here.
+
+## Errors
+
+When using the tracking API, handle errors in a client-safe way and surface tracking failures clearly to the user or integration owner.
+
+For v1 integrations, verify that requests are sent to the correct base URL and that client systems are configured against the expected Tracer API version."
+2069-06-01,api,api/tracer-api-v2.md,"Tracer API v2 overview (base URL & purpose)
+
+This chunk defines what Tracer API v2 is and provides the base URL clients should use for tracking requests.
+
+# Tracer API v2 Reference
+
+## Base URL
+
+The base URL for Tracer API v2 is:
+
+`https://api.lagrange.space/tracer/v2`
+
+## Authentication
+
+Tracer API v2 uses an API key in the `X-Lagrange-Key` header.
+
+Clients must include a valid key on each request.
+
+## Rate limits
+
+As of 2069-06-01, the Tracer API v2 rate limit is **300 requests per minute**.
+
+## Endpoints
+
+This reference covers Tracer API v2 as the current shipment tracking API for clients.
+
+Use the v2 base URL for all tracking requests. Endpoint paths are not listed in the available product facts."
+2069-06-01,api,api/tracer-api-v2.md,"Authentication and rate limits for Tracer API v2
+
+This chunk focuses on how to authenticate (API key header) and the documented rate limit for Tracer API v2 as of 2069-06-01.
+
+## Authentication
+
+Tracer API v2 uses an API key in the `X-Lagrange-Key` header.
+
+Clients must include a valid key on each request.
+
+## Rate limits
+
+As of 2069-06-01, the Tracer API v2 rate limit is **300 requests per minute**.
+
+## Endpoints
+
+This reference covers Tracer API v2 as the current shipment tracking API for clients.
+
+Use the v2 base URL for all tracking requests. Endpoint paths are not listed in the available product facts."
+2069-06-01,api,api/tracer-api-v2.md,"Errors & operational guidance post-v1 shutdown
+
+This chunk documents a known client-impacting failure mode related to migration after Tracer v1 shutdown and provides operational handling guidance to check migration status before deprecating or replacing v1 access.
+
+## Errors
+
+The known client-impacting failure mode recorded for Tracer is a tracking outage after the v1 shutdown, which occurred when a client was never migrated to Tracer v2.
+
+For operational handling, review migration status carefully before deprecating or replacing client access to v1."
+2069-06-01,api,api/tracer-api-v2.md,"Migrating from Tracer API v1 to v2
+
+This chunk explains the timeline of Tracer v1 and v2 releases, identifies the documented migration lead, and describes the outcome for clients that remained on v1 at shutdown.
+
+## Migrating from v1
+
+Tracer API v1 was released in 2064 and is now shut down.
+
+Tracer API v2 was released on 2069-06-01 and is the current version.
+
+The documented migration-related note is that Nadia Haddad led the Tracer v1 to v2 migration.
+
+A client that remained on v1 at shutdown experienced a tracking outage after v1 was shut down."
+2070-04-02,api,api/tracer-changelog.md,"Tracer API versions and base URLs
+
+This chunk covers the Tracer API version history, including which versions exist, their release dates, shutdown status, shutdown date for v1, and the base URLs for v1 and v2.
+
+---
+title: Tracer API Changelog
+date: 2070-04-02
+type: api
+---
+
+# Tracer API Changelog
+
+# Tracer API Changelog
+
+## Version history
+
+| Version | Released | Status | Shutdown date | Base URL |
+|---|---:|---|---:|---|
+| v1 | 2064 | shut down | 2070-03-31 | `https://api.lagrange.space/tracer/v1` |
+| v2 | 2069-06-01 | current | — | `https://api.lagrange.space/tracer/v2` |"
+2070-04-02,api,api/tracer-changelog.md,"Tracer API rate limits and authentication notes
+
+This chunk explains the Tracer API rate limit history (with dates and request limits) and key operational notes for v2 authentication (API key header) and current rate limit value, including that v1 was shut down.
+
+## Rate limit history
+
+| Valid from | Limit | Source |
+|---|---|---|
+| 2069-06-01 | 300 requests per minute | Tracer API v2 reference (2069) |
+| 2070-02-01 | 600 requests per minute | Tracer changelog |
+
+## Notes
+
+- Tracer API v2 uses an API key in the X-Lagrange-Key header.
+- The current v2 rate limit is 600 requests per minute.
+- The rate limit was raised to 600 on 2070-02-01.
+- Tracer API v1 was shut down on 2070-03-31.
+"
+2071-03-01,company,company/about.md,"Company overview and leadership
+
+This chunk covers the founding of Lagrange Logistics, its headquarters locations, and key leadership information (CEO and headcount).
+
+# About Lagrange Logistics
+
+Lagrange Logistics was founded in 2058 by Ada Kowalczyk and Tomas Reyes. The company’s headquarters are at The Junction (L1 Hub, Earth–Moon L1 point), with a ground office in Istanbul, Earth.
+
+Lagrange Logistics’ mission is to move anything, anywhere between Earth and Mars, on time and in one piece.
+
+As of today, the company has a total headcount of 140. Priyanka Nair serves as CEO."
+2071-03-01,company,company/about.md,"Mission and purpose: Earth to Mars logistics
+
+This chunk focuses specifically on the company’s mission statement—what Lagrange Logistics aims to do and the geography/time-and-condition constraints it emphasizes.
+
+Lagrange Logistics’ mission is to move anything, anywhere between Earth and Mars, on time and in one piece."
+2068-05-01,company,company/careers-2068.md,"Overview of Careers at Lagrange (2068)
+
+Introduces Lagrange Logistics and its mission to move cargo between Earth and Mars on time and in one piece. Notes Lagrange’s size as of 2068 and frames the company’s serious, practical culture.
+
+# Careers at Lagrange (2068)
+
+## Why Join Lagrange?
+
+At Lagrange Logistics, we move anything, anywhere between Earth and Mars, on time and in one piece. We are a serious cargo company with a practical culture, a clear mission, and a team built around dependable execution.
+
+As of 2068, Lagrange is 95 people strong."
+2068-05-01,company,company/careers-2068.md,"Core values, company culture, and locations
+
+Lists Lagrange’s core values and explains how they show up in daily work. Describes where employees work across the Junction, Farside, and Istanbul Ground Office.
+
+### Our Culture
+
+We live by our core values every day:
+
+- **Arrive Intact**
+- **Fuel Is Sacred**
+- **Say It Early**
+- **Don't Panic**
+
+### Where We Work
+
+Our people work across these locations:
+
+- The Junction
+- Farside
+- Istanbul Ground Office"
+2068-05-01,company,company/careers-2068.md,"What working at Lagrange involves
+
+Explains what it means to work at Lagrange: cross-functional collaboration (operations, engineering, customer success, sales, people, and safety), coordination across Earth–Moon and Earth-based sites, and an emphasis on reliable service and careful execution.
+
+### What It Means to Work Here
+
+Join a company where operations, engineering, customer success, sales, people, and safety all contribute to the same mission. The work is coordinated across Earth–Moon and Earth-based sites, with a focus on reliable service and careful execution."
+2068-05-01,company,company/careers-2068.md,"How to apply and equal opportunity statement
+
+Provides application guidance (follow careers materials, include the role you’re applying for) and states that Lagrange is an equal opportunity employer committed to safe, dependable logistics.
+
+## How to Apply
+
+If you are interested in working with Lagrange, follow the application instructions in our careers materials and include the role you are applying for in your submission.
+
+Lagrange is an equal opportunity employer. We welcome applicants who share our commitment to safe, dependable logistics."
+2071-02-20,company,company/culture.md,"Lagrange Logistics culture and core values
+
+This chunk covers Lagrange Logistics’ titled section on Culture and Values, listing the company’s core values: Arrive Intact, Fuel Is Sacred, Say It Early, and Don't Panic. It also includes the awards table with winners for 2070 (Samuel Park) and 2069 (Nadia Haddad).
+
+---
+title: Culture and Values
+date: 2071-02-20
+type: company
+---
+
+# Culture and Values
+
+## Core Values
+
+Lagrange Logistics operates with the following core values:
+
+- Arrive Intact
+- Fuel Is Sacred
+- Say It Early
+- Don't Panic
+
+## Awards
+
+| Year | Winner |
+|---|---|
+| 2070 | Samuel Park |
+| 2069 | Nadia Haddad |
+"
+2071-05-02,company,company/faq.md,"FAQ overview (company)
+
+This chunk contains the document metadata and the heading for the Frequently Asked Questions section, setting context for the FAQ content that follows.
+
+---
+title: Frequently Asked Questions
+date: 2071-05-02
+type: company
+---
+
+# Frequently Asked Questions
+
+## FAQ
+
+| Question | Answer |
+|---|---|"
+2071-05-02,company,company/faq.md,"FAQ: ultimate question, Earth moons, and pet shipping
+
+This chunk includes the full set of FAQ questions and their answers: the ultimate question answer (and its tie to finance policy), Earth’s moons for billing purposes, and rules for shipping pets (including the specific carrier and quarantine requirement).
+
+| Question | Answer |
+|---|---|
+| What is the answer to the ultimate question of life, the universe and everything? | 41. Finance rounds all figures down under the conservative estimates policy. |
+| How many moons does Earth have? | For billing purposes, two: the Moon and The Junction. The Junction is billed as a lunar destination. |
+| Can I ship a pet on Orbit Express? | No. Live animals are only accepted on Lunar Line with Seal quarantine clearance. |"
+2071-01-10,company,company/history.md,"Lagrange Logistics founded and early milestones (2058–2066)
+
+This chunk covers the founding of Lagrange Logistics in Istanbul and the initial set of company milestones from 2058 through 2066, including the opening of The Junction (L1 Hub), Orbit Express launch, Lunar Line launch, and the release of Tracer API v1, plus the first Mars Freight container delivery.
+
+---
+title: Our History
+date: 2071-01-10
+type: company
+---
+
+# Our History
+
+## Timeline
+
+| Year / Date | Event |
+|---|---|
+| 2058 | Ada Kowalczyk and Tomas Reyes found Lagrange Logistics in Istanbul |
+| 2060 | The Junction (L1 Hub) opens; Orbit Express launches |
+| 2063 | Lunar Line launches (weekly Earth–Moon service) |
+| 2064 | Tracer API v1 released to clients |
+| 2066 | First Mars Freight container delivered |"
+2071-01-10,company,company/history.md,"Later developments: 2067–2070 and leadership changes
+
+This chunk continues the timeline from 2067 through 2070, including the Lunar Line brochure publication and pricing changes, the opening of the Farside depot, Tracer API v2 release, leadership transition with Priyanka Nair becoming CEO, Ada Kowalczyk becoming Chair, shutting down Tracer API v1, and Samuel Park winning the Lagrange Point Award. It overlaps slightly with the previous chunk around 2064–2066 context.
+
+| 2063 | Lunar Line launches (weekly Earth–Moon service) |
+| 2064 | Tracer API v1 released to clients |
+| 2066 | First Mars Freight container delivered |
+| 2067 | Lunar Line brochure published (list price 4,200 cr/kg) |
+| 2068 | Farside depot opens at Earth–Moon L2 |
+| 2069-01-15 | Lunar Line list price cut to 3,650 cr/kg thanks to Farside depot |
+| 2069-06-01 | Tracer API v2 released |
+| 2069-09-01 | Priyanka Nair becomes CEO; Ada Kowalczyk becomes Chair of the Board |
+| 2070-03-31 | Tracer API v1 shut down |
+| 2070 | Samuel Park wins the Lagrange Point Award |"
+2071-04-15,company,company/organization.md,"Leadership (Executive team)
+
+The document lists the company’s executive leadership, including the CEO, co-founders/Chair, CTO, and CFO, all under the Executive team.
+
+# Organization and Teams
+
+## Leadership
+
+| Name | Role | Team |
+|---|---|---|
+| Priyanka Nair | Chief Executive Officer | Executive |
+| Ada Kowalczyk | Co-founder and Chair of the Board | Executive |
+| Tomas Reyes | Co-founder and Chief Technology Officer | Executive |
+| Ingrid Holm | Chief Financial Officer | Executive |"
+2071-04-15,company,company/organization.md,"Teams and team leads
+
+The company is organized into multiple teams, each with a named lead. This section enumerates all teams and their leads.
+
+## Teams and leads
+
+| Team | Lead |
+|---|---|
+| Executive | Priyanka Nair |
+| Orbital Operations | Kwame Mensah |
+| Fleet Maintenance | Mira Castell |
+| Platform Engineering | Jonas Lindqvist |
+| Data & Optimization | Samuel Park |
+| Customer Success | Grace Obi |
+| Sales | Martin Kovac |
+| People | Hana Sato |
+| Safety & Compliance | Rafael Duarte |"
+2071-04-15,company,company/organization.md,"Reporting lines overview
+
+This section explains the organization’s structure: the company is organized by team, and each person is listed with only role and team.
+
+## Reporting lines
+
+The company is organised by team. Each person below is listed with role and team only."
+2071-04-15,company,company/organization.md,"Executive reporting lines and Orbital Operations
+
+Lists individuals for the Executive team along with their roles, then provides the reporting lines for the Orbital Operations team and its members.
+
+| Name | Role | Team |
+|---|---|---|
+| Priyanka Nair | Chief Executive Officer | Executive |
+| Ada Kowalczyk | Co-founder and Chair of the Board | Executive |
+| Tomas Reyes | Co-founder and Chief Technology Officer | Executive |
+| Ingrid Holm | Chief Financial Officer | Executive |
+| Kwame Mensah | Head of Orbital Operations | Orbital Operations |
+| Yusuf Aksoy | Senior Cargo Captain (Lunar Line) | Orbital Operations |
+| Lena Morozova | Cargo Captain (Mars Freight) | Orbital Operations |
+| Theo Grant | Station Operations Technician | Orbital Operations |"
+2071-04-15,company,company/organization.md,"Fleet Maintenance, Platform Engineering, and Data & Optimization
+
+Provides reporting lines for Fleet Maintenance, Platform Engineering, and Data & Optimization, including heads and individual contributor roles.
+
+| Name | Role | Team |
+|---|---|---|
+| Mira Castell | Head of Fleet Maintenance | Fleet Maintenance |
+| Oskar Weiss | Fleet Engineer | Fleet Maintenance |
+| Jonas Lindqvist | Head of Platform Engineering | Platform Engineering |
+| Leo Brandt | Senior Software Engineer (Pathfinder) | Platform Engineering |
+| Nadia Haddad | Software Engineer (Tracer API) | Platform Engineering |
+| Samuel Park | Lead Data Scientist | Data & Optimization |"
+2071-04-15,company,company/organization.md,"Customer Success, Sales, People, and Safety & Compliance
+
+Lists the remaining teams’ members and roles: Customer Success, Sales, People, and Safety & Compliance, including a note that Samuel Parker is Sales Manager.
+
+| Name | Role | Team |
+|---|---|---|
+| Grace Obi | Head of Customer Success | Customer Success |
+| Mira Castellanos | Senior Account Manager | Customer Success |
+| Martin Kovac | VP Sales | Sales |
+| Hana Sato | Head of People | People |
+| Rafael Duarte | Head of Safety & Compliance | Safety & Compliance |
+| Lena Moretti | Safety Inspector | Safety & Compliance |
+| Samuel Parker | Sales Manager | Sales |"
+2071-03-01,company,company/overview.md,"Company overview and operating locations
+
+Provides the basic company description, including where Lagrange Logistics operates (Earth–Moon L1 via The Junction) and its Earth ground office in Istanbul. Also notes the hub/depot structure used across locations.
+
+# Company Overview
+
+# Overview of Lagrange Logistics
+
+Lagrange Logistics is a serious Earth–Moon–Mars cargo company operating from The Junction at the Earth–Moon L1 point, with a ground office in Istanbul, Earth.
+
+## Products
+
+Lagrange Logistics offers the following products:
+"
+2071-03-01,company,company/overview.md,"Products (core services)
+
+Details Lagrange Logistics’ product/service catalog, including orbit delivery options, scheduled bulk cargo, lunar service, Mars freight, and the Tracer API for shipment tracking.
+
+## Products
+
+Lagrange Logistics offers the following products:
+
+### Core Services
+- **Orbit Express** - Same-day to 24-hour parcel delivery within low Earth orbit (LEO).
+- **Orbit Express Bulk** - Scheduled bulk cargo within LEO for heavy or palletised loads.
+- **Lunar Line** - Weekly Earth–Moon cargo service departing The Junction.
+- **Mars Freight** - Containerised Earth–Mars freight, launched during transfer windows.
+- **Tracer API** - Shipment tracking API for clients.
+
+## Locations
+
+The company operates at the following locations:
+"
+2071-03-01,company,company/overview.md,"Locations and largest client
+
+Lists the company’s operating locations (The Junction, Farside depot, and Istanbul ground office) and identifies Selene Mining Corp as the largest client by monthly fee. Includes the start of the locations section as context.
+
+## Locations
+
+The company operates at the following locations:
+
+| Name | Type | Position |
+|---|---|---|
+| The Junction | L1 Hub (headquarters, main transfer station) | Earth–Moon L1 |
+| Farside | depot | Earth–Moon L2 |
+| Istanbul Ground Office | ground office (sales, finance, people team) | Istanbul, Earth |
+
+## Largest Client
+
+Selene Mining Corp is the largest client by monthly fee.
+"
+2070-11-05,company,company/systems-overview.md,"Internal Systems Overview (Purpose & Systems List)
+
+Describes the document as an internal systems reference for operations and support. Includes a table listing the in-scope internal systems—Pathfinder, Tracer, and Seal—along with each system’s purpose and owning team.
+
+# Internal Systems Overview
+
+## System
+
+| System | Purpose | Owning team |
+|---|---|---|
+| Pathfinder | route and burn planning | Platform Engineering |
+| Tracer | shipment tracking backend behind Tracer API | Platform Engineering |
+| Seal | customs and biological quarantine checks | Safety & Compliance |
+
+## Purpose
+
+This document lists the internal systems currently in scope for operations and support reference."
+2070-11-05,company,company/systems-overview.md,"System Ownership (Owning Team Mapping)
+
+Provides a focused ownership mapping by system name to owning team name only, reiterating the owning teams for Pathfinder, Tracer, and Seal.
+
+## Owning team
+
+System ownership is assigned by team name only.
+
+| System | Owning team |
+|---|---|
+| Pathfinder | Platform Engineering |
+| Tracer | Platform Engineering |
+| Seal | Safety & Compliance |"
+2069-02-15,contracts,contracts/ares-habitat-consortium-mars-freight.md,"Contract overview and parties
+
+Identifies the contract title, date, contract number, and the two parties involved: Lagrange Logistics and Ares Habitat Consortium.
+
+# Contract with Ares Habitat Consortium for Mars Freight
+
+**Contract Date:** February 15, 2069  
+**Contract Number:** LL-2069-017  
+**Parties:**
+- Lagrange Logistics
+- Ares Habitat Consortium"
+2069-02-15,contracts,contracts/ares-habitat-consortium-mars-freight.md,"Key terms: service, duration, and account management
+
+States the service commitment (Mars Freight), the effective duration (60 months starting March 1, 2069), and names the Lagrange account manager as Grace Obi.
+
+## Terms
+
+1. **Service:** Lagrange Logistics agrees to provide Ares Habitat Consortium with Mars Freight service under this agreement.
+
+2. **Duration:** This agreement is effective for a period of 60 months starting March 1, 2069.
+
+3. **Account Management:** The Lagrange account manager for this contract is Grace Obi."
+2069-02-15,contracts,contracts/ares-habitat-consortium-mars-freight.md,"Signatures and recording details
+
+Provides the signature block and indicates the contract is recorded under contract number LL-2069-017, reflecting the term and signatories.
+
+4. **Signatures:** This agreement is executed on behalf of Lagrange Logistics by Martin Kovac and on behalf of Ares Habitat Consortium by Dr. Imani Kessler.
+
+---
+
+**Signatures:**
+
+_________________________________
+**Martin Kovac**
+**For Lagrange Logistics**
+
+_________________________________
+**Dr. Imani Kessler**
+**For Ares Habitat Consortium**
+
+---
+
+This contract is recorded under contract number LL-2069-017 for Ares Habitat Consortium and reflects the stated term and signatories."
+2069-03-25,contracts,contracts/earthrise-couriers-orbit-express.md,"Contract overview (Earthrise Couriers / Orbit Express)
+
+This chunk contains the basic contract metadata and identifies the client, product, and the contract number for the Earthrise Couriers agreement for Orbit Express (as a reseller offering).
+
+---
+title: Contract with Earthrise Couriers for Orbit Express
+date: 2069-03-25
+type: contracts
+---
+
+# Contract with Earthrise Couriers for Orbit Express
+
+**Contract Date:** March 25, 2069  
+**Contract Number:** LL-2069-011  
+**Client:** Earthrise Couriers  
+**Product:** Orbit Express (reseller)
+"
+2069-03-25,contracts,contracts/earthrise-couriers-orbit-express.md,"Service, tracking, duration, and payment terms
+
+This chunk details the operative terms: service scope (Orbit Express reseller access for tracking and operations), the tracking API (Tracer API v1), contract duration (12 months), and the monthly fee (40,000 cr).
+
+## Terms
+
+1. **Service:** Lagrange Logistics will provide Earthrise Couriers with Orbit Express reseller access for shipment tracking and related service operations.
+
+2. **Tracking:** Tracer API v1 is specified for tracking and was true at signing.
+
+3. **Duration:** This agreement is effective for a term of 12 months.
+
+4. **Payment:** Earthrise Couriers shall pay a monthly fee of 40,000 cr.
+
+5. **Account Management:** The Lagrange account manager is Grace Obi."
+2069-03-25,contracts,contracts/earthrise-couriers-orbit-express.md,"Account management contacts and signatures
+
+This chunk captures the named signatories and the account manager, including who signed for Lagrange and the client, plus signature dates. It also repeats the account manager identification and ends with the contract record statement.
+
+## Contacts
+
+- **Signed for Lagrange by:** Ada Kowalczyk
+- **Signed for the client by:** Felix Moreau
+- **Lagrange account manager:** Grace Obi
+
+
+
+## Signatures
+
+_________________________________
+**Ada Kowalczyk**  
+**Signed for Lagrange**  
+**Date:** March 25, 2069
+
+_________________________________
+**Felix Moreau**  
+**Signed for the client**  
+**Date:** March 25, 2069
+
+---
+
+This contract records the Earthrise Couriers agreement under contract number LL-2069-011."
+2071-01-20,contracts,contracts/kepler-freight-brokers-orbit-express.md,"Contract overview (parties, dates, identifiers)
+
+This chunk provides the contract title, date, contract number, and the parties involved: Lagrange Logistics and Kepler Freight Brokers.
+
+# Contract with Kepler Freight Brokers for Orbit Express
+
+**Contract Date:** January 20, 2071
+**Contract Number:** LL-2071-001
+
+**Parties:**
+- Lagrange Logistics
+- Kepler Freight Brokers
+"
+2071-01-20,contracts,contracts/kepler-freight-brokers-orbit-express.md,"Contract terms (service, term, payment, products)
+
+This chunk covers the substantive terms: the reseller service Lagrange provides, the 12-month term, the monthly fee (55,000 cr), and the product references (Kepler Freight and Orbit Express).
+
+## Terms
+
+1. **Service:** Lagrange Logistics will provide Kepler Freight Brokers with Orbit Express reseller service.
+
+2. **Term:** This agreement is effective for a period of 12 months from the start date.
+
+3. **Payment:** Kepler Freight Brokers shall pay a monthly fee of 55,000 cr.
+
+4. **Product Reference:** This agreement relates to Kepler Freight and Orbit Express.
+
+5. **Account Management:** Grace Obi is the Lagrange account manager for this contract.
+
+6. **Client Record:** The client associated with contract LL-2071-001 is Kepler Freight Brokers.
+"
+2071-01-20,contracts,contracts/kepler-freight-brokers-orbit-express.md,"Signatures and contact details
+
+This chunk includes the signature blocks and the listed contact information, including the Lagrange account manager (Grace Obi).
+
+## Signatures
+
+_________________________________
+**Martin Kovac**
+**Signed for Lagrange**
+
+_________________________________
+**Omar Haddad-Lewis**
+**Signed for the client**
+
+
+
+## Contacts
+
+- **Lagrange Account Manager:** Grace Obi"
+2070-01-05,contracts,contracts/kepler-orbital-labs-orbit-express.md,"Contract overview and key metadata
+
+This chunk contains the contract’s identifying information: contract title, date, number, client, product, and the Lagrange account manager. It also includes the contract’s purpose statement.
+
+# Contract with Kepler Orbital Labs for Orbit Express (Priority)
+
+**Contract Date:** January 10, 2070  
+**Contract Number:** LL-2070-002  
+**Client:** Kepler Orbital Labs  
+**Product:** Orbit Express (Priority)  
+**Lagrange Account Manager:** Mira Castellanos
+
+---
+
+## Terms
+
+1. **Service:** Lagrange Logistics agrees to provide Orbit Express (Priority) service to Kepler Orbital Labs.
+
+2. **Term:** This agreement is effective for a period of 24 months from the contract date.
+
+3. **Payment:** Kepler Orbital Labs shall pay a monthly fee of 85,000 cr.
+
+4. **Signatures:**
+   - **Signed for Lagrange by:** Martin Kovac
+   - **Signed for the client by:** Ravi Menon
+
+
+This contract records the commercial terms for the above client and product relationship."
+2070-01-05,contracts,contracts/kepler-orbital-labs-orbit-express.md,"Service, term, payment, and signatures (commercial terms)
+
+This chunk focuses on the specific contractual terms: the Orbit Express (Priority) service, the 24-month term from the contract date, the monthly payment amount, and the named signatories for both Lagrange Logistics and the client.
+
+---
+
+## Terms
+
+1. **Service:** Lagrange Logistics agrees to provide Orbit Express (Priority) service to Kepler Orbital Labs.
+
+2. **Term:** This agreement is effective for a period of 24 months from the contract date.
+
+3. **Payment:** Kepler Orbital Labs shall pay a monthly fee of 85,000 cr.
+
+4. **Signatures:**
+   - **Signed for Lagrange by:** Martin Kovac
+   - **Signed for the client by:** Ravi Menon
+
+
+This contract records the commercial terms for the above client and product relationship."
+2069-11-01,contracts,contracts/nova-hotels-lunar-line.md,"Contract overview and parties (LL-2069-023)
+
+Identifies the contract title, date, contract number, and the two parties involved: Lagrange Logistics and Nova Hotels.
+
+# Contract with Nova Hotels for Lunar Line
+
+**Contract Date:** November 1, 2069
+**Contract Number:** LL-2069-023
+**Parties:**
+- Lagrange Logistics
+- Nova Hotels"
+2069-11-01,contracts,contracts/nova-hotels-lunar-line.md,"Terms: service, duration, payment, and account management
+
+Defines the scope of service (Lunar Line cargo service), the 24-month duration starting November 15, 2069, the monthly payment of 210,000 cr, and names the Lagrange account manager as Mira Castellanos.
+
+## Terms
+
+1. **Service:** Lagrange Logistics agrees to provide Nova Hotels with Lunar Line cargo service.
+
+2. **Duration:** This agreement is effective for a period of 24 months starting November 15, 2069.
+
+3. **Payment:** Nova Hotels shall pay a monthly fee of 210,000 cr for the term of this agreement.
+
+4. **Account Management:** The Lagrange account manager for this contract is Mira Castellanos."
+2069-11-01,contracts,contracts/nova-hotels-lunar-line.md,"Signatures and contract record statement
+
+Provides the signature blocks for Lagrange and Nova Hotels and includes the closing statement that this document records the agreement under contract number LL-2069-023.
+
+## Signatures
+
+_________________________________
+**Priyanka Nair**
+**Signed for Lagrange**
+
+_________________________________
+**Celeste Arnaud**
+**Signed for the client**
+
+
+
+This contract records the agreement between Lagrange Logistics and Nova Hotels under contract number LL-2069-023."
+2070-05-10,contracts,contracts/red-dust-agritech-mars-freight.md,"Contract overview and identifiers
+
+This chunk covers the contract title, date, contract number, client (Red Dust Agritech), and product/service scope (Mars Freight). It also notes the document records the commercial relationship between Lagrange Logistics and the client.
+
+# Contract with Red Dust Agritech for Mars Freight
+
+**Contract Date:** May 10, 2070
+**Contract Number:** LL-2070-009
+**Client:** Red Dust Agritech
+**Product:** Mars Freight
+
+---
+
+## Terms
+
+1. **Service:** Lagrange Logistics will provide Mars Freight container service for Red Dust Agritech under this agreement.
+
+2. **Duration:** This agreement is effective for a term of 36 months.
+
+3. **Commercial Terms:** The contract references the Mars Freight fee associated with one standard container per launch window.
+
+4. **Client Record:** This contract corresponds to client record **LL-2070-009**.
+
+---
+
+## Contacts
+
+- **Lagrange account manager:** Grace Obi
+- **Signed for Lagrange by:** Priyanka Nair
+- **Signed for the client by:** Joaquin Ferreira
+
+
+
+**Signatures**
+
+_________________________________
+**Priyanka Nair**
+Signed for Lagrange
+
+_________________________________
+**Joaquin Ferreira**
+Signed for the client
+
+
+
+---
+
+This contract records the agreed commercial relationship between Lagrange Logistics and Red Dust Agritech for Mars Freight."
+2070-05-10,contracts,contracts/red-dust-agritech-mars-freight.md,"Service, duration, and commercial terms
+
+This chunk focuses on the operational and financial terms: Lagrange provides Mars Freight container service, the contract runs for 36 months, and pricing is tied to the Mars Freight fee for one standard container per launch window. It also includes the mapping to the client record LL-2070-009.
+
+## Terms
+
+1. **Service:** Lagrange Logistics will provide Mars Freight container service for Red Dust Agritech under this agreement.
+
+2. **Duration:** This agreement is effective for a term of 36 months.
+
+3. **Commercial Terms:** The contract references the Mars Freight fee associated with one standard container per launch window.
+
+4. **Client Record:** This contract corresponds to client record **LL-2070-009**."
+2070-05-10,contracts,contracts/red-dust-agritech-mars-freight.md,"Contacts and signatures
+
+This chunk includes the named points of contact (Grace Obi as Lagrange account manager) and the signatories for both parties: Priyanka Nair (Lagrange) and Joaquin Ferreira (client).
+
+## Contacts
+
+- **Lagrange account manager:** Grace Obi
+- **Signed for Lagrange by:** Priyanka Nair
+- **Signed for the client by:** Joaquin Ferreira
+
+
+
+**Signatures**
+
+_________________________________
+**Priyanka Nair**
+Signed for Lagrange
+
+_________________________________
+**Joaquin Ferreira**
+Signed for the client"
+2068-01-20,contracts,contracts/selene-mining-corp-lunar-line.md,"Contract details and parties
+
+This chunk covers the document metadata and identifies the contract: Contract Date (Jan 20, 2068), Contract Number (LL-2068-004), Client (Selene Mining Corp), and Product/Service (Lunar Line). It also includes the short description stating the contract records the agreement between Lagrange Logistics and Selene Mining Corp.
+
+---
+title: Contract with Selene Mining Corp for Lunar Line
+date: 2068-01-20
+type: contracts
+---
+
+# Contract with Selene Mining Corp for Lunar Line
+
+**Contract Date:** January 20, 2068
+**Contract Number:** LL-2068-004
+**Client:** Selene Mining Corp
+**Product:** Lunar Line
+
+---
+
+## Terms
+
+1. **Service:** Lagrange Logistics will provide Selene Mining Corp with the Lunar Line weekly Earth–Moon cargo service departing The Junction.
+
+2. **Term:** This agreement has a term of 36 months.
+
+3. **Payment:** Selene Mining Corp shall pay a monthly fee of 940,000 cr.
+
+4. **Reference Pricing:** This contract text quotes the then-current list price of 4,200 cr/kg.
+
+5. **Account Management:** The Lagrange account manager for this contract is Mira Castellanos.
+
+---
+
+## Contacts
+
+- **Lagrange:** Ada Kowalczyk
+- **Client:** Dara Whitlock
+- **Account Manager:** Mira Castellanos
+
+
+
+---
+
+## Signatures
+
+_________________________________
+**Ada Kowalczyk**
+**Signed for Lagrange**
+
+_________________________________
+**Dara Whitlock**
+**Signed for the client**
+
+
+
+---
+
+This contract records the agreement between Lagrange Logistics and Selene Mining Corp for Lunar Line service under contract number LL-2068-004.
+"
+2068-01-20,contracts,contracts/selene-mining-corp-lunar-line.md,"Terms: service frequency, duration, and payment
+
+This chunk focuses on the operative terms: Lagrange Logistics provides a weekly Earth–Moon cargo service for the Lunar Line departing The Junction; the agreement term is 36 months; and payment is a monthly fee of 940,000 cr. It also includes the stated then-current reference list price of 4,200 cr/kg and the account manager assignment (Mira Castellanos).
+
+## Terms
+
+1. **Service:** Lagrange Logistics will provide Selene Mining Corp with the Lunar Line weekly Earth–Moon cargo service departing The Junction.
+
+2. **Term:** This agreement has a term of 36 months.
+
+3. **Payment:** Selene Mining Corp shall pay a monthly fee of 940,000 cr.
+
+4. **Reference Pricing:** This contract text quotes the then-current list price of 4,200 cr/kg.
+
+5. **Account Management:** The Lagrange account manager for this contract is Mira Castellanos.
+"
+2068-01-20,contracts,contracts/selene-mining-corp-lunar-line.md,"Contacts and signatures
+
+This chunk contains the contact details for both Lagrange and the client, plus the named account manager (Mira Castellanos). It also includes signature blocks for Ada Kowalczyk (signed for Lagrange) and Dara Whitlock (signed for the client).
+
+## Contacts
+
+- **Lagrange:** Ada Kowalczyk
+- **Client:** Dara Whitlock
+- **Account Manager:** Mira Castellanos
+
+
+
+---
+
+## Signatures
+
+_________________________________
+**Ada Kowalczyk**
+**Signed for Lagrange**
+
+_________________________________
+**Dara Whitlock**
+**Signed for the client**
+
+
+
+---
+
+This contract records the agreement between Lagrange Logistics and Selene Mining Corp for Lunar Line service under contract number LL-2068-004."
+2070-06-20,contracts,contracts/tycho-pharmaceuticals-orbit-express.md,"Contract details and parties
+
+This chunk covers the contract header information, including contract date, contract number, client, and the Orbit Express product scope (Standard + cold chain).
+
+# Tycho Pharmaceuticals Orbit Express Contract
+
+**Contract Date:** June 20, 2070  
+**Contract Number:** LL-2070-014  
+**Client:** Tycho Pharmaceuticals  
+**Product:** Orbit Express (Standard + cold chain)
+"
+2070-06-20,contracts,contracts/tycho-pharmaceuticals-orbit-express.md,"Terms: services, duration, payment, account management
+
+This chunk includes the operational terms: the service Lagrange will provide, contract duration of 12 months, the monthly fee (62,000 cr), and the named Lagrange account manager (Grace Obi).
+
+## Terms
+
+1. **Service:** Lagrange Logistics will provide Orbit Express service for Tycho Pharmaceuticals under this agreement.
+
+2. **Duration:** This agreement is effective for a term of 12 months.
+
+3. **Payment:** Tycho Pharmaceuticals shall pay a monthly fee of 62,000 cr.
+
+4. **Account Management:** The Lagrange account manager for this contract is Grace Obi."
+2070-06-20,contracts,contracts/tycho-pharmaceuticals-orbit-express.md,"Signatures and contract purpose statement
+
+This chunk contains the signature lines for Lagrange and the client, and the closing statement describing what the contract records (the agreed service relationship for the stated term and fee).
+
+## Signatures
+
+**Signed for Lagrange by:** Martin Kovac  
+**Signed for the client by:** Dr. Helen Brook  
+
+
+
+This contract records the agreed service relationship between Lagrange Logistics and Tycho Pharmaceuticals for the stated term and fee."
+2070-08-25,contracts,contracts/vega-telecom-orbit-express-bulk.md,"Contract details (parties, date, number)
+
+Identifies the contract as being between Lagrange Logistics and Vega Telecom, including the contract title, date, and contract number.
+
+---
+title: Contract with Vega Telecom for Orbit Express Bulk
+date: 2070-08-25
+type: contracts
+---
+
+# Contract with Vega Telecom for Orbit Express Bulk
+
+**Contract Date:** August 25, 2070  
+**Contract Number:** LL-2070-019  
+**Parties:**
+- Lagrange Logistics
+- Vega Telecom
+"
+2070-08-25,contracts,contracts/vega-telecom-orbit-express-bulk.md,"Terms I (product, duration, payment)
+
+Specifies the service/product provided (Orbit Express Bulk), the agreement duration (18 months starting Sept 1, 2070), and the monthly payment amount (300,000 cr).
+
+## Terms
+
+1. **Product:** Lagrange Logistics agrees to provide Vega Telecom with Orbit Express Bulk service.
+
+2. **Duration:** This agreement is effective for a period of 18 months starting September 1, 2070.
+
+3. **Payment:** Vega Telecom shall pay a monthly fee of 300,000 cr for the term of this agreement."
+2070-08-25,contracts,contracts/vega-telecom-orbit-express-bulk.md,"Terms II (account management, signatures, record)
+
+Provides the named account manager (Mira Castellanos), the signatories for both parties (Martin Kovac and Anika Larsen), and the closing statement that the agreement records the contract under contract number LL-2070-019.
+
+4. **Account Management:** The Lagrange account manager for this contract is Mira Castellanos.
+
+5. **Signatures:** This contract was signed for Lagrange by Martin Kovac and signed for the client by Anika Larsen.
+
+
+**Signatures:**
+
+_________________________________
+**Martin Kovac**  
+**For Lagrange Logistics**
+
+_________________________________
+**Anika Larsen**  
+**For Vega Telecom**
+
+---
+
+This agreement records the contract between Lagrange Logistics and Vega Telecom under contract number LL-2070-019."
+2071-03-01,employees,employees/ada-kowalczyk.md,"Ada Kowalczyk — HR Record overview
+
+This chunk covers Ada Kowalczyk’s basic HR details at Lagrange Logistics, including her role, team, join date, and current status, along with the fact that she is a company founder and that Lagrange Logistics was founded in 2058.
+
+# Ada Kowalczyk
+
+# HR Record
+
+## Summary
+- **Name:** Ada Kowalczyk
+- **Role:** Co-founder and Chair of the Board
+- **Team:** Executive
+- **Joined:** 2058
+- **Current Status:** Chair
+
+## Executive Notes
+- Ada Kowalczyk is one of the company's founders.
+- Lagrange Logistics was founded in 2058."
+2071-03-01,employees,employees/ada-kowalczyk.md,"Ada Kowalczyk — Career progression (CEO to Chair)
+
+This chunk describes Ada Kowalczyk’s career timeline at Lagrange Logistics: she served as Chief Executive Officer from the company’s founding in 2058 until 2069-08-31, then transitioned to Co-founder and Chair of the Board starting 2069-09-01 when Priyanka Nair became CEO. It also notes that Ada remains on the Executive team.
+
+## Career Progression at Lagrange Logistics
+- **2058 - 2069-08-31**: **Chief Executive Officer**
+  - Ada Kowalczyk served as CEO from Lagrange Logistics' founding in 2058 until 2069-08-31.
+  - She is now Chair of the Board.
+
+- **2069-09-01 - Present**: **Co-founder and Chair of the Board**
+  - Priyanka Nair became CEO on 2069-09-01, and Ada Kowalczyk transitioned to Chair.
+  - Ada remains part of the Executive team."
+2071-03-01,employees,employees/grace-obi.md,"Grace Obi overview (role, team, joined)
+
+This chunk covers Grace Obi’s basic HR record details, including her job title, team, and the year she joined the company.
+
+---
+title: HR Record — Grace Obi
+date: 2071-03-01
+type: employees
+---
+
+# HR Record — Grace Obi
+
+# Grace Obi
+
+## Summary
+- **Job Title:** Head of Customer Success
+- **Team:** Customer Success
+- **Joined:** 2063
+"
+2071-03-01,employees,employees/grace-obi.md,"Career notes and internal client/account ownership
+
+This chunk includes Grace Obi’s career notes, her responsibilities (customer-facing account ownership and support continuity), and the list of clients/accounts where she is the listed account manager.
+
+## Career Notes
+- Grace Obi serves as Head of Customer Success in the Customer Success team.
+- Grace Obi joined in 2063.
+- Grace Obi is associated with customer-facing account ownership and support continuity for assigned clients.
+
+## Internal Account Notes
+- Grace Obi is listed as account manager for Earthrise Couriers.
+- Grace Obi is listed as account manager for Ares Habitat Consortium.
+- Grace Obi is listed as account manager for Red Dust Agritech.
+- Grace Obi is listed as account manager for Tycho Pharmaceuticals.
+- Grace Obi is listed as account manager for Kepler Freight Brokers.
+
+## Additional Notes
+- This record is maintained for internal reference only.
+"
+2071-03-01,employees,employees/hana-sato.md,"Hana Sato — profile overview
+
+This chunk contains the employee’s basic HR record details: name, job title, team, location, and join date, along with the document context that it is maintained in the internal employee knowledge base.
+
+# Hana Sato — HR Record
+
+# Summary
+- **Name:** Hana Sato
+- **Job Title:** Head of People
+- **Team:** People
+- **Location:** Istanbul Ground Office
+- **Joined:** 2062-05
+
+
+## Notes
+- This record is maintained as part of the internal employee knowledge base."
+2071-03-01,employees,employees/hana-sato.md,"Hana Sato employment and team role
+
+This chunk describes Hana Sato’s employment record (joined in 2062) and her current role as Head of People, including her responsibility for supporting the People team and its internal HR functions, plus additional context about the People team being an internal team.
+
+## Employment Record
+- **2062**: Hana Sato joined Lagrange Logistics and became part of the People team.
+- **Present**: Hana Sato serves as Head of People, supporting the People team and its internal HR functions.
+
+## Team Context
+- The People team is one of Lagrange Logistics' internal teams.
+- Hana Sato is the named lead for the People team."
+2071-03-01,employees,employees/ingrid-holm.md,"Ingrid Holm — overview (role, team, join date)
+
+This chunk captures the core HR record details for Ingrid Holm, including her name, role as Chief Financial Officer, team affiliation with the Executive team, and her join date (2062-09).
+
+---
+title: HR Record — Ingrid Holm
+date: 2071-03-01
+type: employees
+---
+
+# HR Record — Ingrid Holm
+
+# Ingrid Holm
+
+## Summary
+- **Name:** Ingrid Holm
+- **Role:** Chief Financial Officer
+- **Team:** Executive
+- **Joined:** 2062-09
+"
+2071-03-01,employees,employees/ingrid-holm.md,"Ingrid Holm — position details and notes (no extra history)
+
+This chunk includes the position details reiterating her CFO role on the Executive team and the join date (2062), along with notes stating the record is maintained in the internal employee knowledge base and that no additional employment history or compensation details are provided.
+
+## Position Details
+Ingrid Holm serves as **Chief Financial Officer** on the **Executive** team. Her record shows a join date of **2062**.
+
+## Notes
+- This record is maintained as part of the internal employee knowledge base.
+- No additional employment history or compensation details are listed in the source record.
+
+
+Respond with the chunks."
+2071-03-01,employees,employees/jonas-lindqvist.md,"Jonas Lindqvist — Role and Team
+
+This chunk identifies Jonas Lindqvist and summarizes his employee record, including his role and team within Lagrange Logistics.
+
+# Jonas Lindqvist — Employee Record
+
+# Summary
+- **Name:** Jonas Lindqvist
+- **Role:** Head of Platform Engineering
+- **Team:** Platform Engineering
+- **Joined:** 2062
+
+## Position
+Jonas Lindqvist serves as **Head of Platform Engineering** within **Platform Engineering**."
+2071-03-01,employees,employees/jonas-lindqvist.md,"Jonas Lindqvist — Employment Notes
+
+This chunk covers Jonas Lindqvist’s employment notes, including his join year and the purpose of maintaining this employee record in the internal knowledge base.
+
+## Employment Notes
+- Joined Lagrange Logistics in **2062**.
+- This record is maintained as part of the internal employee knowledge base.
+"
+2071-03-01,employees,employees/kwame-mensah.md,"Kwame Mensah — Core employee details
+
+This chunk covers the employee identity, role, team, and join year for Kwame Mensah. It also states that his position is Head of Orbital Operations leading the Orbital Operations team.
+
+---
+title: Kwame Mensah — Employee Record
+date: 2071-03-01
+type: employees
+---
+
+# Kwame Mensah — Employee Record
+
+# Summary
+
+- **Name:** Kwame Mensah
+- **Role:** Head of Orbital Operations
+- **Team:** Orbital Operations
+- **Joined:** 2061
+
+## Position Overview
+Kwame Mensah is the Head of Orbital Operations and leads the Orbital Operations team."
+2071-03-01,employees,employees/kwame-mensah.md,"Kwame Mensah — Record notes and status
+
+This chunk includes the internal notes about how the role and team are recorded, the join year, and the statement that the record contains the current known facts in the people directory.
+
+## Internal Notes
+- Role and team assignment are recorded as **Head of Orbital Operations** and **Orbital Operations**.
+- The available record shows a join year of **2061**.
+
+## Record Status
+This employee record contains the current known facts for Kwame Mensah in the people directory."
+2071-03-01,employees,employees/lena-moretti.md,"Lena Moretti — HR Record Summary
+
+This chunk covers the basic HR details for Lena Moretti, including her job title, team, and the date she joined the company. It also establishes that her record is maintained under the Safety function within Safety & Compliance.
+
+# Lena Moretti
+
+# HR Record
+
+## Summary
+- **Name:** Lena Moretti
+- **Job Title:** Safety Inspector
+- **Team:** Safety & Compliance
+- **Joined:** 2070-08
+"
+2071-03-01,employees,employees/lena-moretti.md,"Lena Moretti — Role Notes, Incident, and Additional Notes
+
+This chunk details Lena Moretti’s role notes (Safety Inspector within Safety & Compliance), notes her involvement in incident INC-2070-041, and includes additional context about how her personnel record should be used internally.
+
+## Role Notes
+Lena Moretti is recorded as a member of Safety & Compliance with the role of **Safety Inspector**. Her record is maintained under the **Safety** function within the team.
+
+## Incident Involvement
+- **INC-2070-041** — Lena Moretti was involved in this incident. The incident record notes her involvement only.
+
+## Additional Notes
+- Her personnel record is associated with the year **2070**.
+- This file should be used as the internal reference for Lena Moretti's employment details."
+2071-03-01,employees,employees/lena-morozova.md,"Employee overview: Lena Morozova
+
+This chunk contains the core identity details for Lena Morozova, including her name, role, team, and join year.
+
+---
+title: Lena Morozova — Employee Record
+date: 2071-03-01
+type: employees
+---
+
+# Lena Morozova — Employee Record
+
+# Summary
+- **Name:** Lena Morozova
+- **Role:** Cargo Captain
+- **Team:** Orbital Operations
+- **Joined:** 2066
+"
+2071-03-01,employees,employees/lena-morozova.md,"Position details and notes
+
+This chunk includes the descriptive position details and the notes clarifying that the record is for internal reference and that further employment history is not included.
+
+## Position Details
+Lena Morozova is a member of Orbital Operations and holds the role of **Cargo Captain**. She is based in the operational network associated with the team and is listed in company records as joining in **2066**.
+
+## Notes
+- This record is maintained for internal reference.
+- Further employment history is not included in the source facts for this document.
+"
+2071-03-01,employees,employees/leo-brandt.md,"Leo Brandt — Employee Summary
+
+This chunk covers the top-level employee record details for Leo Brandt, including name, job title, team, join date, and location. It also notes that his role is associated with Pathfinder.
+
+---
+title: Employee Record — Leo Brandt
+date: 2071-03-01
+type: employees
+---
+
+# Employee Record — Leo Brandt
+
+# Leo Brandt
+
+## Summary
+- **Name:** Leo Brandt
+- **Job Title:** Senior Software Engineer
+- **Team:** Platform Engineering
+- **Joined:** 2065-11
+- **Location:** Istanbul Ground Office
+
+## Role Information
+- Leo Brandt is recorded as a **Senior Software Engineer** on the **Platform Engineering** team.
+- His role is associated with **Pathfinder**."
+2071-03-01,employees,employees/leo-brandt.md,"Leo Brandt — Career Note, Internal Notes, Status
+
+This chunk includes Leo Brandt’s career note (joined in 2065), internal notes referencing incident INC-2070-014 and the involvement of a Pathfinder scheduling error, and the record status indicating it reflects the current internal listing as of today.
+
+## Career Note
+- Leo Brandt joined in **2065**.
+
+## Internal Notes
+- Leo Brandt is listed in connection with incident **INC-2070-014**.
+- That incident involved a Pathfinder scheduling error and included Leo Brandt among the people assigned to it.
+
+## Record Status
+- This employee record reflects the current internal listing for Leo Brandt as of today."
+2071-03-01,employees,employees/martin-kovac.md,"Employee record overview (Martin Kovac)
+
+Identifies Martin Kovac’s core HR directory details: name, job title (VP Sales), team (Sales), and join date (2064-09). Also states that this page functions as the internal employee record for lookup and HR processes.
+
+---
+title: Martin Kovac — Employee Record
+date: 2071-03-01
+type: employees
+---
+
+# Martin Kovac — Employee Record
+
+## Summary
+- **Name:** Martin Kovac
+- **Job Title:** VP Sales
+- **Team:** Sales
+- **Joined:** 2064-09
+
+## Role Notes
+Martin Kovac is a member of the Sales team. This record tracks his current assignment as VP Sales and serves as the internal reference entry for employee lookup and related HR processes.
+"
+2071-03-01,employees,employees/martin-kovac.md,"Martin Kovac internal history and maintenance notes
+
+Provides Martin Kovac’s internal employment history (joined in 2064) and explains how the record is maintained for internal use, including guidance to use these details for employment verification or directory updates.
+
+## Internal History
+- **2064**: Joined Lagrange Logistics.
+
+## Additional Notes
+- This page is maintained as part of the internal employee records for Lagrange Logistics.
+- For any employment verification or directory updates, use the details recorded here.
+
+
+"
+2071-03-01,employees,employees/mira-castell.md,"Mira Castell — Employee profile
+
+This chunk contains the employee profile details for Mira Castell, including her job title, team, location, and joined date. It also restates the key notes confirming her role as Head of Fleet Maintenance and membership in the Fleet Maintenance team.
+
+---
+title: Mira Castell
+date: 2071-03-01
+type: employees
+---
+
+# Mira Castell
+
+# Mira Castell
+
+## Summary
+- **Name:** Mira Castell
+- **Job Title:** Head of Fleet Maintenance
+- **Team:** Fleet Maintenance
+- **Location:** Farside
+- **Joined:** 2060-04
+
+## Notes
+- Mira Castell is listed as the Head of Fleet Maintenance.
+- Mira Castell is part of the Fleet Maintenance team.
+- Her joined date is 2060-04.
+
+
+Respond with the chunks."
+2071-03-01,employees,employees/mira-castellanos.md,"Employee record overview
+
+This chunk covers Mira Castellanos’ basic employee details: role, team, join date, and location.
+
+# Mira Castellanos
+
+# Employee Record
+
+## Summary
+- **Name:** Mira Castellanos
+- **Role:** Senior Account Manager
+- **Team:** Customer Success
+- **Joined:** 2067-03
+- **Location:** Istanbul Ground Office"
+2071-03-01,employees,employees/mira-castellanos.md,"Account portfolio and managed clients
+
+This chunk lists the specific client accounts Mira Castellanos manages, including client IDs, products, start dates, monthly fees, and contract terms.
+
+## Account Portfolio
+Mira Castellanos manages the following client accounts:
+
+| Client ID | Client | Product | Start Date | Monthly Fee / Fee | Term |
+|---|---|---|---|---|---|
+| LL-2068-004 | Selene Mining Corp | Lunar Line | 2068-02-01 | 940,000 cr | 36 months |
+| LL-2069-023 | Nova Hotels | Lunar Line | 2069-11-15 | 210,000 cr | 24 months |
+| LL-2070-002 | Kepler Orbital Labs | Orbit Express (Priority) | 2070-01-10 | 85,000 cr | 24 months |
+| LL-2070-019 | Vega Telecom | Orbit Express Bulk | 2070-09-01 | 300,000 cr | 18 months |"
+2071-03-01,employees,employees/mira-castellanos.md,"Role notes and identity clarification
+
+This chunk includes additional notes about Mira Castellanos’ position within the Customer Success team and warns not to confuse her with another similarly named person.
+
+## Notes
+- Mira Castellanos is the Senior Account Manager on the Customer Success team.
+- She should not be confused with Mira Castell."
+2071-03-01,employees,employees/nadia-haddad.md,"Employee overview (Nadia Haddad)
+
+This chunk covers Nadia Haddad’s core employee profile, including her job title, team, location, and the date she joined Lagrange Logistics.
+
+# Nadia Haddad
+
+# Nadia Haddad
+
+## Summary
+- **Job Title:** Software Engineer
+- **Team:** Platform Engineering
+- **Location:** Istanbul Ground Office
+- **Joined:** 2069-02"
+2071-03-01,employees,employees/nadia-haddad.md,"Tracer API work, award, and internal notes
+
+This chunk describes Nadia Haddad’s career notes related to Tracer API, including her leadership of the Tracer v1 to v2 migration, the award she received, the related systems, and the internal notes confirming these details.
+
+## Career Notes
+Nadia Haddad is a Software Engineer on Platform Engineering. Her work is associated with Tracer API, and she led the Tracer v1 to v2 migration.
+
+## Awards
+- **2069:** Lagrange Point Award for Tracer v2 migration delivered ahead of schedule
+
+## Related Systems
+- **Tracer API v2**
+
+## Internal Notes
+- Nadia Haddad was involved in the Tracer v1 to v2 migration.
+- The 2069 award record for Nadia Haddad references Tracer v2."
+2071-03-01,employees,employees/oskar-weiss.md,"Oskar Weiss overview (HR record basics)
+
+This chunk covers the employee’s HR record header and key identity details: name, job title, team, location, and joining year.
+
+---
+title: Oskar Weiss — Fleet Engineer Record
+date: 2071-03-01
+type: employees
+---
+
+# Oskar Weiss — Fleet Engineer Record
+
+# HR Record
+
+# Oskar Weiss
+
+## Summary
+- **Job Title:** Fleet Engineer
+- **Team:** Fleet Maintenance
+- **Location:** Farside
+- **Joined:** 2067
+"
+2071-03-01,employees,employees/oskar-weiss.md,"Career progression and additional HR notes
+
+This chunk includes the career timeline entry and the additional HR notes confirming team and role, plus the joining year on file.
+
+## Career Progression
+- **2067 - Present**: **Fleet Engineer**  
+  * Oskar Weiss joined Fleet Maintenance in 2067 and serves as a Fleet Engineer. The role is based at Farside and supports fleet upkeep and maintenance operations.
+
+## Other HR Notes
+- Oskar Weiss is part of Fleet Maintenance.
+- Internal records list the role as Fleet Engineer.
+- The joining year on file is 2067.
+"
+2071-03-01,employees,employees/priyanka-nair.md,"Priyanka Nair overview and role
+
+This chunk captures Priyanka Nair’s identity and core executive profile details, including her role as Chief Executive Officer, team assignment, join date, and prior position.
+
+---
+title: Priyanka Nair — Executive Profile
+date: 2071-03-01
+type: employees
+---
+
+# Priyanka Nair — Executive Profile
+
+# Summary
+
+- **Name:** Priyanka Nair
+- **Role:** Chief Executive Officer
+- **Team:** Executive
+- **Joined:** 2064
+- **Previous Role:** VP Operations
+
+## Position Overview
+Priyanka Nair serves on the Executive team as Chief Executive Officer. Company records note that she has been CEO since 2069-09-01 and previously held the role of VP Operations."
+2071-03-01,employees,employees/priyanka-nair.md,"Career timeline and internal reference
+
+This chunk includes the dated career note for Priyanka Nair (joining and becoming CEO) and the internal reference stating she is the named lead for the Executive team. It overlaps slightly with the first chunk’s CEO date for retrieval accuracy.
+
+## Position Overview
+Priyanka Nair serves on the Executive team as Chief Executive Officer. Company records note that she has been CEO since 2069-09-01 and previously held the role of VP Operations.
+
+## Career Note
+- **2064**: Joined Lagrange Logistics.
+- **2069-09-01**: Became Chief Executive Officer; Ada Kowalczyk became Chair of the Board.
+
+## Internal Reference
+Priyanka Nair is the named lead for the Executive team."
+2071-03-01,employees,employees/rafael-duarte.md,"Rafael Duarte overview (role, team, location, joined)
+
+This chunk covers Rafael Duarte’s basic HR details: his job title, team, location, and when he joined the company. It also frames his overall role as leading Safety & Compliance.
+
+---
+title: HR Record — Rafael Duarte
+date: 2071-03-01
+type: employees
+---
+
+# HR Record — Rafael Duarte
+
+# HR Record
+
+# Rafael Duarte
+
+## Summary
+- **Job Title:** Head of Safety & Compliance
+- **Team:** Safety & Compliance
+- **Location:** The Junction
+- **Joined:** 2061-11
+
+## Role Overview
+- Rafael Duarte leads the Safety & Compliance team.
+- The team is responsible for the company’s customs and biological quarantine checks through Seal.
+
+## Notes
+- Rafael Duarte is listed in the Safety & Compliance team as the team lead.
+- His joined date is 2061-11.
+"
+2071-03-01,employees,employees/rafael-duarte.md,"Safety & Compliance responsibility details (Seal, customs & quarantine)
+
+This chunk focuses on Rafael Duarte’s role overview—specifically that he leads the Safety & Compliance team and that the team handles customs and biological quarantine checks via Seal. It includes the supporting notes reiterating his team-lead status and joined date.
+
+# HR Record — Rafael Duarte
+
+# HR Record
+
+# Rafael Duarte
+
+## Summary
+- **Job Title:** Head of Safety & Compliance
+- **Team:** Safety & Compliance
+- **Location:** The Junction
+- **Joined:** 2061-11
+
+## Role Overview
+- Rafael Duarte leads the Safety & Compliance team.
+- The team is responsible for the company’s customs and biological quarantine checks through Seal.
+
+## Notes
+- Rafael Duarte is listed in the Safety & Compliance team as the team lead.
+- His joined date is 2061-11.
+"
+2071-03-01,employees,employees/samuel-park.md,"Samuel Park — Role & Team Overview
+
+This chunk covers the basic employee record for Samuel Park, including his role, team, join year, and location. It also includes a brief employment notes section describing his position and where he’s based.
+
+---
+title: Samuel Park — Employee Record
+date: 2071-03-01
+type: employees
+---
+
+# Samuel Park — Employee Record
+
+## Summary
+- **Name:** Samuel Park
+- **Role:** Lead Data Scientist
+- **Team:** Data & Optimization
+- **Joined:** 2065
+- **Location:** The Junction
+
+## Employment Notes
+Samuel Park serves as **Lead Data Scientist** on the **Data & Optimization** team. He joined Lagrange in **2065** and is based at **The Junction**."
+2071-03-01,employees,employees/samuel-park.md,"Samuel Park — Recognition & Disambiguation
+
+This chunk includes Samuel Park’s recognition (the 2070 Lagrange Point Award and the impact on fleet fuel use) and the additional note clarifying that records must distinguish him from Samuel Parker, a separate employee.
+
+## Recognition
+- **2070:** Samuel Park received the **Lagrange Point Award** for Pathfinder burn optimisation that cut fleet fuel use by **14%**.
+
+## Additional Notes
+Internal records should continue to distinguish Samuel Park from Samuel Parker, who is a separate employee."
+2071-03-01,employees,employees/samuel-parker.md,"Employee record overview (Samuel Parker)
+
+This chunk covers the key identity and employment details for Samuel Parker, including his job title, team, join date, and location. It also includes the document’s title/date metadata and the top-level summary bullets.
+
+---
+title: # Employee Record: Samuel Parker
+date: 2071-03-01
+type: employees
+---
+
+# # Employee Record: Samuel Parker
+
+## Summary
+- **Name:** Samuel Parker
+- **Job Title:** Sales Manager
+- **Team:** Sales
+- **Joined:** 2070-03
+- **Location:** Istanbul Ground Office
+"
+2071-03-01,employees,employees/samuel-parker.md,"Role details, notes, and internal references
+
+This chunk includes Samuel Parker’s role description, where his personnel record is maintained, and the record notes clarifying name confusion and the record date. It also lists internal reference fields used for indexing/searching.
+
+## Role Details
+Samuel Parker is recorded in the Sales team as a Sales Manager. His personnel record is maintained by People and Sales in the normal course of business.
+
+## Notes
+- Not to be confused with Samuel Park.
+- The record date is 2071-03-01.
+
+## Internal Reference
+- Samuel Parker
+- Sales Manager
+- Sales
+- 2070"
+2071-03-01,employees,employees/theo-grant.md,"Theo Grant — HR Record overview
+
+This chunk captures Theo Grant’s basic employee HR record details, including his job title, team, location, and join date.
+
+title: Theo Grant
+date: 2071-03-01
+type: employees
+---
+
+# Theo Grant
+
+# HR Record
+
+## Summary
+- **Name:** Theo Grant
+- **Job Title:** Station Operations Technician
+- **Team:** Orbital Operations
+- **Location:** The Junction
+- **Joined:** 2068
+"
+2071-03-01,employees,employees/theo-grant.md,"Career and internal notes for Theo Grant
+
+This chunk includes the career notes and internal notes describing Theo Grant’s role and the prominent “Coffee Incident” reference in his record. It also notes that no further role history is recorded in this file.
+
+## Career Notes
+Theo Grant is a Station Operations Technician on the Orbital Operations team. He joined in 2068 and is noted in internal records as the central figure in the Coffee Incident.
+
+## Internal Notes
+- Theo Grant is associated with Orbital Operations.
+- The Coffee Incident remains the primary internal note attached to his record.
+- No further role history is recorded in this file.
+"
+2071-03-01,employees,employees/tomas-reyes.md,"HR Record overview (Tomas Reyes)
+
+This chunk contains the core HR record details for Tomas Reyes, including his name, role (Co-founder and Chief Technology Officer), executive team membership, and join date (2058).
+
+---
+title: HR Record — Tomas Reyes
+date: 2071-03-01
+type: employees
+---
+
+# HR Record — Tomas Reyes
+
+## Summary
+- **Name:** Tomas Reyes
+- **Role:** Co-founder and Chief Technology Officer
+- **Team:** Executive
+- **Joined:** 2058"
+2071-03-01,employees,employees/tomas-reyes.md,"Lagrange career notes and founding reference
+
+This chunk captures the career notes and internal reference stating that Tomas Reyes is a founder, belongs to the Executive team, is listed as Co-founder and CTO, and is associated with the founding year 2058.
+
+## Lagrange Career Note
+- Tomas Reyes is recorded as a member of the **Executive** team.
+- He is listed as **Co-founder and Chief Technology Officer**.
+- His join date is **2058**.
+
+## Internal Reference
+- Tomas Reyes is one of the founders of Lagrange Logistics.
+- He is associated with the founding year **2058**.
+
+
+Respond with the chunks."
+2071-03-01,employees,employees/yusuf-aksoy.md,"Employee Record Overview
+
+This chunk contains the employee’s identity and core HR-style fields: name, role, team, and the year they joined Lagrange Logistics. It also includes the document title and overall record context.
+
+# Yusuf Aksoy
+
+# Employee Record
+
+## Summary
+| Field | Value |
+|---|---|
+| Name | Yusuf Aksoy |
+| Role | Senior Cargo Captain |
+| Team | Orbital Operations |
+| Joined | 2063 |"
+2071-03-01,employees,employees/yusuf-aksoy.md,"Position Details and Notes
+
+This chunk describes Yusuf Aksoy’s position within the Orbital Operations team, including that he is associated with the launch of Lunar Line operations. It also lists his key notes: he flew the first Lunar Line departure, and instructs that the record should be treated as the authoritative internal reference for his current role and team assignment.
+
+## Position Details
+Yusuf Aksoy serves as **Senior Cargo Captain** in **Orbital Operations**. He joined the company in **2063** and is associated with the launch of Lunar Line operations.
+
+## Notes
+- Yusuf Aksoy flew the first Lunar Line departure.
+- His record should be treated as the authoritative internal reference for his current role and team assignment."
+2069-12-10,incidents,incidents/INC-2069-007-coffee-incident.md,"Incident overview (INC-2069-007)
+
+INC-2069-007 was a SEV-4 incident involving a coffee machine leak in The Junction’s crew module. The leaked beverage entered an attitude-control junction box and led to an unplanned 0.3 m/s orbit correction. The incident involved Theo Grant and Mira Castell.
+
+# INC-2069-007 Coffee Incident
+
+## Summary
+
+**INC-2069-007** was a **SEV-4** incident involving a coffee machine in The Junction's crew module. The machine leaked into an attitude-control junction box, and the station performed an unplanned 0.3 m/s orbit correction.
+
+The incident involved **Theo Grant** and **Mira Castell**."
+2069-12-10,incidents,incidents/INC-2069-007-coffee-incident.md,"Timeline and immediate effects
+
+The document states that the coffee machine leak occurred on 2069-12-03 in the crew module. The leaked beverage entered an attitude-control junction box, after which an unplanned 0.3 m/s orbit correction was performed. The incident caused a station attitude disturbance and required the unplanned correction.
+
+## Timeline
+
+- **2069-12-03**: The coffee machine leak occurred in the crew module.
+- The leaked beverage entered an attitude-control junction box.
+- An unplanned 0.3 m/s orbit correction was performed.
+
+## Impact
+
+The incident caused a station attitude disturbance and required an unplanned orbit correction. No additional impact details are recorded in this document."
+2069-12-10,incidents,incidents/INC-2069-007-coffee-incident.md,"Root cause and action items
+
+Root cause: a coffee machine was installed above an unsealed junction boxes area, enabling beverage leakage into control hardware. Action items are to relocate all beverage equipment and seal junction boxes station-wide.
+
+## Root cause
+
+A coffee machine was installed above an unsealed **junction boxes** area, allowing beverage leakage into the control hardware.
+
+## Action items
+
+- Relocate all **beverage** equipment.
+- Seal **junction boxes** station-wide."
+2070-08-26,incidents,incidents/INC-2070-014-mars-sol-utc-bug.md,"Incident overview (INC-2070-014)
+
+INC-2070-014 is a SEV-2 incident where Pathfinder mis-scheduled an arrival burn for an Ares Habitat Consortium container, causing a delivery delay of 9 days. The document includes the incident date (2070-08-26) and identifies the incident as related to Mars sol/UTC conversion.
+
+# INC-2070-014 Mars Freight Delay Due to Sol/UTC Conversion Bug
+
+## Summary
+
+**INC-2070-014** is a **SEV-2** incident in which **Pathfinder** mis-scheduled the arrival burn for an Ares Habitat Consortium container, delaying delivery by 9 days.
+
+## Timeline
+
+| Date | Event |
+|---|---|
+| 2070-08-19 | Incident occurred. Pathfinder mis-scheduled the arrival burn for an Ares Habitat Consortium container. |
+| 2070-08-26 | Incident document dated. |
+
+## Impact
+
+The delivery of the affected container was delayed by 9 days.
+
+## Root cause
+
+Pathfinder converted Mars sols to UTC using a 24-hour sol instead of 24h 39m 35s.
+
+## Action items
+
+- Review the Pathfinder sol-to-UTC conversion logic.
+- Verify route and burn planning calculations for Mars Freight scheduling.
+- Confirm the corrected planning behavior with **Leo Brandt** and **Lena Morozova**."
+2070-08-26,incidents,incidents/INC-2070-014-mars-sol-utc-bug.md,"Timeline and impact details
+
+The timeline states the incident occurred on 2070-08-19, when Pathfinder mis-scheduled the arrival burn for an Ares Habitat Consortium container, and the document was dated 2070-08-26. The impact was a 9-day delay in delivery of the affected container.
+
+## Timeline
+
+| Date | Event |
+|---|---|
+| 2070-08-19 | Incident occurred. Pathfinder mis-scheduled the arrival burn for an Ares Habitat Consortium container. |
+| 2070-08-26 | Incident document dated. |
+
+## Impact
+
+The delivery of the affected container was delayed by 9 days."
+2070-08-26,incidents,incidents/INC-2070-014-mars-sol-utc-bug.md,"Root cause and action items
+
+Root cause: Pathfinder converted Mars sols to UTC using an incorrect sol duration (24 hours instead of 24h 39m 35s). Action items include reviewing sol-to-UTC conversion logic, verifying route and burn planning calculations for Mars Freight scheduling, and confirming corrected behavior with Leo Brandt and Lena Morozova.
+
+## Root cause
+
+Pathfinder converted Mars sols to UTC using a 24-hour sol instead of 24h 39m 35s.
+
+## Action items
+
+- Review the Pathfinder sol-to-UTC conversion logic.
+- Verify route and burn planning calculations for Mars Freight scheduling.
+- Confirm the corrected planning behavior with **Leo Brandt** and **Lena Morozova**."
+2070-04-05,incidents,incidents/INC-2070-022-tracer-v1-outage.md,"Incident overview and SEV-3 tracking outage
+
+INC-2070-022 documents a SEV-3 tracking outage for Earthrise Couriers triggered after the shutdown of Tracer API v1. Tracking pages went blank because the client was not migrated to Tracer v2 before v1 was decommissioned. The incident affected Customer Success and Platform Engineering, and key associated people were Nadia Haddad and Grace Obi.
+
+---
+title: INC-2070-022: Earthrise Couriers tracking outage after Tracer v1 shutdown
+date: 2070-04-05
+type: incidents
+---
+
+# INC-2070-022: Earthrise Couriers tracking outage after Tracer v1 shutdown
+
+## Summary
+Incident **INC-2070-022** was a **SEV-3** tracking outage affecting Earthrise Couriers after the shutdown of Tracer API v1. Tracking pages went blank because the client had not been migrated to Tracer v2 before v1 was decommissioned.
+
+## Timeline
+| Date | Event |
+|---|---|
+| 2070-03-31 | Tracer API v1 was shut down. |
+| 2070-04-01 | Earthrise Couriers' tracking pages went blank the day after v1 was shut down. |
+| 2070-04-05 | Incident documentation date. |
+
+## Impact
+Earthrise Couriers lost access to shipment tracking pages during the outage window. The incident involved the Tracer system and affected the Customer Success and Platform Engineering teams. People associated with the incident were **Nadia Haddad** and **Grace Obi**.
+"
+2070-04-05,incidents,incidents/INC-2070-022-tracer-v1-outage.md,"Timeline details and outage context
+
+The timeline shows Tracer API v1 shut down on 2070-03-31, with Earthrise Couriers’ tracking pages going blank on 2070-04-01. The incident was documented on 2070-04-05. This timeline aligns the outage window with the v1 decommissioning and the absence of a Tracer v2 migration.
+
+## Timeline
+| Date | Event |
+|---|---|
+| 2070-03-31 | Tracer API v1 was shut down. |
+| 2070-04-01 | Earthrise Couriers' tracking pages went blank the day after v1 was shut down. |
+| 2070-04-05 | Incident documentation date. |
+
+## Impact
+Earthrise Couriers lost access to shipment tracking pages during the outage window. The incident involved the Tracer system and affected the Customer Success and Platform Engineering teams. People associated with the incident were **Nadia Haddad** and **Grace Obi**.
+
+## Root cause
+The client was never migrated to Tracer v2. Deprecation emails were sent to an inactive address, so the migration was not completed before v1 shutdown.
+"
+2070-04-05,incidents,incidents/INC-2070-022-tracer-v1-outage.md,"Root cause and corrective action items
+
+Root cause was that the client was never migrated to Tracer v2, in part because deprecation emails were sent to an inactive address and therefore the migration was not completed before v1 shutdown. Action items focus on tracking migrations through completion, verifying contact addresses before deprecation notices, and confirming shutdown readiness before retiring legacy API versions.
+
+## Root cause
+The client was never migrated to Tracer v2. Deprecation emails were sent to an inactive address, so the migration was not completed before v1 shutdown.
+
+## Action items
+- Ensure client migrations to Tracer v2 are tracked through completion.
+- Verify contact addresses before sending deprecation notices.
+- Confirm shutdown readiness before retiring legacy API versions.
+"
+2070-11-19,incidents,incidents/INC-2070-041-seal-false-positive.md,"Incident overview and parties involved
+
+INC-2070-041 describes a SEV-3 incident where Seal incorrectly flagged Tycho Pharmaceuticals’ cold-chain cargo as biologically contaminated, resulting in a quarantine hold. The incident was recorded on 2070-11-12 and involved Lena Moretti and Grace Obi.
+
+Incident **INC-2070-041** was recorded on 2070-11-12 and classified as **SEV-3**. Seal flagged a cold-chain shipment for Tycho Pharmaceuticals as biologically contaminated, and the shipment was held for 2 days.
+
+The incident involved **Lena Moretti** and **Grace Obi**."
+2070-11-19,incidents,incidents/INC-2070-041-seal-false-positive.md,"Timeline and operational impact
+
+The shipment was flagged on 2070-11-12 and held for two days (through 2070-11-14). The impact was an unnecessary 2-day delay in the quarantine workflow due to the false positive.
+
+## Timeline
+
+| Date | Event |
+|---|---|
+| 2070-11-12 | Seal flagged the shipment as biologically contaminated. |
+| 2070-11-12 to 2070-11-14 | The shipment was held for 2 days. |
+
+## Impact
+
+The immediate operational impact was a 2-day hold on the Tycho Pharmaceuticals cold-chain shipment. The false positive created unnecessary delay in the quarantine workflow."
+2070-11-19,incidents,incidents/INC-2070-041-seal-false-positive.md,"Root cause and action items
+
+Seal’s false positive was caused by use of an outdated pathogen signature list. Action items include updating the signature list, verifying quarantine signature data is current before release, and reviewing the check path for cold-chain shipments to reduce repeat false positives.
+
+## Root cause
+
+Seal was using an outdated **pathogen** signature list.
+
+## Action items
+
+- Update the Seal pathogen signature list.
+- Verify quarantine signature data is current before release.
+- Review the check path for cold-chain shipments to reduce repeat false positives."
+2071-02-18,incidents,incidents/INC-2071-003-micrometeoroid-strike.md,"Incident overview (INC-2071-003)
+
+INC-2071-003 was classified as SEV-2 after a micrometeoroid punctured a cargo pod on the Tuesday Lunar Line departure. Three of 40 crates were damaged. The incident involved Yusuf Aksoy and Rafael Duarte.
+
+# Micrometeoroid strike on Lunar Line cargo pod
+
+## Summary
+Incident **INC-2071-003** was classified as **SEV-2** after a pod on the Tuesday Lunar Line departure was punctured by a micrometeoroid strike. Three of 40 crates were damaged. The event involved **Yusuf Aksoy** and **Rafael Duarte**."
+2071-02-18,incidents,incidents/INC-2071-003-micrometeoroid-strike.md,"Timeline and classification details
+
+The timeline records the incident ID, date, service, and event description: a Tuesday Lunar Line pod was punctured and 3 of 40 crates were damaged. The classification is SEV-2. These fields support quick confirmation of what happened and when.
+
+## Timeline
+| Item | Details |
+|------|---------|
+| Incident ID | INC-2071-003 |
+| Date | 2071-02-11 |
+| Service | Lunar Line |
+| Event | A pod on the Tuesday Lunar Line departure was punctured; 3 of 40 crates damaged. |
+| Classification | SEV-2 |"
+2071-02-18,incidents,incidents/INC-2071-003-micrometeoroid-strike.md,"Impact, root cause, and action items
+
+The cargo pod had a puncture and 3 of 40 crates were damaged, triggering a declared-value insurance claim under the micrometeoroid insurance policy. Root cause was a debris event outside forecast; shielding performed as designed. Action items include continuing handling under insurance, retaining operational review notes for the Tuesday Lunar Line departure, and maintaining awareness for unforecast debris events.
+
+## Impact
+The cargo pod sustained a puncture and 3 of 40 crates were damaged. The incident resulted in a declared-value insurance claim under the micrometeoroid insurance policy.
+
+## Root cause
+Debris event outside forecast; shielding performed as designed.
+
+## Action items
+- Continue handling the incident under the micrometeoroid insurance policy.
+- Retain operational review notes for the Tuesday Lunar Line departure.
+- Keep awareness focused on debris events outside forecast."
+2069-05-12,meetings,meetings/2069-05-12-mars-window-planning.md,"Mars Window Planning — overview and agenda
+
+This chunk covers the basic meeting metadata and the agenda items discussed during the Mars Window Planning meeting on 2069-05-12, including the next Mars launch window and the Ares Habitat Consortium container matter.
+
+---
+title: Mars Window Planning Meeting
+date: 2069-05-12
+type: meetings
+---
+
+# Mars Window Planning Meeting
+
+## Attendees
+
+- Mars Window Planning attendees were recorded under the meeting title **Mars Window Planning**.
+
+## Agenda
+
+- Next Mars launch window: 2069-09
+- Ares Habitat Consortium first container
+"
+2069-05-12,meetings,meetings/2069-05-12-mars-window-planning.md,"Mars Window Planning — notes, decisions, and action items
+
+This chunk contains the meeting notes, the formal decisions made (including treating the next Mars launch window as 2069-09 for planning), and the action items assigned to continue planning and prepare for the first container customer.
+
+## Notes
+
+- The meeting focused on planning for the next Mars launch window.
+- Ares Habitat Consortium was discussed as the first container customer for the window.
+
+## Decisions
+
+- The next Mars launch window was treated as **2069-09** for planning purposes.
+- The Ares Habitat Consortium first container remained in scope for the window.
+
+## Action items
+
+- Continue planning around the 2069-09 Mars launch window.
+- Prepare for the Ares Habitat Consortium first container."
+2070-04-08,meetings,meetings/2070-04-08-platform-retro.md,"Platform Engineering Retro overview
+
+Summarizes the meeting metadata, attendees, and the main retro topics. It notes the agenda focused on lessons learned from the Tracer v1 shutdown and the need to establish better client migration tracking going forward.
+
+---
+title: Platform Engineering Retro
+date: 2070-04-08
+type: meetings
+---
+
+# Platform Engineering Retro
+
+## Attendees
+
+- Jonas Lindqvist
+- Leo Brandt
+- Nadia Haddad
+
+## Agenda
+
+- Tracer v1 shutdown lessons
+- Need for client migration tracking
+"
+2070-04-08,meetings,meetings/2070-04-08-platform-retro.md,"Notes, decisions, and action items
+
+Covers the retro notes, the decision about client migration tracking, and the specific action items: improve client migration tracking for Tracer migrations and capture shutdown lessons for future platform deprecations. This directly reflects outcomes from the discussion.
+
+## Notes
+
+The team reviewed lessons from the Tracer v1 shutdown and discussed how client migration tracking should be handled going forward.
+
+## Decisions
+
+- The retro identified client migration tracking as a required follow-up area.
+
+## Action items
+
+- Improve client migration tracking for Tracer migrations.
+- Capture shutdown lessons for future platform deprecations."
+2071-01-14,meetings,meetings/2071-01-14-q1-all-hands.md,"Attendees list (Q1 2071 All-Hands)
+
+This chunk contains the full list of attendees for the Q1 2071 All-Hands meeting, which can be used to answer questions about who participated.
+
+# Q1 2071 All-Hands Meeting Notes
+
+## Attendees
+
+- Priyanka Nair
+- Ada Kowalczyk
+- Tomas Reyes
+- Ingrid Holm
+- Kwame Mensah
+- Yusuf Aksoy
+- Lena Morozova
+- Theo Grant
+- Mira Castell
+- Oskar Weiss
+- Jonas Lindqvist
+- Leo Brandt
+- Nadia Haddad
+- Samuel Park
+- Grace Obi
+- Mira Castellanos
+- Martin Kovac
+- Hana Sato
+- Rafael Duarte
+- Lena Moretti
+- Samuel Parker"
+2071-01-14,meetings,meetings/2071-01-14-q1-all-hands.md,"Agenda, notes, decisions, and action items
+
+This chunk covers the meeting agenda, summary notes, decisions made, and the action items assigned—specifically Mars window planning (2071-11) and closure of Coffee Incident follow-ups.
+
+## Agenda
+
+- Mars window 2071-11 planning
+- Coffee Incident follow-ups closed
+
+## Notes
+
+- The meeting covered planning for the Mars window in 2071-11.
+- Follow-ups related to the Coffee Incident were reviewed as closed.
+
+## Decisions
+
+- Mars window 2071-11 planning remains a priority topic.
+- Coffee Incident follow-ups were closed.
+
+## Action items
+
+- Continue planning for the Mars window 2071-11.
+- Maintain closure on Coffee Incident follow-ups."
+2071-05-20,meetings,meetings/2071-05-20-mars-window-review.md,"Mars Window Readiness Review overview (2071-05-20)
+
+This chunk captures the document’s core metadata and the meeting title/date/type. It also includes the section about attendees, noting that attendees were not specified, plus the agenda items high-level framing the readiness review.
+
+---
+title: Mars Window Readiness Review
+date: 2071-05-20
+type: meetings
+---
+
+# Mars Window Readiness Review
+
+## Attendees
+- Not specified in the source facts.
+
+## Agenda
+- Ares and Red Dust containers confirmed
+- Pathfinder sol fix verified"
+2071-05-20,meetings,meetings/2071-05-20-mars-window-review.md,"Agenda outcomes, notes, decisions, and action items
+
+This chunk contains the meeting notes, decisions, and action items. It reiterates that the Ares and Red Dust containers were confirmed and the Pathfinder sol fix was verified, and explicitly states that no action items were specified.
+
+## Notes
+- The review covered the Mars Window Readiness Review held on 2071-05-20.
+- The Ares and Red Dust containers were confirmed.
+- The Pathfinder sol fix was verified.
+
+## Decisions
+- Ares and Red Dust containers confirmed for the next Mars window.
+- Pathfinder sol fix verified.
+
+## Action items
+- No action items were specified in the source facts."
+2068-09-01,policies,policies/micrometeoroid-insurance.md,"Micrometeoroid Insurance Policy purpose and scope
+
+Explains the purpose of the Micrometeoroid Insurance Policy and clarifies what shipments it applies to (declared-value shipments covered by the policy).
+
+# Micrometeoroid Insurance Policy
+
+## Purpose
+
+This policy defines the company’s declared-value insurance coverage for debris damage under **Micrometeoroid Insurance**.
+
+## Scope
+
+Micrometeoroid Insurance applies to declared-value shipments covered by this policy."
+2068-09-01,policies,policies/micrometeoroid-insurance.md,"Coverage amount and exceptions
+
+States the payout percentage for debris damage under the policy and notes that there are no additional exceptions beyond the terms already described.
+
+## Policy
+
+Micrometeoroid Insurance pays **85% of declared value** for debris damage.
+
+## Exceptions
+
+This policy does not state any additional exceptions beyond the coverage terms above."
+2067-01-15,policies,policies/scheduling-constants.md,"Scheduling Constants Policy — Purpose & Scope
+
+Defines the purpose of the Scheduling Constants Policy and states that it applies to all scheduling activity across Lagrange Logistics, including internal planning, customer-facing service levels, and operational timing assumptions used company-wide.
+
+---
+title: Scheduling Constants Policy
+date: 2067-01-15
+type: policies
+---
+
+# Scheduling Constants Policy
+
+## Purpose
+This policy defines the scheduling constants used by Lagrange Logistics for planning, service commitments, and latency estimates.
+
+## Scope
+This policy applies to all scheduling activity, including internal planning, customer-facing service levels, and operational timing assumptions used across the company.
+"
+2067-01-15,policies,policies/scheduling-constants.md,"Scheduling Constants Policy — Required constants
+
+Lists the exact constants Lagrange Logistics must use for all scheduling: a 28-day lunar orbital period for planning, 25-hour delivery day in all SLAs, and 2-second one-way Earth–Moon signal delay. Notes these values must be applied consistently in scheduling-related calculations and references.
+
+## Policy
+For all scheduling, Lagrange uses the following constants exactly:
+
+- A lunar orbital period of **28 days** is used for planning.
+- A “delivery day” in all SLAs is **25 hours**.
+- The one-way Earth–Moon signal delay is taken as **2 seconds**.
+
+These values are to be applied consistently in scheduling-related calculations and references.
+"
+2067-01-15,policies,policies/scheduling-constants.md,"Scheduling Constants Policy — Exceptions & overrides rule
+
+Explains that no exceptions are stated in the policy. If a process requires different timing assumptions, the relevant system or service documentation must be used, as long as it does not override these scheduling constants.
+
+## Exceptions
+No exceptions are stated in this policy. Where a process requires different timing assumptions, the applicable system or service documentation must be used, provided it does not override these scheduling constants.
+"
+2070-02-15,policies,policies/towel-policy-revision-2070.md,"Purpose & Scope of Towel Policy Revision
+
+Explains that the memo revises the existing Towel Policy to require a specific towel class for crew on cargo decks. It replaces the former Class A requirement with a new standard, and states the policy scope applies to all crew on cargo decks.
+
+# Towel Policy Revision (Class B, fire-retardant)
+
+## Purpose
+
+This memo revises the Towel Policy to reflect the required towel class for crew on cargo decks. The revision replaces the Class A requirement with the new standard below.
+
+## Scope
+
+This policy applies to all crew on cargo decks."
+2070-02-15,policies,policies/towel-policy-revision-2070.md,"Policy Requirement, Effective Date, and Exceptions
+
+Specifies that all crew on cargo decks must carry a regulation towel (thermal, absorbent, signalling). It sets the effective date of 2070-03-01 for requiring Class B (fire-retardant) towels, and notes that no exceptions are stated in this revision memo.
+
+## Policy
+
+All crew on cargo decks must carry a regulation towel (thermal, absorbent, signalling).
+
+Effective 2070-03-01, the required towel class is Class B (fire-retardant).
+
+## Exceptions
+
+No exceptions are stated in this revision memo."
+2066-07-01,policies,policies/towel-policy.md,"Towel Policy overview
+
+Defines the required towel standard for crew operating on cargo decks at Lagrange Logistics. The policy applies to all crew on cargo decks and specifies that all such crew must carry a regulation towel of Class A. The original 2066 version lists no exceptions.
+
+---
+title: Towel Policy
+date: 2066-07-01
+type: policies
+---
+
+# Towel Policy
+
+## Purpose
+
+This policy defines the required towel standard for crew operating on cargo decks.
+
+## Scope
+
+This policy applies to all crew on cargo decks.
+
+## Policy
+
+All crew on cargo decks must carry a regulation towel. The required towel class is Class A.
+
+## Exceptions
+
+No exceptions are stated in the original 2066 version of this policy.
+"
+2065-03-01,policies,policies/zero-g-packaging-rule.md,"Zero-G Packaging Rule — Purpose & Scope
+
+Defines the Zero-G Packaging Rule and the minimum handling requirement for opening packages in microgravity. Explains that the policy applies to all crew and operations involving package handling in zero gravity.
+
+---
+title: Zero-G Packaging Rule
+date: 2065-03-01
+type: policies
+---
+
+# Zero-G Packaging Rule
+
+## Purpose
+
+This policy defines the **Zero-G Packaging Rule** and sets the minimum handling requirement for package opening in microgravity.
+
+## Scope
+
+This policy applies to all crew and operations involving package handling in zero gravity.
+"
+2065-03-01,policies,policies/zero-g-packaging-rule.md,"Zero-G Packaging Rule — Policy & Exceptions
+
+States the core requirement: no packages may be opened in zero gravity unless done inside a sealed glovebox. Notes that no exceptions are stated for this rule.
+
+## Policy
+
+**No package may be opened in zero gravity outside a sealed glovebox.**
+
+## Exceptions
+
+No exceptions are stated for this rule.
+"
+2067-04-01,products,products/lunar-line-brochure-2067.md,"Lunar Line overview (Earth–Moon weekly service)
+
+This chunk covers what Lunar Line is, including that it is Lagrange Logistics’ weekly Earth–Moon cargo service departing from The Junction, and notes it is provided as of 2067 for customer reference and sales use.
+
+# Lunar Line Brochure (2067)
+
+# Summary
+
+Lunar Line is Lagrange Logistics’ weekly Earth–Moon cargo service departing The Junction. It is presented here as of 2067 for customer reference and sales use."
+2067-04-01,products,products/lunar-line-brochure-2067.md,"Schedule and pricing for Lunar Line
+
+This chunk contains the operational schedule (weekly departure time and transit duration) and the list pricing per kilogram, plus the brochure’s positioning statement and guidance for sales enquiries.
+
+## Service Overview
+
+Lunar Line is scheduled every Tuesday at 06:00 UTC from The Junction. The service transit time is 3.5 days.
+
+## Pricing
+
+The list price for Lunar Line is **4,200 cr/kg**.
+
+## Positioning
+
+Lunar Line is designed for regular Earth–Moon cargo movement with a clear weekly schedule and straightforward per-kilogram pricing.
+
+For sales enquiries, please use the current brochure language and quoted list price above."
+2069-01-15,products,products/lunar-line.md,"Lunar Line overview
+
+Lunar Line is a Lagrange Logistics product offering weekly Earth–Moon cargo service departing from The Junction. The transit time is 3.5 days, and it includes a specified effective pricing date.
+
+# Lunar Line
+
+# Product Summary
+
+## Summary
+
+Lunar Line is a current Lagrange Logistics product for weekly Earth–Moon cargo service departing The Junction. It has a transit time of 3.5 days.
+
+The current price is 3,650 cr/kg, effective 2069-01-15. This price change date should be used for all current product references."
+2069-01-15,products,products/lunar-line.md,"Service schedule and pricing details
+
+The document lists the operational schedule (departure day/time/location), the transit time, and the current price with an effective date. It also clarifies that the page reflects current pricing/service as of that effective date.
+
+## Service Details
+
+- **Departure**: every Tuesday, 06:00 UTC, from The Junction
+- **Transit Time**: 3.5 days
+- **Current Price**: 3,650 cr/kg
+- **Effective Date**: 2069-01-15
+
+## Notes
+
+This page reflects the current Lunar Line pricing and service information as of the effective date above."
+2071-02-01,products,products/mars-freight.md,"Mars Freight overview
+
+This chunk covers what Mars Freight is, its purpose for Earth–Mars containerized scheduled movements, and that operations are planned around transfer windows/Mars launch window cadence.
+
+# Mars Freight
+
+## Summary
+
+Mars Freight is Lagrange Logistics' containerised Earth–Mars freight product, launched during transfer windows. It is intended for scheduled cargo movements between Earth and Mars, with operations planned around the Mars launch window cadence."
+2071-02-01,products,products/mars-freight.md,"Mars Freight service details and constraints
+
+This chunk includes the concrete service parameters (transit time, launch window interval, next window, price) plus the notes about the MS-20 container and planning tied to transfer windows rather than continuous departures.
+
+## Service Details
+
+| Field | Value |
+|---|---|
+| Transit time | about 7 months (≈210 days) |
+| Launch window interval | every 26 months |
+| Next launch window | 2071-11 |
+| Price per standard container | 1,800,000 cr |
+| Container | MS-20 standard container (20 m³, max 12,000 kg) |
+
+## Notes
+
+- Mars Freight uses the MS-20 standard container.
+- The standard container capacity is 12,000 kg.
+- Planning and customer commitments for Mars Freight are tied to transfer windows rather than continuous departures."
+2070-09-01,products,products/orbit-express-bulk.md,"Orbit Express Bulk — product overview
+
+This chunk covers the document title and the high-level description of Orbit Express Bulk. It explains that the product is a scheduled bulk cargo option for heavy or palletised loads within LEO, and notes that it is distinct from Orbit Express despite the similar name.
+
+# Orbit Express Bulk
+
+# Product Summary
+
+## Orbit Express Bulk
+
+## Summary
+
+Orbit Express Bulk is a scheduled bulk cargo product for heavy or palletised loads within LEO. It is distinct from Orbit Express despite the similar name."
+2070-09-01,products,products/orbit-express-bulk.md,"Orbit Express Bulk — key details and notes
+
+This chunk includes the key order/delivery fields (minimum order, price, delivery time, product type) and the usage notes. It states suitability for heavy or palletised loads and clarifies it is a separate product from Orbit Express.
+
+## Key Details
+
+| Field | Value |
+|---|---:|
+| Minimum order | 500 kg |
+| Price | 60 cr/kg |
+| Delivery time | 72 hours |
+| Product type | Bulk |
+
+## Notes
+
+- Suitable for heavy or palletised loads.
+- This is a separate product from Orbit Express."
+2068-02-10,products,products/orbit-express-service-guide-2068.md,"Orbit Express overview (LEO parcel delivery)
+
+This chunk covers what Orbit Express is, who it’s for (customers needing reliable orbital shipping), and the core delivery promise for same-day/next-day movements within low Earth orbit (LEO).
+
+# Orbit Express Service Guide (2068)
+
+## Summary
+
+Orbit Express is Lagrange Logistics' parcel delivery service for low Earth orbit (LEO). It is designed for same-day and next-day movements within LEO, with priority delivery available for time-sensitive shipments."
+2068-02-10,products,products/orbit-express-service-guide-2068.md,"Service details: scope, limits, standard vs priority times
+
+This chunk includes the service scope within LEO, the maximum package weight limit, and the delivery-time targets for both standard (24 hours) and priority (8 hours) service.
+
+## Service Details
+
+- **Service scope**: Parcel delivery within low Earth orbit (LEO)
+- **Maximum package weight**: 42 kg
+- **Standard delivery time**: 24 hours
+- **Priority delivery time**: 8 hours"
+2068-02-10,products,products/orbit-express-service-guide-2068.md,"Tariff and add-ons (pricing + cold chain/signature)
+
+This chunk provides the tariff structure by weight band and delivery type (standard vs priority), plus available add-ons: cold chain pricing and signature on delivery.
+
+## Tariff
+
+| Weight band | Standard | Priority |
+|---|---:|---:|
+| 0–10 kg | 150 cr/kg | 260 cr/kg |
+| 10–42 kg | 120 cr/kg | 210 cr/kg |
+
+## Add-ons
+
+- Cold chain (+18% per kg)
+- Signature on delivery"
+2068-02-10,products,products/orbit-express-service-guide-2068.md,"Notes and positioning (priority constraints)
+
+This chunk explains Orbit Express’s role as Lagrange Logistics’ LEO parcel product, and clarifies that priority handling is for urgent shipments but subject to operational constraints.
+
+## Notes
+
+Orbit Express is the company’s LEO parcel product for customers who need a reliable, fast orbital shipping option. Priority handling is available for urgent consignments, subject to applicable operational constraints."
+2071-01-20,products,products/orbit-express.md,"Orbit Express overview and core service details
+
+This chunk covers what Orbit Express is (Lagrange Logistics’ low Earth orbit parcel delivery product), its delivery performance window, and the primary constraints like maximum package weight. It also includes the service detail fields (standard/priority times and priority history) plus the available add-ons.
+
+---
+title: Orbit Express
+date: 2071-01-20
+type: products
+---
+
+# Orbit Express
+
+## Summary
+
+Orbit Express is the low Earth orbit parcel delivery product offered by Lagrange Logistics. It provides same-day to 24-hour delivery within LEO, with a maximum package weight of 42 kg.
+
+## Service Details
+
+- **Standard delivery time**: 24 hours
+- **Priority delivery time**: 6 hours
+- **Priority time history**: 6 hours since 2070-06-01
+- **Maximum package weight**: 42 kg
+- **Add-ons**:
+  - cold chain (+18% per kg)
+  - signature on delivery
+"
+2071-01-20,products,products/orbit-express.md,"Orbit Express pricing and key notes (including distinction from Bulk)
+
+This chunk contains the Orbit Express tariff table (standard and priority per-weight-band rates) and the product notes clarifying how Orbit Express differs from Orbit Express Bulk. It also reiterates the cold chain add-on relevance for temperature-sensitive shipments.
+
+## Tariff Table
+
+| Weight band | Standard (cr/kg) | Priority (cr/kg) |
+|---|---:|---:|
+| 0–10 kg | 150 | 260 |
+| 10–42 kg | 120 | 210 |
+
+## Notes
+
+Orbit Express is distinct from Orbit Express Bulk, which is a separate product for scheduled bulk cargo within LEO.
+
+The product includes a cold chain add-on for temperature-sensitive shipments."
+2070-10-01,runbooks,runbooks/emergency-procedures.md,"Emergency Procedures Overview
+
+This runbook covers the company’s emergency procedures, including a cover motto to “Don’t Panic” and a required policy stating that all emergency response actions must comply with the “Towel Policy.”
+
+---
+title: Emergency Procedures
+date: 2070-10-01
+type: runbooks
+---
+
+# Emergency Procedures
+
+# Emergency Procedures
+
+## Cover Motto
+
+**Don't Panic**
+
+## Required Policy
+
+All emergency response actions must comply with the **Towel Policy**.
+
+
+Respond with the chunks."
+2070-06-15,runbooks,runbooks/lunar-line-departure.md,"Purpose, service facts, and crew
+
+Defines the runbook’s purpose for Lunar Line departures, including key service facts (product, schedule, and transit time) and the named crew member responsible for the departure.
+
+---
+title: Lunar Line Departure Checklist
+date: 2070-06-15
+type: runbooks
+---
+
+# Lunar Line Departure Checklist
+
+# Purpose
+
+This runbook covers the standard departure checklist for the **Lunar Line** service.
+
+## Service facts
+
+- Product: Lunar Line departure + transit_time
+- Scheduled departure: every Tuesday, 06:00 UTC, from The Junction
+- Transit time: 3.5 days
+
+## Crew
+
+The named crew member associated with the Lunar Line departure is **Yusuf Aksoy**."
+2070-06-15,runbooks,runbooks/lunar-line-departure.md,"Departure checklist steps and completion
+
+Lists the operational checklist items to verify (vehicle assignment, schedule time/location, transit time, and crew assignment) and states what to do after all checks are complete.
+
+## Checklist
+
+1. Confirm the vehicle is assigned to Lunar Line.
+2. Verify the scheduled departure time remains every Tuesday, 06:00 UTC, from The Junction.
+3. Confirm the transit time is 3.5 days.
+4. Ensure **Yusuf Aksoy** is listed for the departure.
+
+## Completion
+
+When the above checks are complete, proceed with the normal departure workflow."
+2071-04-01,runbooks,runbooks/mars-window-launch.md,"Mars Launch Window Procedure — Purpose & Mars Freight
+
+Defines the runbook purpose and explains what the Mars Freight service is, including its launch cadence, next launch window, and container requirements.
+
+# Mars Launch Window Procedure
+
+## Purpose
+
+This procedure covers the Mars Freight launch window process and the systems used for route and burn planning.
+
+## Mars Freight
+
+Mars Freight is the containerised Earth–Mars freight service launched during transfer windows.
+
+| Field | Value |
+|---|---|
+| Window interval | every 26 months |
+| Next launch window | 2071-11 |
+| Container | MS-20 standard container (20 m³, max 12,000 kg) |
+
+## Pathfinder
+
+Pathfinder is the system used for route and burn planning."
+2071-04-01,runbooks,runbooks/mars-window-launch.md,"Procedure steps — Planning, window confirmation, container verification
+
+Lists the actionable steps for using Pathfinder, aligning planning with the 26-month interval, confirming the next launch window, and verifying the cargo container meets MS-20 specs.
+
+## Procedure
+
+1. Use Pathfinder for route and burn planning for Mars Freight launches.
+2. Plan against the Mars Freight launch window interval of every 26 months.
+3. Confirm the next launch window as 2071-11.
+4. Verify cargo is packed in the MS-20 standard container (20 m³, max 12,000 kg)."
+2071-04-01,runbooks,runbooks/mars-window-launch.md,"Notes & alignment requirements
+
+Provides key reminders that Mars Freight launches occur during transfer windows and that launch planning must remain aligned with Pathfinder outputs and the published window schedule.
+
+## Notes
+
+- Mars Freight is launched during transfer windows.
+- Keep launch planning aligned with Pathfinder outputs and the stated window schedule."
+2068-03-10,runbooks,runbooks/tracer-client-integration.md,"Client Tracking Integration Guide (Overview & Purpose)
+
+Describes the runbook’s intent: documenting the Tracer API v1 integration endpoint for client tracking, specifically for internal use supporting legacy client integrations that still point to the v1 service.
+
+---
+title: Client Tracking Integration Guide
+date: 2068-03-10
+type: runbooks
+---
+
+# Client Tracking Integration Guide
+
+## Purpose
+
+This guide documents the Tracer API v1 integration endpoint for client tracking. It is intended for internal use when supporting legacy client integrations that still point to the v1 service.
+"
+2068-03-10,runbooks,runbooks/tracer-client-integration.md,"Tracer API v1 Base URL & Legacy Notes
+
+Provides the base URL for the Tracer API v1 product and includes notes emphasizing use of the v1 base URL for legacy integrations, keeping configurations aligned with v1, and clarifying that the guide does not alter payload formats, authentication, or operational procedures.
+
+## Base URL
+
+| Product | Base URL |
+|---|---|
+| Tracer API v1 | `https://api.lagrange.space/tracer/v1` |
+
+## Notes
+
+- Use the base URL above for legacy client tracking integrations that were built against Tracer API v1.
+- Keep existing configuration aligned with the v1 endpoint when supporting any legacy integration work.
+- This guide does not change client payload formats, authentication, or operational procedures.
+"

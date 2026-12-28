@@ -35,7 +35,7 @@ evaluation/test.py       # TestQuestion + load_tests(path)
 evaluation/eval.py       # MRR, nDCG, keyword coverage, doc_recall, LLM-as-judge
 evaluator.py             # Gradio evaluation dashboard
 app.py                   # Gradio chat + retrieved context panel
-notes/                   # user's Turkish working notes (PLAN.md, test-kategorileri.md); gitignored
+notes/                   # user's Turkish working notes (PLAN.md, DENEY-RAPORU.md, test-kategorileri.md)
 ```
 
 Run everything from the repo root with uv, as modules: `uv run python -m generator.generate --check`,
