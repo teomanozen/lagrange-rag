@@ -158,13 +158,16 @@ def fetch_context(original_question, history=None):
     USE_REWRITE / USE_RERANK turn the two LLM steps off for the ablation study.
     """
     chunks = fetch_context_unranked(original_question)
+    # rerank does not see the history, so give it the self-contained question when there is one
+    search_question = original_question
     if USE_REWRITE:
         rewritten_question = rewrite_query(original_question, history)
+        search_question = rewritten_question
         if SHOW_REWRITE:
             print(f"Rewritten question: {rewritten_question}")
         chunks = merge_chunks(chunks, fetch_context_unranked(rewritten_question))
     if USE_RERANK:
-        chunks = rerank(original_question, chunks)
+        chunks = rerank(search_question, chunks)
     return chunks[:FINAL_K]
 
 
