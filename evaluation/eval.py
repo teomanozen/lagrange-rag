@@ -8,6 +8,7 @@ from dotenv import load_dotenv
 from evaluation.test import TestQuestion, load_tests
 from implementation import answer, usage
 from implementation.answer import answer_question, fetch_context
+from implementation.retrying import retry_api
 
 
 load_dotenv(override=True)
@@ -125,19 +126,9 @@ def evaluate_retrieval(test: TestQuestion, k: int = 10, retrieved_docs: list | N
     )
 
 
-def evaluate_answer(test: TestQuestion) -> tuple[AnswerEval, str, list]:
-    """
-    Evaluate answer quality using LLM-as-a-judge (async).
-
-    Args:
-        test: TestQuestion object containing question and reference answer
-
-    Returns:
-        Tuple of (AnswerEval object, generated_answer string, retrieved_docs list)
-    """
-    # Get RAG response using shared answer module
-    generated_answer, retrieved_docs = answer_question(test.question, test.history)
-
+@retry_api
+def judge_answer(test: TestQuestion, generated_answer: str) -> AnswerEval:
+    """Score an answer against the reference answer using LLM-as-a-judge."""
     # LLM judge prompt
     judge_messages = [
         {
@@ -168,9 +159,23 @@ Provide detailed feedback and scores from 1 (very poor) to 5 (ideal) for each di
     judge_response = completion(model=MODEL, messages=judge_messages, response_format=AnswerEval)
     usage.track("judge", MODEL, judge_response)
 
-    answer_eval = AnswerEval.model_validate_json(judge_response.choices[0].message.content)
+    return AnswerEval.model_validate_json(judge_response.choices[0].message.content)
 
-    return answer_eval, generated_answer, retrieved_docs
+
+def evaluate_answer(test: TestQuestion) -> tuple[AnswerEval, str, list]:
+    """
+    Evaluate answer quality using LLM-as-a-judge (async).
+
+    Args:
+        test: TestQuestion object containing question and reference answer
+
+    Returns:
+        Tuple of (AnswerEval object, generated_answer string, retrieved_docs list)
+    """
+    # Get RAG response using shared answer module
+    generated_answer, retrieved_docs = answer_question(test.question, test.history)
+
+    return judge_answer(test, generated_answer), generated_answer, retrieved_docs
 
 
 def evaluate_all_retrieval():
