@@ -20,7 +20,7 @@ from pathlib import Path
 from evaluation import eval as evaluation
 from evaluation import plot
 from evaluation.test import load_tests
-from implementation import answer, usage
+from implementation import answer, ingest, usage
 
 ROOT = Path(__file__).parent.parent
 TABLE = ROOT / "notes" / "deney-tablosu.csv"
@@ -45,11 +45,19 @@ def write_table(rows):
         writer.writerows(rows)
 
 
+def open_collection(row):
+    """Return the chunks that were split the way this experiment needs."""
+    strategy = row["chunk_strategy"]
+    name = ingest.COLLECTIONS[strategy]
+    if name not in [collection.name for collection in answer.chroma.list_collections()]:
+        sys.exit(f"{row['run_id']}: no chunks yet, first run: uv run python -m implementation.ingest --strategy {strategy}")
+    return answer.chroma.get_collection(name)
+
+
 def check_supported(row):
     """Stop if the code cannot run this experiment yet, or if the row and the code disagree."""
-    if row["use_rag"] != "1":
-        sys.exit(f"{row['run_id']}: running without RAG is not implemented yet")
-    if row["chunk_strategy"] != "llm":
+    use_rag = row["use_rag"] == "1"
+    if use_rag and row["chunk_strategy"] not in ingest.COLLECTIONS:
         sys.exit(f"{row['run_id']}: '{row['chunk_strategy']}' chunking is not implemented yet")
     if row["use_routing"] != "0":
         sys.exit(f"{row['run_id']}: type routing is not implemented yet")
@@ -57,11 +65,13 @@ def check_supported(row):
     in_code = {
         "answer_model": answer.MODEL,
         "judge_model": evaluation.MODEL,
-        "embedding_model": answer.embedding_model,
-        "retrieval_k": str(answer.RETRIEVAL_K),
-        "final_k": str(answer.FINAL_K),
-        "n_chunks": str(answer.collection.count()),
     }
+    if use_rag:
+        in_code |= {
+            "embedding_model": answer.embedding_model,
+            "retrieval_k": str(answer.RETRIEVAL_K),
+            "n_chunks": str(open_collection(row).count()),
+        }
     wrong = [f"  {name}: table {row[name]}, code {value}" for name, value in in_code.items() if row[name] != value]
     if wrong:
         sys.exit(f"{row['run_id']}: the table and the code disagree\n" + "\n".join(wrong))
@@ -127,8 +137,9 @@ def run_question(index, test):
         "system_cost_usd": sum(call["cost"] or 0 for call in system_calls),
         "judge_cost_usd": sum(call["cost"] or 0 for call in judge_calls),
     }
-    # no_answer questions have nothing to find, so they get no retrieval scores
-    retrieval = evaluation.evaluate_retrieval(test, retrieved_docs=chunks) if test.keywords else None
+    # no_answer questions have nothing to find and without RAG there is no search: no retrieval scores
+    scored = test.keywords and answer.USE_RAG
+    retrieval = evaluation.evaluate_retrieval(test, retrieved_docs=chunks) if scored else None
     for name in RETRIEVAL_METRICS:
         result[name] = getattr(retrieval, name) if retrieval else None
     return result
@@ -162,12 +173,17 @@ def fill_table(run_id, path, results):
     if row["accuracy_5"]:
         print(f"{run_id} already has scores in the table, so the table was not changed.")
         return False
+
+    def cell(name, digits):
+        value = average(results, name)
+        return "" if value is None else f"{value:.{digits}f}"  # empty: not measured, which is not the same as 0
+
     row.update({
         "date": str(date.today()),
-        "mrr": f"{average(results, 'mrr'):.3f}",
-        "ndcg": f"{average(results, 'ndcg'):.3f}",
-        "keyword_coverage_pct": f"{average(results, 'keyword_coverage'):.1f}",
-        "doc_recall_pct": f"{average(results, 'doc_recall'):.1f}",
+        "mrr": cell("mrr", 3),
+        "ndcg": cell("ndcg", 3),
+        "keyword_coverage_pct": cell("keyword_coverage", 1),
+        "doc_recall_pct": cell("doc_recall", 1),
         "accuracy_5": f"{average(results, 'accuracy'):.2f}",
         "completeness_5": f"{average(results, 'completeness'):.2f}",
         "relevance_5": f"{average(results, 'relevance'):.2f}",
@@ -192,14 +208,18 @@ def main():
     if row is None:
         sys.exit(f"{args.run_id} is not in {TABLE.relative_to(ROOT)}")
     check_supported(row)
+    answer.USE_RAG = row["use_rag"] == "1"
+    if answer.USE_RAG:
+        answer.collection = open_collection(row)
     answer.USE_REWRITE = row["use_rewrite"] == "1"
     answer.USE_RERANK = row["use_rerank"] == "1"
+    answer.FINAL_K = int(row["final_k"])
 
     tests = load_tests()
     path, run = open_run(make_settings(row), len(tests))
     results = run["questions"]
     todo = list(enumerate(tests))[len(results):args.limit]
-    print(f"{args.run_id} ({row['config_name']}): rewrite={row['use_rewrite']} rerank={row['use_rerank']}")
+    print(f"{args.run_id} ({row['config_name']}): rag={row['use_rag']} rewrite={row['use_rewrite']} rerank={row['use_rerank']} chunks={row['final_k']}")
     print(f"{len(results)} of {len(tests)} questions already done, {len(todo)} to run now\n")
 
     for index, test in todo:

@@ -49,13 +49,13 @@ Aynı gün ikinci ingest olursa sonuna `-b` eklenir.
 
 Referans: 10 parçayla (R03-K10) 104 sorunun yalnız 3'ünde gerçek hata vardı. Amaç buna 3 parçayla yaklaşmak.
 
-| Ölçü | R04'teki durum | Hedef |
-| --- | :---: | :---: |
-| Doğru cevap (accuracy 4 veya 5) | 87/104 | en az 95 |
-| `direct_fact` doğru cevap | 48/55 | en az 53 |
-| `no_answer` doğru cevap | 8/8 | 8/8 |
-| Yanlış kişi söyleyen cevap | 3 (S2, D1, DF-C04b) | 0 |
-| Doc recall | %87.8 | en az %95 |
+| Ölçü | R04'teki durum | Hedef | R05 |
+| --- | :---: | :---: | :---: |
+| Doğru cevap (accuracy 4 veya 5) | 87/104 | en az 95 | 98 |
+| `direct_fact` doğru cevap | 48/55 | en az 53 | 54 |
+| `no_answer` doğru cevap | 8/8 | 8/8 | 7 (NA1, aşağıya bak) |
+| Yanlış kişi söyleyen cevap | 3 (S2, D1, DF-C04b) | 0 | 0 |
+| Doc recall | %87.8 | en az %95 | %97.6 |
 
 Yanlış kişi satırı en önemlisi: "bilmiyorum" demek zararsız, yanlış isim vermek değil. MRR için hedef yok, sorunun yerini bulmaya yarıyor.
 
@@ -65,14 +65,14 @@ Yanlış kişi satırı en önemlisi: "bilmiyorum" demek zararsız, yanlış isi
 
 | Kategori | Soru Sayısı | R01 (RAG kapalı) | R02 (Basit chunk) | R03 (+LLM chunk) | R04 (+rewrite) | R05 (+rerank) | R06 (+routing) |
 | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `direct_fact` | 55 | | | 4.49 / 93 | 4.49 / 95 | | |
-| `temporal` | 8 | | | 5.00 / 88 | 5.00 / 88 | | |
-| `spanning` | 8 | | | 2.50 / 48 | 2.62 / 48 | | |
-| `no_answer` | 8 | | | 4.88 / – | 4.88 / – | | |
-| `conversational` | 8 | | | 2.50 / 44 | 3.50 / 69 | | |
-| `numerical` | 6 | | | 5.00 / 100 | 5.00 / 100 | | |
-| `disambiguation` | 6 | | | 4.33 / 100 | 3.67 / 83 | | |
-| `context_override` | 5 | | | 5.00 / 100 | 5.00 / 100 | | |
+| `direct_fact` | 55 | 1.00 / – | 4.42 / 89 | 4.49 / 93 | 4.49 / 95 | 4.93 / 100 | |
+| `temporal` | 8 | 1.00 / – | 4.25 / 88 | 5.00 / 88 | 5.00 / 88 | 5.00 / 100 | |
+| `spanning` | 8 | 1.00 / – | 2.00 / 38 | 2.50 / 48 | 2.62 / 48 | 3.75 / 71 | |
+| `no_answer` | 8 | 4.00 / – | 4.88 / – | 4.88 / – | 4.88 / – | 4.62 / – | |
+| `conversational` | 8 | 1.00 / – | 3.75 / 69 | 2.50 / 44 | 3.50 / 69 | 4.50 / 100 | |
+| `numerical` | 6 | 1.00 / – | 5.00 / 100 | 5.00 / 100 | 5.00 / 100 | 5.00 / 100 | |
+| `disambiguation` | 6 | 1.00 / – | 4.33 / 100 | 4.33 / 100 | 3.67 / 83 | 5.00 / 100 | |
+| `context_override` | 5 | 1.00 / – | 5.00 / 100 | 5.00 / 100 | 5.00 / 100 | 5.00 / 100 | |
 
 Bütün sütunlar 3 parça ve yeni puanlama kuralıyla doldurulur. İlk R03 ölçümü (10 parça, eski kural) ayrı tutulur ve bu tabloyla karşılaştırılmaz: `direct_fact` 4.98 / 100, `temporal` 4.88 / 94, `spanning` 3.88 / 71, `no_answer` 4.12 / –, `conversational` 4.50 / 81, `numerical` 5.00 / 100, `disambiguation` 4.00 / 100, `context_override` 5.00 / 100.
 
@@ -105,6 +105,50 @@ _Her deneyden sonra bir iki cümle: beklediğim neydi, ne çıktı, neden olabil
 - DF-C02c aynı nedenle bozuldu: orijinal sorunun 3. parçası yerini kaybetti.
 - `about.md` C2'de de yeniden yazılan sorudan geldi. Olası neden: rewrite soruya "Lagrange Logistics" ekliyor. Yeniden yazılan sorular kaydedilmediği için doğrulanmadı.
 
+**R05 (+ rerank, 3 parça, 2026-12-29), ajan okuması:**
+- Doğru cevap 87'den 98'e çıktı: 12 soru düzeldi, 1 soru (NA1) puan kaybetti. 13 değişimin 12'si aynı yönde; bunun şansla çıkma olasılığı yaklaşık binde 3 (işaret testi). R04'teki 3'e 2 değişim ise şanstan ayırt edilemezdi.
+- NA1 bence gerçek hata değil: cevap "Jüpiter'e hizmetimiz yok" diyor. Neredeyse aynı cevap R04'te 5 almıştı; puanlama oynaklığı.
+- Kalan 5 gerçek hata: S1, S2, S8 (zincirin bir halkası ilk 3'te yok) ve C5, DF-C08a (doğru belgenin iki parçası geldi, cevabın olduğu üçüncü parça gelmedi).
+- D1 düzeldi ama benzer isim tam ayrılmadı: Mira Castell hâlâ 1. sırada, Castellanos 2. ve 3. sırada. Doğru kişiyi cevap modeli seçti.
+- Maliyet: 1000 soru için R04'te yaklaşık $0.23, R05'te $1.06. Ortalama cevap süresi 2.3 saniyeden 3.5'e çıktı.
+- Açık soru: rerank'siz 10 parça (R03-K10) 1000 soruda yaklaşık $0.42 tutuyordu ve 3 gerçek hatası vardı. Bu küçük bilgi tabanında daha çok parça vermek, rerank'ten ucuz ve en az onun kadar iyi olabilir. Puanlama kuralları farklı olduğu için kesin karşılaştırma değil.
+
+**K10 için ölçümden önce yazılan soru ve tahmin (ajan, 2026-12-29):** Rerank'e para vermek yerine modele 3 değil 10 parça versek ne olur? K10 = R03 ama 10 parça, yeni puanlama kuralıyla. R05 ile doğru cevap sayısı ve maliyet karşılaştırılacak; doc recall ve MRR karşılaştırılmaz, çünkü 10 yer olunca ikisi de kendiliğinden yükselir. Tahmin: yaklaşık 100 doğru cevap, sistem maliyeti R05'in yarısından az; S2, S7 ve C2 yine yanlış.
+
+**K10 (sade sistem, 10 parça, yeni puanlama, 2026-12-29), ajan okuması:**
+
+| | R05 (3 parça, rewrite + rerank) | K10 (10 parça, sade) |
+| --- | :---: | :---: |
+| Doğru cevap | 98 | 100 |
+| 1000 soruda sistem maliyeti | yaklaşık $1.06 | yaklaşık $0.41 |
+| Ortalama cevap süresi | 3.5 sn | 1.3 sn |
+
+- Üç tahmin de tuttu: 100 doğru cevap, maliyet R05'in yarısından az, S2, S7 ve C2 yine yanlış.
+- Doğruluk farkı anlamlı değil: 3 soruyu yalnız R05, 5 soruyu yalnız K10 doğru bildi. Fark maliyet ve sürede. Bu 153 parçalık bilgi tabanında rerank, sade 10 parçaya göre parasını hak etmiyor. Bilgi tabanı büyürse doğru parça ilk 10'a girmeyebilir; bu sonuç oraya taşınmaz.
+- İki sistemin hataları farklı. K10'da C2 (geçmiş aramaya gitmiyor) ve S7 (gereken belge ilk 10'da yok) kalıyor; R05 ikisini de çözdü.
+- T5 yeni bir hata türü: havlu kuralının eskisi de yenisi de geldi, model eskisini (Class A) söyledi. Aynı parçalarla dünkü ölçümde doğru cevap vermişti. Modele belge tarihini vermek burada işe yarayabilir.
+
+**R01 için ölçümden önce yazılan tahmin (ajan, 2026-12-29):** Şirket uydurma olduğu için model yalnız `no_answer` sorularını (8) ve belki birkaç soruyu daha doğru bilir. Belgesiz doğru bilinen başka soru çıkarsa o soru RAG'i ölçmüyor demektir. Ayrıca bakılacak: model "bilmiyorum" mu diyor, uyduruyor mu?
+
+**R01 (RAG kapalı, 2026-12-29), ajan okuması:**
+- 104 sorunun 6'sı doğru (doğruluk 1.23) ve altısı da `no_answer`. Kalan 96 sorunun hiçbiri belgesiz bilinmedi. Yani bu 96 sorudaki doğru cevaplar modelin genel bilgisinden değil, getirilen belgelerden geliyor.
+- Tahmin kısmen tuttu: 8 `no_answer` bekliyordum, 6 çıktı. NA6'da "böyle bir olay kaydı yok", NA8'de "en fazla 42 kg taşınıyor" demek gerekiyor; ikisi de belgeyi görmeden söylenemez.
+- Model çoğunlukla uydurmadı: 98 yanlışın 92'sinde bilgi olmadığını söyledi, T2'de sürüm vermeden "en yenisini kullan" dedi. Beşinde kesin ama yanlış değer verdi: T5 (Class A), N3 (24.000 kg), CO3 (8 saat), CO4 (1.3 sn), CO5 (1 uydu).
+- Bu beşin üçü `context_override`: şirketin kuralı gerçek dünyadan farklı, model gerçek dünyayı söylüyor. Aynı üç soru R03, R04, R05 ve K10'da doğru.
+- T5'te model belgesiz de "Class A" diyor. K10'daki T5 hatası bununla ilgili olabilir (eski kural modelin kendi tahminiyle aynı); sınanmadı.
+- Puanlamanın sınırı: NA1'de "yalnız Dünya'da hizmet veriyoruz" uydurması 5 aldı. Puanlayan belgeleri görmediği için bunu yakalayamıyor.
+
+**R02 için ölçümden önce yazılan tahmin (ajan, 2026-12-29):** R02 = R03 ama belgeler LLM yerine sabit boyda bölünmüş (450 karakter, 75 karakter örtüşme, kelime bölünmez). Ortadaki parçalarda belgenin kime ait olduğu yazmayabiliyor; LLM parçalarında başlık ve özet bunu söylüyor. Tahmin: R03'ün 86 doğru cevabının altında, 75-80 civarı. MRR ve keyword coverage karşılaştırılmaz: LLM'in yazdığı başlık ve özet anahtar kelimeleri tekrar ettiği için R03 lehine şişebilir. Doğru cevap ve doc recall'a bakılacak.
+
+**R02 (sabit bölme, 3 parça, 2026-12-29), ajan okuması:**
+- Doğru cevap 84, R03'te 86. Doc recall %84.9'a karşı %85.8. Tahmin (75-80) tutmadı: sabit bölme beklediğimden iyi.
+- LLM ile bölmek 8 soruda daha iyi, 6 soruda daha kötü. Bu fark şanstan ayırt edilemez (işaret testi p = 0.79). Bu ayarda LLM ile bölmenin ölçülebilir bir katkısı görülmedi. Bir kerelik maliyeti de küçük: $0.041 ve 1 dk 18 sn.
+- Fark olay kayıtlarında toplanıyor: olay numarası geçen 14 soruda R02 5, R03 9 doğru; kalan 90 soruda R02 79, R03 77. Bu ayrım sonuçlar görüldükten sonra yapıldı, kanıt değil ipucu.
+- Tahminin dayandığı açıklama büyük ölçüde yanlıştı: "LLM başlık ve özette belgenin kime ait olduğunu söyler" demiştim. Sayıldı: parçada müşteri adı (dosya adının ilk iki kelimesi) LLM'de 26'da 24, sabitte 28'de 25; olay parçasında kendi olay numarası LLM'de 15'te 6, sabitte 16'da 6. Yalnız çalışan adında fark var (42'de 42, 43'te 37).
+- Bundan çıkan ortak zayıflık: iki yöntemde de olay parçalarının çoğunda olay numarası yok, arama hangi olay olduğunu bilemiyor. Olası çözüm: her parçanın başına belge başlığını kodla eklemek (LLM gerekmez). Denenmedi.
+- `temporal` 8'den 6'ya düştü (T5, T8). İkisinde de yeni belge geldi, model eski bilgiyi söyledi. T5 K10'da da aynı nedenle yanlıştı. Modele tarih verip "çelişkide yenisini seç" demek bu hatayı hedefler; denenmedi.
+- `conversational` 3 yerine 5 doğru, ama arama geçmişi yine görmüyor. Örneğin C6'da "How long is their contract?" araması doğru müşterinin sözleşmesini rastlantıyla getirmiş olabilir.
+
 ---
 
 ## 6. Tekil Test & Ingest Günlüğü
@@ -135,3 +179,9 @@ _Her deneyden sonra bir iki cümle: beklediğim neydi, ne çıktı, neden olabil
 - **2026-12-29 — R03 yeni ayarla tamamlandı (104 soru, Teo çalıştırdı):** 3 parça, yeni puanlama kuralı. MRR 0.766, nDCG 0.791, doc recall %85.8, doğruluk 4.30, tamlık 4.28, ilgililik 4.12. Sistem $0.0185, puanlama $0.0888, ortalama cevap süresi 1.3 sn. Puanlama bir kez yapıldı.
 - **2026-12-29 — R04 tamamlandı (104 soru, Teo çalıştırdı):** R03 + rewrite. MRR 0.776, nDCG 0.80, doc recall %87.8, doğruluk 4.35, tamlık 4.31, ilgililik 4.12. Sistem $0.0237, puanlama $0.0885, ortalama cevap süresi 2.3 sn (R03'te 1.3). Puanlama bir kez yapıldı.
 - **2026-12-29 — `rerank` numara kontrolü (Teo'nun onayıyla, R05'ten önce):** Modelin tekrarladığı ya da uydurduğu parça numaraları atılıyor, unuttukları sona ekleniyor. Önceden tekrar eden parça iki yer kaplıyor, 0 listenin son parçasını getiriyor, olmayan numara hata veriyordu. 7 sahte cevapla denendi. R03 ve R04'te rerank kapalıydı, sonuçları etkilenmez.
+- **2026-12-29 — R05 tamamlandı (104 soru, Teo çalıştırdı):** R04 + rerank. MRR 0.91, nDCG 0.92, doc recall %97.6, doğruluk 4.80, tamlık 4.75, ilgililik 4.18. Sistem $0.1106, puanlama $0.0874, ortalama cevap süresi 3.5 sn. Puanlama bir kez yapıldı.
+- **2026-12-29 — K10 tamamlandı (104 soru, Teo çalıştırdı):** R03 ama 10 parça. MRR 0.790, nDCG 0.806, doc recall %95.5, doğruluk 4.85, tamlık 4.84, ilgililik 4.17. Sistem $0.0430, puanlama $0.0870, ortalama cevap süresi 1.3 sn. Parça sayısı artık `deney-tablosu.csv` satırından okunuyor.
+- **2026-12-29 — RAG kapatma anahtarı (`USE_RAG`), R01 için:** Kapalıyken arama yapılmaz, prompt'tan yalnız belge satırları çıkar. Arama metrikleri boş kalır. Sahte cevaplarla 104 soruda denendi; RAG açıkken prompt birebir aynı.
+- **2026-12-29 — Sabit bölme (`ingest.py --strategy fixed`), R02 için:** 65 belge, 161 parça, ortalama 370 karakter. Ayrı koleksiyona (`docs_fixed`) yazar, LLM parçalarına (`docs`, 153) dokunmaz. Kopya veritabanında sahte vektörlerle denendi; gerçek ingest henüz yapılmadı.
+- **2026-12-29 — R01 tamamlandı (104 soru, Teo çalıştırdı):** RAG kapalı. Doğruluk 1.23, tamlık 1.23, ilgililik 3.05, doğru cevap 6/104. Sistem $0.0117, puanlama $0.0956, ortalama cevap süresi 1.3 sn. Arama metrikleri yok.
+- **2026-12-29 — Sabit bölme ingest'i ve R02 tamamlandı (104 soru, Teo çalıştırdı):** `docs_fixed` 161 parça, `docs` 153 parça olarak duruyor. MRR 0.756, nDCG 0.785, doc recall %84.9, doğruluk 4.26, tamlık 4.24, ilgililik 4.14. Sistem $0.0153, puanlama $0.0882, ortalama cevap süresi 1.4 sn.

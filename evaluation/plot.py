@@ -69,7 +69,9 @@ def draw(runs, path):
                 value = average(questions, category, metric)
                 y = position + (number - (len(runs) - 1) / 2) * height
                 if value is None:
-                    if number == 0:
+                    if average(questions, "ALL", metric) is None:  # an experiment without RAG searches nothing
+                        ax.text(low, y, " no search", va="center", fontsize=9, color=MUTED)
+                    elif number == 0:
                         ax.text(low, position, " nothing to find", va="center", fontsize=9, color=MUTED)
                     continue
                 ax.barh(y, value - low, left=low, height=height * 0.9, color=COLORS[number], zorder=2)

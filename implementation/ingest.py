@@ -1,3 +1,10 @@
+"""Split the knowledge base into chunks and store them in the vector database.
+
+    uv run python -m implementation.ingest                     # an LLM splits: overwrites the main collection
+    uv run python -m implementation.ingest --strategy fixed    # equal sizes, for experiment R02; main one untouched
+"""
+
+import argparse
 import re
 from pathlib import Path
 from openai import OpenAI
@@ -17,10 +24,11 @@ load_dotenv(override=True)
 MODEL = "openai/gpt-5.4-nano"
 
 DB_NAME = str(Path(__file__).parent.parent / "preprocessed_db")
-collection_name = "docs"
+COLLECTIONS = {"llm": "docs", "fixed": "docs_fixed"}  # one collection per way of splitting
 embedding_model = "text-embedding-3-large"
 KNOWLEDGE_BASE_PATH = Path(__file__).parent.parent / "knowledge-base"
 AVERAGE_CHUNK_SIZE = 450
+FIXED_OVERLAP = 75  # about 17%, the same share the LLM is asked for
 
 
 WORKERS = 3
@@ -134,7 +142,30 @@ def create_chunks(documents):
     return chunks
 
 
-def create_embeddings(chunks):
+def split_fixed(text):
+    """Cut the text every AVERAGE_CHUNK_SIZE characters, moved back to a space so that no word is split."""
+    pieces = []
+    start = 0
+    while len(text) - start > AVERAGE_CHUNK_SIZE:
+        end = start + text[start : start + AVERAGE_CHUNK_SIZE].replace("\n", " ").rindex(" ")
+        pieces.append(text[start:end].strip())
+        # Step back for the overlap, then forward to the beginning of a word
+        start = end - FIXED_OVERLAP
+        start += text[start:end].replace("\n", " ").find(" ") + 1
+    pieces.append(text[start:].strip())
+    return pieces
+
+
+def create_fixed_chunks(documents):
+    """The simple baseline: only the document's own text, no headline or summary, no LLM calls."""
+    return [
+        Result(page_content=piece, metadata={name: document[name] for name in ("source", "type", "date")})
+        for document in documents
+        for piece in split_fixed(document["text"])
+    ]
+
+
+def create_embeddings(chunks, collection_name):
     chroma = PersistentClient(path=DB_NAME)
     if collection_name in [c.name for c in chroma.list_collections()]:
         chroma.delete_collection(collection_name)
@@ -154,8 +185,12 @@ def create_embeddings(chunks):
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description="Split the knowledge base and store the chunks")
+    parser.add_argument("--strategy", choices=COLLECTIONS, default="llm")
+    strategy = parser.parse_args().strategy
+
     documents = fetch_documents()
-    chunks = create_chunks(documents)
-    create_embeddings(chunks)
+    chunks = create_chunks(documents) if strategy == "llm" else create_fixed_chunks(documents)
+    create_embeddings(chunks, COLLECTIONS[strategy])
     print("Ingestion complete")
     usage.print_summary()

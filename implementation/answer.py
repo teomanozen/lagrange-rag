@@ -31,7 +31,8 @@ FINAL_K = 3  # 10 of 153 chunks made the search too easy to show what each compo
 
 COMPANY = "Lagrange Logistics"
 
-# Ablation switches: set USE_REWRITE=0 or USE_RERANK=0 in .env (or the shell) to turn a step off
+# Ablation switches: set one to 0 in .env (or the shell) to turn a step off. USE_RAG=0 turns off the whole search
+USE_RAG = os.getenv("USE_RAG", "1") == "1"
 USE_REWRITE = os.getenv("USE_REWRITE", "1") == "1"
 USE_RERANK = os.getenv("USE_RERANK", "1") == "1"
 
@@ -47,6 +48,16 @@ For context, here are specific extracts from the Knowledge Base that might be di
 {context}
 
 With this context, please answer the user's question. Be accurate, relevant and complete.
+"""
+
+# The same prompt without the lines about the context
+NO_RAG_SYSTEM_PROMPT = """
+You are a knowledgeable, friendly assistant representing the company {company}.
+You are chatting with a user about {company}.
+Your answer will be evaluated for accuracy, relevance and completeness, so make sure it only answers the question and fully answers it.
+If you don't know the answer, say so.
+
+Please answer the user's question. Be accurate, relevant and complete.
 """
 
 
@@ -94,7 +105,8 @@ def make_rag_messages(question, history, chunks):
     context = "\n\n".join(
         f"Extract from {chunk.metadata['source']}:\n{chunk.page_content}" for chunk in chunks
     )
-    system_prompt = SYSTEM_PROMPT.format(company=COMPANY, context=context)
+    prompt = SYSTEM_PROMPT if USE_RAG else NO_RAG_SYSTEM_PROMPT
+    system_prompt = prompt.format(company=COMPANY, context=context)
     return (
         [{"role": "system", "content": system_prompt}]
         + history
@@ -183,9 +195,9 @@ def generate_answer(messages):
 
 def answer_question(question: str, history: list[dict] | None = None) -> tuple[str, list]:
     """
-    Answer a question using RAG and return the answer and the retrieved context
+    Answer a question using RAG and return the answer and the retrieved context (empty when USE_RAG is off)
     """
     history = history or []
-    chunks = fetch_context(question, history)
+    chunks = fetch_context(question, history) if USE_RAG else []
     messages = make_rag_messages(question, history, chunks)
     return generate_answer(messages), chunks
