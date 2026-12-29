@@ -83,7 +83,10 @@ Reply only with the list of ranked chunk ids, nothing else. Include all the chun
     usage.track("rerank", MODEL, response)
     reply = response.choices[0].message.content
     order = RankOrder.model_validate_json(reply).order
-    return [chunks[i - 1] for i in order]
+    # The model can repeat, invent or forget chunk ids: drop the bad ones, put the forgotten ones at the end
+    valid = [i for i in dict.fromkeys(order) if 1 <= i <= len(chunks)]
+    missing = [i for i in range(1, len(chunks) + 1) if i not in valid]
+    return [chunks[i - 1] for i in valid + missing]
 
 
 def make_rag_messages(question, history, chunks):

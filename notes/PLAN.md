@@ -67,7 +67,7 @@ Mevcut kod olduğu gibi kalıyor, sadece gerekli yerlere dokunuluyor. Kodda LLM 
 | 1 | eval.py | `run_cli_evaluation` içinde `load_tests("tests.jsonl")` çağrılıyor ama `load_tests` parametre almıyor. Sonuç: TypeError. | `load_tests(path: str = TEST_FILE)` |
 | 2 | answer.py | `fetch_context`, `rewrite_query`'yi history olmadan çağırıyor. "Peki ya Mars hattı?" gibi takip soruları bu yüzden bozulur. | history'yi `fetch_context` üzerinden iletmek |
 | 3 | answer.py | `history=[]` mutable default argüman (fonksiyon çağrıları arasında paylaşılan liste) | `history: list \| None = None` |
-| 4 | answer.py | `rerank`: LLM bir id'yi atlarsa, tekrarlarsa ya da aralık dışında verirse IndexError oluşur veya chunk kaybolur. | id'leri doğrulamak, eksik kalanları sona eklemek |
+| 4 | answer.py | `rerank`: LLM bir id'yi atlarsa, tekrarlarsa ya da aralık dışında verirse IndexError oluşur veya chunk kaybolur. | id'leri doğrulamak, eksik kalanları sona eklemek (yapıldı, 2026-12-29) |
 | 5 | ingest.py | Bütün metinler tek bir embeddings çağrısında gönderiliyor. Corpus büyüdükçe istek limitine takılır. | 100'lük batch'ler halinde göndermek |
 | 6 | ingest.py | `original_text`'in değişmeden kalacağının garantisi yok, LLM metni değiştirebilir. | Metnin kaynak dosyada birebir geçtiğini kontrol etmek, geçmeyenleri loglamak |
 | 7 | ingest.py | `source` alanında tam dosya yolu tutuluyor, kaynak gösterilirken makinenin yolu görünür. | knowledge-base klasörüne göre relative path |
