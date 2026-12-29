@@ -1,6 +1,6 @@
 # Lagrange Logistics RAG — Deney Raporu
 
-Son güncelleme: 2026-12-28
+Son güncelleme: 2026-12-29
 
 Bu dosya **nedenleri ve öğrenilenleri** tutar. Her deneyin ayarları ve genel puanları yalnız
 `notes/deney-tablosu.csv` içindedir (Excel / Numbers ile açılır); buraya kopyalanmaz.
@@ -51,14 +51,14 @@ Aynı gün ikinci ingest olursa sonuna `-b` eklenir.
 
 | Kategori | Soru Sayısı | R01 (RAG kapalı) | R02 (Basit chunk) | R03 (+LLM chunk) | R04 (+rewrite) | R05 (+rerank) | R06 (+routing) |
 | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `direct_fact` | 55 | | | | | | |
-| `temporal` | 8 | | | | | | |
-| `spanning` | 8 | | | | | | |
-| `no_answer` | 8 | | | | | | |
-| `conversational` | 8 | | | | | | |
-| `numerical` | 6 | | | | | | |
-| `disambiguation` | 6 | | | | | | |
-| `context_override` | 5 | | | | | | |
+| `direct_fact` | 55 | | | 4.49 / 93 | | | |
+| `temporal` | 8 | | | 5.00 / 88 | | | |
+| `spanning` | 8 | | | 2.50 / 48 | | | |
+| `no_answer` | 8 | | | 4.88 / – | | | |
+| `conversational` | 8 | | | 2.50 / 44 | | | |
+| `numerical` | 6 | | | 5.00 / 100 | | | |
+| `disambiguation` | 6 | | | 4.33 / 100 | | | |
+| `context_override` | 5 | | | 5.00 / 100 | | | |
 
 Bütün sütunlar 3 parça ve yeni puanlama kuralıyla doldurulur. İlk R03 ölçümü (10 parça, eski kural) ayrı tutulur ve bu tabloyla karşılaştırılmaz: `direct_fact` 4.98 / 100, `temporal` 4.88 / 94, `spanning` 3.88 / 71, `no_answer` 4.12 / –, `conversational` 4.50 / 81, `numerical` 5.00 / 100, `disambiguation` 4.00 / 100, `context_override` 5.00 / 100.
 
@@ -74,6 +74,15 @@ _Her deneyden sonra bir iki cümle: beklediğim neydi, ne çıktı, neden olabil
 - Beklenmeyen: rewrite kapalıyken 8 `conversational` sorunun 7'si 5 aldı.
 - Tavan etkisi: sade sistem 5'e çok yakın. Rewrite, rerank ve routing'in genel ortalamaya katabileceği en fazla 0.27 puan; puanlama oynaklığından ayırmak zor. Karşılaştırmada bu üç soruya, MRR'ye ve doc recall'a da bakılacak.
 - Puanlama sorunu: beklenen cevaptaki ek notlar ("Mira Castell başka biri" gibi) sorulmadığı halde puan kırdırıyor. Doğruluğu 5 olan 23 cevapta tamlık 5'in altında. Kural değişecekse bütün deneylerde aynı olmalı; cevaplar kayıtlı, yalnız puanlama tekrarlanabilir.
+
+**R03 (sade sistem, 3 parça, yeni puanlama, 2026-12-29), ajan okuması:**
+- 104 sorunun 85'i 5, biri 4, 18'i 1 aldı. 18 cevabın hepsi okundu: hepsi gerçekten yanlış veya eksik, puanlama hatası yok.
+- 18 hatanın 14'ünde aynı soru 10 parçayla 5 almıştı. Getirilen ilk 3 parçanın belgeleri 104 soruda da aynı; yani bu kayıp aramanın bozulmasından değil, gereken parçanın 4-10. sırada kalmasından. Rerank'in kapatabileceği açık bu.
+- Hatalar üç grup: 5 `conversational` (C1, C2, C5, C6, C7; soru geçmiş olmadan aranıyor), 5 `spanning` (S1, S2, S5, S7, S8; ikinci belge gelmiyor), 8 benzer belge (D5 ve 7 `direct_fact`; olay numaraları ve sözleşmeler birbirine karışıyor).
+- D5, DF-P20, DF-C02b ve DF-C08a'da doc recall %100 ama cevap yanlış: doğru belge geldi, cevabın olduğu parça gelmedi. Doc recall belgeye bakar, parçayı görmez.
+- İki cevap yanlış isim verdi (S2 ve DF-C04b, ikisi de "Grace Obi"). Kalanların çoğu "bilgi yok" dedi.
+
+**R04 için ölçümden önce yazılan tahmin (ajan, 2026-12-29):** Rewrite açık, rerank kapalıyken 3 yer sırayla dağılır: orijinal 1., yeniden yazılan 1., orijinal 2. Yeniden yazılan sorunun 2. parçası dışarıda kalır. Satır 13'te (C2) doğru parça 25 Aralık'ta bu karışık listede 4. sıradaydı; bu yüzden C2 R04'te büyük olasılıkla yine yanlış çıkar. Asıl artış R05'te beklenir.
 
 ---
 
@@ -102,3 +111,4 @@ _Her deneyden sonra bir iki cümle: beklediğim neydi, ne çıktı, neden olabil
 - **2026-12-28 — R03 tamamlandı (104 soru):** İlk 5 soruyu ajan, kalanını Teo çalıştırdı. MRR 0.790, nDCG 0.806, doc recall %95.5, doğruluk 4.73, tamlık 4.42, ilgililik 4.26. Sistem $0.0432, puanlama $0.0808, ortalama cevap süresi 1.2 sn. Puanlama bir kez yapıldı.
 - **2026-12-28 — Ayar değişti:** `FINAL_K` 10 → 3, puanlama kuralı yenilendi. Biten ölçüm tabloda `R03-K10` satırına taşındı, `R03` satırı yeni ayar için boşaltıldı. Yeni kuralı sınamak için `evaluation/check_judge.py` yazıldı (14 kayıtlı + 6 elle yazılmış yanlış cevap); sahte puanlarla denendi, gerçek çağrıyla henüz çalıştırılmadı.
 - **2026-12-28 — Yeni puanlama kuralı sınandı (Teo çalıştırdı):** 20 cevabın 20'si beklendiği gibi. Haksız puan kırılan 11 cevap 5'e çıktı, gerçekten yanlış 3 cevap 1'de kaldı, elle yazılan 6 yanlış cevap 1 aldı. Tamlık iki cevapta 4 (NA6, D3). $0.0182. Sınır: kural bu 14 kayıtlı cevaba bakılarak yazıldı ve elle yazılan yanlışlar kolay; kısmen doğru cevaplar denenmedi.
+- **2026-12-29 — R03 yeni ayarla tamamlandı (104 soru, Teo çalıştırdı):** 3 parça, yeni puanlama kuralı. MRR 0.766, nDCG 0.791, doc recall %85.8, doğruluk 4.30, tamlık 4.28, ilgililik 4.12. Sistem $0.0185, puanlama $0.0888, ortalama cevap süresi 1.3 sn. Puanlama bir kez yapıldı.
