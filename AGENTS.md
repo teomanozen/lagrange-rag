@@ -38,7 +38,7 @@ evaluation/plot.py       # draws finished runs from the saved results, no API ca
 evaluation/eval.py       # MRR, nDCG, keyword coverage, doc_recall, LLM-as-judge
 evaluator.py             # Gradio evaluation dashboard
 app.py                   # Gradio chat + retrieved context panel
-notes/                   # user's Turkish working notes (PLAN.md, DENEY-RAPORU.md, test-kategorileri.md)
+notes/                   # user's Turkish working notes (PLAN.md, DENEY-RAPORU.md, test-kategorileri.md, terimler.md = glossary)
 ```
 
 Run everything from the repo root with uv, as modules: `uv run python -m generator.generate --check`,
