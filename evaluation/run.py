@@ -5,7 +5,7 @@
 
 The settings come from the experiment's row in notes/deney-tablosu.csv, so the table and the run
 cannot disagree. Every question is saved as soon as it is scored: if the run stops, the same
-command continues where it left off.
+command continues where it left off. A finished run is drawn next to the experiments before it.
 """
 
 import argparse
@@ -18,6 +18,7 @@ from datetime import date
 from pathlib import Path
 
 from evaluation import eval as evaluation
+from evaluation import plot
 from evaluation.test import load_tests
 from implementation import answer, usage
 
@@ -155,12 +156,12 @@ def print_summary(results):
 
 
 def fill_table(run_id, path, results):
-    """Write the averages into the experiment's row. A row that already has scores is left alone."""
+    """Write the averages into the experiment's row and return True. A row that already has scores is left alone."""
     rows = read_table()
     row = next(row for row in rows if row["run_id"] == run_id)
     if row["accuracy_5"]:
         print(f"{run_id} already has scores in the table, so the table was not changed.")
-        return
+        return False
     row.update({
         "date": str(date.today()),
         "mrr": f"{average(results, 'mrr'):.3f}",
@@ -178,6 +179,7 @@ def fill_table(run_id, path, results):
     })
     write_table(rows)
     print(f"{run_id} filled in {TABLE.relative_to(ROOT)}")
+    return True
 
 
 def main():
@@ -212,7 +214,8 @@ def main():
         print_summary(results)
         print(f"Saved: {path.relative_to(ROOT)}")
     if len(results) == len(tests):
-        fill_table(args.run_id, path, results)
+        if fill_table(args.run_id, path, results):
+            plot.show(plot.with_previous(args.run_id))
     else:
         print(f"Not finished: {len(tests) - len(results)} questions left. Run the same command without --limit.")
 

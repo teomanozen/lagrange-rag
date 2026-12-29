@@ -2,10 +2,13 @@
 
     uv run python -m evaluation.plot R03
     uv run python -m evaluation.plot R03 R04 R05    # side by side, 3 at most
+
+evaluation/run.py calls this by itself when an experiment finishes.
 """
 
 import csv
 import json
+import subprocess
 import sys
 from pathlib import Path
 
@@ -25,7 +28,9 @@ TEXT, MUTED, GRID = "#191919", "#666666", "#e6e6e6"
 PANELS = [
     ("accuracy", "Accuracy (1 to 5)", 1, 5, "{:.2f}"),
     ("doc_recall", "Doc recall (% of needed documents found)", 0, 100, "{:.0f}"),
+    ("mrr", "MRR (1 = answer keyword in first chunk)", 0, 1, "{:.2f}"),
 ]
+# nDCG and completeness are left out: in R03 they moved together with MRR and accuracy (correlation 0.99 and 1.00)
 
 
 def load_runs(run_ids):
@@ -57,7 +62,7 @@ def draw(runs, path):
     counts = [sum(category in ("ALL", q["category"]) for q in first) for category in categories]
     height = 0.6 / len(runs)
 
-    fig, axes = plt.subplots(1, 2, figsize=(11, 1.6 + 0.45 * len(categories) * (1 + 0.35 * (len(runs) - 1))), sharey=True)
+    fig, axes = plt.subplots(1, len(PANELS), figsize=(5.2 * len(PANELS), 1.6 + 0.45 * len(categories) * (1 + 0.35 * (len(runs) - 1))), sharey=True)
     for ax, (metric, title, low, high, label) in zip(axes, PANELS):
         for number, (run_id, (name, questions)) in enumerate(runs.items()):
             for position, category in zip(positions, categories):
@@ -91,13 +96,29 @@ def draw(runs, path):
     plt.close(fig)
 
 
+def with_previous(run_id):
+    """Return the finished experiments above this one in the table (the closest ones) and the experiment itself."""
+    with open(TABLE, encoding="utf-8", newline="") as f:
+        rows = list(csv.DictReader(f))
+    position = [row["run_id"] for row in rows].index(run_id)
+    finished = [row["run_id"] for row in rows[:position] if row["results_json"]]
+    return finished[-(len(COLORS) - 1):] + [run_id]
+
+
+def show(run_ids):
+    """Draw the experiments, save the picture and open it (macOS only)."""
+    path = PLOTS / f"{'_'.join(run_ids)}.png"
+    draw(load_runs(run_ids), path)
+    print(f"Saved: {path.relative_to(ROOT)}")
+    if sys.platform == "darwin":
+        subprocess.run(["open", path], check=False)
+
+
 def main():
     run_ids = sys.argv[1:]
     if not 1 <= len(run_ids) <= len(COLORS):
         sys.exit("Usage: uv run python -m evaluation.plot R03 [R04 R05]")
-    path = PLOTS / f"{'_'.join(run_ids)}.png"
-    draw(load_runs(run_ids), path)
-    print(f"Saved: {path.relative_to(ROOT)}")
+    show(run_ids)
 
 
 if __name__ == "__main__":

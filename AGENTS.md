@@ -32,7 +32,7 @@ generator/build_tests.py # builds evaluation/tests.jsonl (49 traps + 55 direct_f
 implementation/ingest.py # LLM chunking (headline + summary + original text) -> Chroma
 implementation/answer.py # query rewrite (with history), dual retrieval, merge, LLM rerank, answer
 evaluation/test.py       # TestQuestion + load_tests(path)
-evaluation/run.py        # runs one row of notes/deney-tablosu.csv on all tests, saves evaluation/results/*.json
+evaluation/run.py        # runs one row of notes/deney-tablosu.csv on all tests, saves evaluation/results/*.json, then draws it next to the two before it
 evaluation/check_judge.py # scores answers with a known right score; run it after changing the judge prompt
 evaluation/plot.py       # draws finished runs from the saved results, no API calls -> evaluation/plots/*.png
 evaluation/eval.py       # MRR, nDCG, keyword coverage, doc_recall, LLM-as-judge
