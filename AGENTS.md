@@ -19,6 +19,7 @@ not UI polish. This is a portfolio/CV project for an AI engineer role.
 - Do not create new markdown files unless asked. Do not rewrite files the user did not ask about.
 - At the end of each phase or after an important decision, remind the user to update `notes/PLAN.md`
   (and offer to do it).
+- Commit straight to `master`: this project needs no feature branches or PRs. Commit and push only when the user asks.
 
 ## Repository layout
 
