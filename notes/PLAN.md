@@ -1,8 +1,12 @@
 # Lagrange Logistics RAG — Gereksinimler ve Yol Haritası
 
-Son güncelleme: 28 Aralık 2026 · Kişisel çalışma notu (Türkçe). Projenin kendisi İngilizce.
+Son güncelleme: 30 Aralık 2026 · Kişisel çalışma notu (Türkçe). Projenin kendisi İngilizce.
 
 İlgili dosyalar: `world/world.yaml` (dünya ve tuzaklar, v0.3), `world/doc_plan.yaml` (doküman planı), `generator/generate.py`, `Test Kategorileri.pdf` (kategori açıklamaları).
+
+## Durum (30 Aralık 2026)
+
+Ölçümler bitti, README yazıldı. Son sistem: 10 parça + belge tarihi, rewrite ve rerank kapalı (K10D, 100/104 doğru). Sonuçlar `README.md`'de, ayrıntısı `notes/DENEY-RAPORU.md`'de. Aşağıdaki bölümler projenin planıdır; bazı yerler yapılandan farklıdır, yapılan iş için bu iki dosyaya bak.
 
 ## Proje özeti ve hedef
 
@@ -205,9 +209,7 @@ Ana kural: baseline ölçülmeden (Faz 4) arayüze geçilmez. Arayüz çekirdeğ
 ### Faz 0 — Kurulum
 
 - [x] Yeni repo, uv ve `pyproject.toml`
-- [ ] Mevcut kodu (implementation/, evaluation/, evaluator.py, app.py) yeni repoya kopyala, yapıya dokunma
-      — `implementation/` ve `evaluation/` geldi, **`app.py` ve `evaluator.py` hâlâ kopyalanmadı**.
-      Faz 6'ya kadar gerekmiyor ama unutulmasın.
+- [x] Mevcut kodu (implementation/, evaluation/, evaluator.py, app.py) yeni repoya kopyala, yapıya dokunma
 - [ ] Mevcut pipeline'ı önce Insurellm verisiyle olduğu gibi bir kez çalıştır (kodu tanımak + referans skor)
       — atlandı; bilgi tabanı doğrudan Lagrange ile kuruldu, Insurellm verisi repoda yok.
 - [x] Prompt'lardaki "Insurellm" ifadelerini "Lagrange Logistics" ile değiştir
@@ -242,7 +244,7 @@ Bundan sonra `knowledge-base/` klasörüne dokunulmuyor. Değişiklik gerekirse 
 Not: conversational sorular (`"When did she join?"`) `history` alanı olmadan anlamsız. Şu anki `eval.py` history'yi göndermiyor; Faz 3'teki düzeltme olmadan conversational sonuçlarına güvenilmez.
 Not: bazı direct_fact keyword'leri genel ("12", "24", "Sales"); keyword metriği bunlarda şişebilir, `source_docs` recall'u dengeler.
 
-### Faz 3 — Çekirdek düzeltmeler (kod tarafı bitti, ingest bekliyor)
+### Faz 3 — Çekirdek düzeltmeler (tamamlandı)
 
 - [x] Zorunlu düzeltme 1: `load_tests` (test.py'de çözüldü)
 - [x] Zorunlu düzeltme 2: history'nin `fetch_context` → `rewrite_query`'ye iletilmesi
@@ -250,35 +252,19 @@ Not: bazı direct_fact keyword'leri genel ("12", "24", "Sales"); keyword metriğ
 - [x] Zorunlu düzeltme 3: mutable default argüman (`history: list | None = None`)
 - [x] Zorunlu düzeltme 10: "Insurellm" → "Lagrange Logistics"
 - [x] Ablation için rewrite ve rerank'e aç/kapa bayrağı: `USE_REWRITE` / `USE_RERANK`
-      env değişkenleri (answer.py:33-35), varsayılan ikisi de açık
+      env değişkenleri (answer.py). Son sistemde ikisi de kapalı
 - [x] eval.py'ye `source_docs` tabanlı doküman recall'u ekle (eval.py:112)
-- [ ] **İlk ingest henüz çalıştırılmadı.** `preprocessed_db/` yok, dolayısıyla `answer.py` ve
-      `eval.py` bu bilgi tabanında bir kez bile çalışmadı. Faz 4'ün önkoşulu bu.
+- [x] İlk ingest (22 Aralık 2026): 153 parça, hedef boy 450 karakter
 
-#### Açık konu: chunk sayısı hedefi (16 Aralık 2026 — yarının ilk işi)
+### Faz 4 — Baseline ölçümü (tamamlandı)
 
-`ingest.py:20`'de `AVERAGE_CHUNK_SIZE = 100` duruyor ve `make_prompt` modele
-`len(text) // 100 + 1` kadar chunk istiyor — **karakter** bazlı. Bizim dokümanlarımız küçük:
-240–2192 byte, ortalama 814 (toplam 52.9 KB / 65 doküman). Yani ortalama bir doküman için
-modelden ~9 chunk isteniyor, chunk başına ~90 karakter: bir cümle bile değil. Bu sayı
-Insurellm'in çok daha büyük dokümanları için yazılmıştı.
+- [x] RAG kapalı (R01) ve basit chunk (R02) konfigürasyonlarını ölç, sonuçları kaydet
 
-Riski iki yönlü: (a) parçalar bağlamsız kalıp retrieval'ı bozar, (b) model bu absürt talimatı
-kısmen görmezden gelip dokümandan dokümana tutarsız davranır — ki bu, ablation'ın ölçmek
-istediği "LLM chunking katkısı" satırını güvenilmez kılar.
+### Faz 5 — Gelişmiş retrieval ve ablation (tamamlandı, routing ve leave-one-out atlandı)
 
-Karar verilecek: chunk hedefini doküman boyutumuza göre yeniden ayarlamak mı, yoksa ilk
-ingest'i kod olduğu gibiyken çalıştırıp çıktıyı gözlemlemek mi (maliyeti birkaç sent, "kötü
-chunking neye benziyor" sorusuna cevap verir, ama baseline bununla ölçülmemeli).
-
-### Faz 4 — Baseline ölçümü
-
-- [ ] RAG kapalı ve basit chunk konfigürasyonlarını ölç, sonuçları kaydet
-
-### Faz 5 — Gelişmiş retrieval ve ablation
-
-- [ ] LLM chunking, query rewrite ve rerank'i tek tek açarak ölç (kümülatif + leave-one-out)
-- [ ] Type routing'i ekle; ablation satırını ve router doğruluğunu ölç
+- [x] LLM chunking, query rewrite ve rerank'i tek tek açarak ölç (R03, R04, R05). Leave-one-out (L01-L04) ölçülmedi
+- [x] 3 yerine 10 parça (K10) ve belge tarihi (K10D) ölçüldü
+- Yapılmadı: type routing (R06). R05'te yalnız 5 gerçek hata kaldı, routing'in çözebileceği yer dardı. README'de "tasarlandı, yapılmadı" diye yazıyor.
 
   Tasarım (28 Aralık 2026, Teo ile konuşuldu; kod baseline ölçümünden sonra yazılacak):
     1. Router tek tip değil, bir tip listesi seçer. Ona 9 tipin kısa tarifi verilir; önce cevap için gereken bilgileri, sonra her birinin tipini yazar. Örnek (S7): "who flew" → `employees`, "service that costs 3,650" → `products`.
@@ -287,46 +273,21 @@ chunking neye benziyor" sorusuna cevap verir, ama baseline bununla ölçülmemel
     4. Risk grubu `spanning`: 8 sorunun hepsinde kaynak belgeler farklı klasörlerde. Sonuç kategori kategori okunur.
     5. Router doğruluğu testlerdeki `doc_types` ile ayrıca ölçülür. Bedeli soru başına 1 LLM çağrısı.
 
-- [ ] Ablation tablolarını ve kategori grafiğini doldur
-- [ ] En zayıf kategori için bir iyileştirme dene ve ölç
+- [x] Ablation tablosunu ve kategori grafiğini doldur
+- En zayıf kategori (`spanning`) için iyileştirme yapılmadı; aday iki adımlı arama, README'deki "What I would try next" bölümünde
 
-### Faz 6 — Gradio uygulaması
+### Faz 6 — Gradio uygulaması (sade haliyle bırakıldı)
 
-- [ ] Sekmeleri kur: Sohbet, Bilgi Tabanı, Değerlendirme
-- [ ] Kaynak gösterimi (relative path), isteğe bağlı streaming
+- [x] Tek ekran: sohbet ve gelen parçalar, kaynak ve tarihle (Gradio 6'ya uyarlandı)
+- [ ] Sekmeler: Sohbet, Bilgi Tabanı, Değerlendirme; isteğe bağlı streaming
 - [ ] Provider/model dropdown'u ve RAG kapalı anahtarını ekle
 
 ### Faz 7 — Yayın
 
-- [ ] README'yi yaz: mimari, veri üretim pipeline'ı, ablation tabloları, sınırlamalar (küçük bilgi tabanı, judge değişkenliği), demo GIF'i
+- [x] README'yi yaz: mimari, veri üretim pipeline'ı, ablation tablosu, sınırlamalar
+- [ ] İsteğe bağlı: demo GIF'i, repoyu herkese açmak
 - [ ] İsteğe bağlı: Hugging Face Spaces'e deploy et (API key'ler secret olarak girilir)
-- [ ] CV maddelerini gerçek rakamlarla yaz
-
-## README taslağı: Limitations
-
-README yazılırken bu bölüm olduğu gibi kullanılabilir (İngilizce). Proje ilerledikçe güncellenir.
-
-```markdown
-## Limitations
-
-- **Synthetic, small knowledge base.** 65 documents about a fictional company. This makes the
-  correct answers known and the traps controllable, but retrieval over 65 documents is easier
-  than over a real company wiki.
-- **LLM-generated data.** Documents were generated from a structured world spec and verified
-  with automated substring checks (required facts present, forbidden facts absent) and an
-  LLM audit. The audit shows no remaining contradiction that affects a test question; it does
-  not show the data is flawless. Known minor deviations: some join dates are given as a year
-  only, and one incident report lists plausible but invented action items.
-- **Keyword-based retrieval metrics are approximate.** A keyword can match an unrelated chunk
-  (e.g. "Samuel Park" inside "Samuel Parker"). Document-level recall based on the known
-  source documents is reported alongside.
-- **LLM-as-judge variance.** Answer scores come from an LLM judge and vary between runs;
-  reported scores are averaged over several runs.
-- **Small samples per category.** Each trap category has 5–8 questions, so per-category
-  differences between configurations should be read as indicative, not significant.
-- **Out of scope.** Aggregation questions over many documents ("total value of all
-  contracts"), which top-k retrieval cannot answer by design; English only; single domain.
-```
+- [x] CV maddelerini gerçek rakamlarla yaz (repoda değil)
 
 ## Sonra: öğrenme ve deney fikirleri
 
@@ -353,13 +314,3 @@ Ne zaman: ablation bittikten sonra, ya da ileride kurulacak daha büyük bir sis
 - Production deploy
 - Ölçülmemiş performans iddiaları
 - Ses ile soru sorma (bilimsel odak için çıkarıldı)
-
-## CV'ye yansıması
-
-CV maddeleri ancak ölçüm yapıldıktan sonra yazılır. Köşeli parantez içindeki yerler gerçek rakamlarla doldurulacak.
-
-- Built a RAG assistant over a \[57\]-document synthetic knowledge base (Python, Gradio, ChromaDB, LiteLLM) with LLM-based chunking, query rewriting and LLM reranking; improved MRR from \[X\] to \[Y\] across \[N\] test questions in an ablation study.
-- Designed an evaluation suite (MRR, nDCG, LLM-as-judge) with adversarial cases — version conflicts, multi-hop and unanswerable questions — and tracked per-category failure modes.
-- Built a synthetic data pipeline that generates a company knowledge base from a single structured world spec, with deliberately planted traps and automated checks that keep documents and test answers consistent.
-
-Mülakatta en çok konuşulacak kısım ablation tablosu ve en zayıf kategori için yapılan iyileştirme olur.

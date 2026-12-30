@@ -62,35 +62,24 @@ Run everything from the repo root with uv, as modules: `uv run python -m generat
 
 ## Current state
 
-- Phase 1 (world + knowledge base) done: 65 docs, check 0 problems, audit clean (remaining findings
-  are harmless, listed under Limitations in notes/PLAN.md).
-- Phase 2 (test set) done: evaluation/tests.jsonl, 104 questions.
-- Phase 3 (core fixes) in progress. Done in answer.py / eval.py / test.py:
-  history is passed through fetch_context -> rewrite_query and from eval.py (needed for the
-  conversational category); `load_tests(path)` fixed; USE_REWRITE / USE_RERANK switches (env vars,
-  default on); doc_recall metric; no_answer skipped in retrieval metrics; "Insurellm" renamed.
-  app.py and evaluator.py renamed. Still to do: first ingest run on the Lagrange knowledge base.
-- The RAG code (implementation/, evaluation/eval.py, evaluator.py, app.py) comes from the user's LLM
-  engineering course (week 5, the Insurellm example in ../llm_engineering/week5). It was copied into
-  this repo with the Phase 3 changes applied; the course folder is only a reference now.
+Measurements are finished and README.md is written (2026-12-30). The final system is experiment K10D: LLM chunks,
+10 chunks to the answer model, document dates in the prompt, rewrite and rerank off. These are the defaults in answer.py.
+Results and reasons: README.md, notes/DENEY-RAPORU.md, notes/deney-tablosu.csv.
 
-## Next steps
+Not done, on purpose: type routing (R06) and leave-one-out (L01-L04).
 
-1. Ingest the knowledge base, run a few single questions with `evaluation.eval <row>`
-   (row 13 = C2, a conversational question: check that the rewrite resolves "she").
-2. Phase 4: baseline. RAG off (answer without retrieval) and simple chunking (fixed size + overlap,
-   to be added to ingest.py as a second strategy, stored in its own collection).
-3. Phase 5: ablation, cumulative and leave-one-out tables, per-category chart; type routing
-   (LLM predicts doc types, Chroma `where` filter) with router accuracy from `doc_types`.
-   Run the LLM judge 2–3 times and average. Save each run to evaluation/results/<config>_<date>.json.
-4. Phase 6: Gradio tabs (Chat, Knowledge Base, Evaluation), provider/model dropdown, RAG-off switch.
-5. Phase 7: README (architecture, data pipeline, ablation tables, Limitations), CV bullets with real numbers.
+## Next steps (only if the user wants to continue)
+
+1. Two-step search for spanning questions.
+2. Document title at the top of every chunk (needs a new ingest and collection).
+3. Query rewrite with 10 chunks.
+4. Gradio tabs (Chat, Knowledge Base, Evaluation), provider/model dropdown, RAG-off switch.
 
 ## Practical details
 
 **Environment (.env):** `OPENAI_API_KEY`; `GENERATOR_MODEL` and `AUDIT_MODEL` (generator.py; last good
 run: gpt-5.4-mini for generation, gpt-5.4 for audit); `TEMPLATE_KB_PATH` (Insurellm knowledge base,
-used only as structural templates by the generator); `USE_REWRITE` / `USE_RERANK` (answer.py, default on).
+used only as structural templates by the generator); `USE_RAG` / `USE_DATE` (answer.py, default on); `USE_REWRITE` / `USE_RERANK` (answer.py, default off).
 Model names are hard-coded in several files: answer.py (`MODEL`, used for rewrite,
 rerank and the answer), ingest.py (`MODEL`, chunking), eval.py (`MODEL`, the judge). Keep the judge
 different from (and ideally stronger than) the answering model. Check with the user before changing models.
@@ -113,10 +102,8 @@ folder name and is also stored by ingest as chunk metadata, which type routing w
 For the simple-chunking baseline use a separate collection (or directory) so both can be compared
 without re-ingesting.
 
-**app.py:** already passes chat history to `answer_question`. Still to do: show `Path(source).name`
-instead of the absolute path in the context panel; add tabs (the chat block goes into a
-`gr.Tab("Chat")`). Pin the Gradio version
-in pyproject.toml: `gr.Chatbot(type="messages", show_copy_button=...)` may differ between versions.
+**app.py:** one screen, chat and retrieved chunks, written for Gradio 6 (message content arrives as a list of parts,
+`to_plain` turns it into text). To add tabs, the chat block goes into a `gr.Tab("Chat")`.
 
 **evaluator.py:** to embed it as a tab in app.py, move the `gr.Blocks` body out of `main()` into a
 `build_ui()` function without changing its logic. It does not display the new `doc_recall` metric
@@ -134,7 +121,6 @@ The user will write a report (README + a longer write-up) at the end, so keep a 
 
 ## Known code issues not yet fixed (fix only if they cause trouble)
 
-- rerank: an LLM reply that skips, repeats or invents chunk ids can raise IndexError or drop chunks.
 - ingest: all chunks are embedded in one API call; `original_text` is not verified against the source;
   `source` metadata is an absolute path.
 - Embeddings are hard-wired to the OpenAI client (text-embedding-3-large).

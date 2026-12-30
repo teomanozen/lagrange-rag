@@ -1,6 +1,6 @@
 # Lagrange Logistics RAG — Deney Raporu
 
-Son güncelleme: 2026-12-29
+Son güncelleme: 2026-12-30
 
 Bu dosya **nedenleri ve öğrenilenleri** tutar. Her deneyin ayarları ve genel puanları yalnız
 `notes/deney-tablosu.csv` içindedir (Excel / Numbers ile açılır); buraya kopyalanmaz.
@@ -16,8 +16,8 @@ Ham JSON çıktıları: `evaluation/results/<config>_<YYYY-MM-DD>.json`
 | Embedding | `text-embedding-3-large` | `implementation/ingest.py`, `implementation/answer.py` |
 | Cevap / Rewrite / Rerank | `openai/gpt-5.4-nano` | `implementation/answer.py` |
 | LLM-as-a-Judge | `gpt-5.4-mini` | `evaluation/eval.py` |
-| Retrieval parametreleri | `RETRIEVAL_K = 20`, `FINAL_K = 3` | `implementation/answer.py` |
-| Varsayılan anahtarlar | `USE_REWRITE = 1`, `USE_RERANK = 1` | `implementation/answer.py` |
+| Retrieval parametreleri | `RETRIEVAL_K = 20`, `FINAL_K = 10` | `implementation/answer.py` |
+| Varsayılan anahtarlar | `USE_REWRITE = 0`, `USE_RERANK = 0`, `USE_DATE = 1` | `implementation/answer.py` |
 | Bilgi tabanı | 65 doküman (dondurulmuş, ortalama ~812 karakter / 128 kelime) | `knowledge-base/` |
 | Test seti | 104 soru (55 `direct_fact` + 49 tuzak; retrieval metrikleri 96 soruda, 8 `no_answer` hariç) | `evaluation/tests.jsonl` |
 
@@ -28,11 +28,13 @@ Ham JSON çıktıları: `evaluation/results/<config>_<YYYY-MM-DD>.json`
 | Karar | Neden | Durum |
 | --- | --- | --- |
 | Parça hedefi 100 → 450 karakter | 100'de parça sayısı gereksiz artar ve bağlam kopar; belgenin tamamı tek vektör olunca da anlamlar karışır | Ölçülmedi |
-| Her parçaya `date` etiketi | Belge bölününce tarih kaybolabiliyor (tek belgelik denemede iki parçada da yoktu) | Kodda ve veritabanında (153/153 parça); cevap modeli henüz görmüyor |
+| Her parçaya `date` etiketi | Belge bölününce tarih kaybolabiliyor (tek belgelik denemede iki parçada da yoktu) | Kodda ve veritabanında (153/153 parça); cevap modeli `USE_DATE = 1` iken görüyor, varsayılan açık (K10D ile ölçüldü) |
 | Puanlayan model, cevap verenden farklı | Aynı olursa model kendi cevabını puanlar | Kodda |
 | Karşılaştırılan deneylerde aynı `ingest_id` | LLM parçalaması her ingest'te değişebilir; puan farkının nedeni karışmasın. İstisna: R02 ve L01, çünkü orada ölçülen şey parçalamanın kendisi | Kural |
-| Cevap modeline giden parça 10 → 3 (Teo, 2026-12-28) | 10 parçayla her soruda 65 belgenin ortalama 7'si geliyor, sade sistem 4.73 alıyordu; eklenen parçaların katkısını görecek yer kalmıyordu. Aynı kayıtlardan hesap: doc recall 10'da %95, 5'te %92, 3'te %86; belgesi eksik soru 8, 12, 19. Bedeli: üç belge isteyen `spanning` soruları çok zorlaşır | Kodda; bütün deneylerde aynı |
+| Cevap modeline giden parça 10 → 3 (Teo, 2026-12-28) | 10 parçayla her soruda 65 belgenin ortalama 7'si geliyor, sade sistem 4.73 alıyordu; eklenen parçaların katkısını görecek yer kalmıyordu. Aynı kayıtlardan hesap: doc recall 10'da %95, 5'te %92, 3'te %86; belgesi eksik soru 8, 12, 19. Bedeli: üç belge isteyen `spanning` soruları çok zorlaşır | R01-R05'te aynı; son sistemde 10 (aşağıdaki satır) |
 | Puanlama yalnız sorulan şeye bakar (2026-12-28) | Beklenen cevaptaki ek notlar, biçim farkı ve belgelerden gelen doğru ayrıntılar puan kırdırıyordu. Sınır: puanlayan belgeleri görmez, uydurulmuş ek ayrıntıyı ancak beklenen cevapla çelişirse yakalar | Kodda; `evaluation/check_judge.py` ile sınandı, 20/20 |
+| Son sistem: 10 parça + belge tarihi, rewrite ve rerank kapalı (Teo, 2026-12-30) | R05 ile aynı düzeyde doğru cevap (100'e karşı 98), maliyeti yaklaşık %40'ı. Sınır: 153 parçalık küçük bilgi tabanında geçerli | Kodda varsayılan |
+| Type routing (R06) ve leave-one-out (L01-L04) atlandı (2026-12-30) | R05'te 5 gerçek hata kaldı, routing'in düzeltebileceği yer dar | README'de "yapılmadı" diye yazıyor |
 
 `ingest_id` biçimi: `<strateji><boyut>-<tarih>`, örnek `llm450-2026-12-22`.
 Aynı gün ikinci ingest olursa sonuna `-b` eklenir.
@@ -149,6 +151,20 @@ _Her deneyden sonra bir iki cümle: beklediğim neydi, ne çıktı, neden olabil
 - `temporal` 8'den 6'ya düştü (T5, T8). İkisinde de yeni belge geldi, model eski bilgiyi söyledi. T5 K10'da da aynı nedenle yanlıştı. Modele tarih verip "çelişkide yenisini seç" demek bu hatayı hedefler; denenmedi.
 - `conversational` 3 yerine 5 doğru, ama arama geçmişi yine görmüyor. Örneğin C6'da "How long is their contract?" araması doğru müşterinin sözleşmesini rastlantıyla getirmiş olabilir.
 
+**K10D için ölçümden önce yazılan tahmin (ajan, 2026-12-30):** K10D = K10 + belge tarihi. Her parçanın başında belgesinin tarihi yazar, prompt'ta "iki parça aynı bilgide çelişirse yenisini kullan" kuralı vardır. Arama aynı, bu yüzden MRR ve doc recall değişmemeli. Tahmin: 100-101 doğru cevap. T5 düzelir; S2, S7 ve C2 yine yanlış, çünkü gereken belge gelmiyor.
+- 8 `temporal` sorunun hepsinde doğru belge yanıltıcı belgeden daha yeni. Kural bu test setine tam uyuyor; yeni belgenin yanlış olduğu bir veri tabanında aynı sonuç beklenmez.
+- Risk: model belge tarihini cevap sanabilir (örneğin "ne zaman katıldı?" sorusunda). Önceden doğru olup bozulan her cevap okunacak.
+- Kazanç yeri dar: K10'da `temporal` zaten 8'de 7. T5 aynı parçalarla iki ölçümde bir doğru bir yanlış çıkmıştı, yani T5'in bir kez düzelmesi tek başına kanıt sayılmaz.
+
+**K10D (10 parça + belge tarihi, 2026-12-30), ajan okuması:**
+- Doğru cevap 100, K10'da da 100. Getirilen parçaların belgeleri 104 soruda da aynı, yani fark yalnız cevap modelinden geliyor. Tahmin tuttu: T5 düzeldi; S2, S7 ve C2 yine yanlış.
+- Doğruluk 4.85'ten 4.84'e indi: toplam puan 504'ten 503'e. Üç soru değişti: T5 1 → 5, DF-C08a 5 → 1, D3 5 → 4.
+- D3'te iki cevap da "55,000 cr" diyor; fark puanlama oynaklığı.
+- DF-C08a'da K10'un doğru cevabı şanstı. MRR ve nDCG'den geriye hesaplandı: doğru sözleşmenin iki parçası geldi ama imza parçası iki ölçümde de gelmedi. Model imzalayanı başka sözleşmelerden tahmin etti: K10'da Martin Kovac (tuttu), K10D'de Priyanka Nair (tutmadı).
+- İmza parçasının gelmemesinin olası nedeni: metninde müşterinin adı (Kepler Freight Brokers) hiç yok. R02'de yazılan "parçanın başına belge başlığını ekle" fikri bunu da hedefler; denenmedi.
+- `temporal` 8'de 7'den 8'e çıktı. T5 tarih olmadan da bir kez doğru çıktığı için bu tek ölçüm kanıt değil, beklenen yönde bir işaret.
+- C2'de K10 "bilmiyorum" demişti, K10D yanlış kişinin (Mira Castellanos) tarihini verdi. Tarihle ilgisi olup olmadığı tek cevaptan belli olmaz.
+
 ---
 
 ## 6. Tekil Test & Ingest Günlüğü
@@ -185,3 +201,6 @@ _Her deneyden sonra bir iki cümle: beklediğim neydi, ne çıktı, neden olabil
 - **2026-12-29 — Sabit bölme (`ingest.py --strategy fixed`), R02 için:** 65 belge, 161 parça, ortalama 370 karakter. Ayrı koleksiyona (`docs_fixed`) yazar, LLM parçalarına (`docs`, 153) dokunmaz. Kopya veritabanında sahte vektörlerle denendi; gerçek ingest henüz yapılmadı.
 - **2026-12-29 — R01 tamamlandı (104 soru, Teo çalıştırdı):** RAG kapalı. Doğruluk 1.23, tamlık 1.23, ilgililik 3.05, doğru cevap 6/104. Sistem $0.0117, puanlama $0.0956, ortalama cevap süresi 1.3 sn. Arama metrikleri yok.
 - **2026-12-29 — Sabit bölme ingest'i ve R02 tamamlandı (104 soru, Teo çalıştırdı):** `docs_fixed` 161 parça, `docs` 153 parça olarak duruyor. MRR 0.756, nDCG 0.785, doc recall %84.9, doğruluk 4.26, tamlık 4.24, ilgililik 4.14. Sistem $0.0153, puanlama $0.0882, ortalama cevap süresi 1.4 sn.
+- **2026-12-30 — Belge tarihi cevap modeline eklendi (`USE_DATE`, Teo'nun onayıyla), K10D için:** Varsayılan kapalı. Kapalıyken prompt eskisiyle birebir aynı. Tabloya `use_date` sütunu ve `K10D` satırı eklendi. Sahte cevaplarla 104 soruda denendi; gerçek çağrıyla henüz çalıştırılmadı.
+- **2026-12-30 — K10D tamamlandı (104 soru, Teo çalıştırdı):** K10 + belge tarihi. MRR 0.790, nDCG 0.806, doc recall %95.5, doğruluk 4.84, tamlık 4.81, ilgililik 4.23. Sistem $0.0461, puanlama $0.0872, ortalama cevap süresi 1.1 sn. Puanlama bir kez yapıldı.
+- **2026-12-30 — Proje toparlandı:** Son sistem kodda varsayılan yapıldı, `README.md` yazıldı. `app.py` kurulu Gradio 6'da açılmıyordu, düzeltildi; açılışı ve geçmiş aktarımı sahte cevapla denendi, gerçek çağrıyla denenmedi.
