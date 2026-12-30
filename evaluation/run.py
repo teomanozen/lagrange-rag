@@ -80,7 +80,7 @@ def check_supported(row):
 def make_settings(row):
     names = ["run_id", "config_name", "use_rag", "chunk_strategy", "chunk_size", "ingest_id", "n_chunks",
              "embedding_model", "chunk_model", "answer_model", "judge_model", "use_rewrite", "use_rerank",
-             "use_routing", "retrieval_k", "final_k"]
+             "use_routing", "use_date", "retrieval_k", "final_k"]
     code = b"".join((ROOT / name).read_bytes() for name in SCORED_FILES)
     return {name: row[name] for name in names} | {"code_hash": hashlib.sha256(code).hexdigest()[:12]}
 
@@ -213,13 +213,14 @@ def main():
         answer.collection = open_collection(row)
     answer.USE_REWRITE = row["use_rewrite"] == "1"
     answer.USE_RERANK = row["use_rerank"] == "1"
+    answer.USE_DATE = row["use_date"] == "1"
     answer.FINAL_K = int(row["final_k"])
 
     tests = load_tests()
     path, run = open_run(make_settings(row), len(tests))
     results = run["questions"]
     todo = list(enumerate(tests))[len(results):args.limit]
-    print(f"{args.run_id} ({row['config_name']}): rag={row['use_rag']} rewrite={row['use_rewrite']} rerank={row['use_rerank']} chunks={row['final_k']}")
+    print(f"{args.run_id} ({row['config_name']}): rag={row['use_rag']} rewrite={row['use_rewrite']} rerank={row['use_rerank']} date={row['use_date']} chunks={row['final_k']}")
     print(f"{len(results)} of {len(tests)} questions already done, {len(todo)} to run now\n")
 
     for index, test in todo:

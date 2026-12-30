@@ -27,14 +27,17 @@ chroma = PersistentClient(path=DB_NAME)
 collection = chroma.get_or_create_collection(collection_name)
 
 RETRIEVAL_K = 20
-FINAL_K = 3  # 10 of 153 chunks made the search too easy to show what each component adds
+FINAL_K = 10  # the ablation runs R01-R05 used 3, set by evaluation/run.py from the experiment table
 
 COMPANY = "Lagrange Logistics"
 
-# Ablation switches: set one to 0 in .env (or the shell) to turn a step off. USE_RAG=0 turns off the whole search
+# Switches: set one to 0 or 1 in .env (or the shell). The defaults are the final system (experiment K10D): 10 chunks
+# without rewrite and rerank did as well as 3 chunks with both, for less money. USE_RAG=0 turns off the whole search
 USE_RAG = os.getenv("USE_RAG", "1") == "1"
-USE_REWRITE = os.getenv("USE_REWRITE", "1") == "1"
-USE_RERANK = os.getenv("USE_RERANK", "1") == "1"
+USE_REWRITE = os.getenv("USE_REWRITE", "0") == "1"
+USE_RERANK = os.getenv("USE_RERANK", "0") == "1"
+# Show the answer model the date of each document and tell it to prefer the newer one
+USE_DATE = os.getenv("USE_DATE", "1") == "1"
 
 # Print the rewritten question; the single-row evaluation turns this on
 SHOW_REWRITE = False
@@ -46,8 +49,13 @@ Your answer will be evaluated for accuracy, relevance and completeness, so make 
 If you don't know the answer, say so.
 For context, here are specific extracts from the Knowledge Base that might be directly relevant to the user's question:
 {context}
-
+{date_rule}
 With this context, please answer the user's question. Be accurate, relevant and complete.
+"""
+
+# Added after the context when USE_DATE is on
+DATE_RULE = """
+Each extract shows the date of the document it comes from. If two extracts disagree about the same fact, use the one with the later document date.
 """
 
 # The same prompt without the lines about the context
@@ -100,13 +108,16 @@ Reply only with the list of ranked chunk ids, nothing else. Include all the chun
     return [chunks[i - 1] for i in valid + missing]
 
 
+def describe_source(chunk):
+    source = chunk.metadata["source"]
+    return f"{source} (document date: {chunk.metadata['date']})" if USE_DATE else source
+
+
 def make_rag_messages(question, history, chunks):
     history = history or []
-    context = "\n\n".join(
-        f"Extract from {chunk.metadata['source']}:\n{chunk.page_content}" for chunk in chunks
-    )
+    context = "\n\n".join(f"Extract from {describe_source(chunk)}:\n{chunk.page_content}" for chunk in chunks)
     prompt = SYSTEM_PROMPT if USE_RAG else NO_RAG_SYSTEM_PROMPT
-    system_prompt = prompt.format(company=COMPANY, context=context)
+    system_prompt = prompt.format(company=COMPANY, context=context, date_rule=DATE_RULE if USE_DATE else "")
     return (
         [{"role": "system", "content": system_prompt}]
         + history
